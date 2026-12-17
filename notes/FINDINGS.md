@@ -1716,3 +1716,4 @@ per epoch, and the rate of leaving the uniform state is proportional to the teac
 recipe leaves the uniform state after about 3 epochs, which scales to about 96 epochs at 32x. The logs agree in kind:
 Hind stays at .99 until about epoch 30 and has fallen only to .92 / .94 by epoch 100. The checker does not model the
 time needed to leave the uniform state when the number of steps shrinks, which is a gap in it.
+- 2026-12-17 ~17:20 UTC: adversarial paper review closed. Theory, evidence and reviewer judges all CONCEDE on round 3 (reviewer score 7/10, capped by experimental scale). Paper v0.9 = round 3 + their last nits + B20 numbers.
