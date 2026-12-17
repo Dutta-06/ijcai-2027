@@ -1822,3 +1822,16 @@ Two-seed means for the ViT-S AdamW 16x row of Table 1: ours kNN 5.1, linear 9.7,
 2.25, linear 4.0, prototypes 1 (seed 0) and 19 (seed 1).
 Not predicted, noted: our rule at 24x and 32x (CIFAR-10 and CIFAR-100) shows an onset dip to about 9 prototypes before
 recovering by epoch 10, as the 32x CIFAR-10 runs did; at 8x there is no dip (minimum 25).
+
+## B23 RESULT 1: B23_in100_vits16x_ours_ep100 (Colab A100, 18:08:43-19:45:13 UTC, 5790 s; log colab_b23_B23_in100_vits16x_ours_ep100.txt)
+ep1 35 prototypes (top .29), ep10 244, ep20 344, ep30 362, ep50 372, ep100 376 (top .01). Max top .29 (ep1). kNN .076,
+linear .162 (50k subset), rho_end_z .952, gamma 2.03. Final label H (376 >= 179).
+- L1 HELD (top < .9 every epoch, final H).
+- Level reached: kNN 7.6% at 100 epochs against 5.1% at 30 epochs (two-seed mean); linear 16.2% against 9.7%. This is
+  BELOW my recorded guess of 10 to 15% kNN. The recipe (constant tau_t .04, no multi-crop, 96 px, ~3,100 updates at
+  batch 4,096) limits accuracy; the run is a stability test, as the paper says.
+- Not predicted, noted: uniqW (weight-level distinct prototypes, Govindarajan et al.) falls from 4096 to 389 over the
+  run while the number of prototypes in use stays at ~375 from epoch 30 on.
+- L2 and L3 wait for B23_in100_vits16x_ema_ep100 (last in the queue).
+- Queue: B23_in1k_vits16x_ours started 19:45:13 UTC; ImageNet-1k prep finished with 0 bad images (2,700 s).
+  ImageNet-1k ours ep1: 312 prototypes, top .03, 666 s/epoch.
