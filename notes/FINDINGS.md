@@ -1633,3 +1633,23 @@ Predictions:
 Reading if K2 holds and K3 holds: a fixed smaller m works exactly when it satisfies the condition, so the condition, not
 the particular rule, is what matters; m -> m^k is the choice that preserves x.
 - B19 launched on Kaggle 2xT4 as dino-b19 at 09:41 UTC Dec 17 (script md5 f09495ba...). CPU dry run of the ViT-S (seed 1) and CIFAR-10 KB paths passed. Expected ~9 h once it starts.
+
+## B20: no-scaling and ViT-S Sinkhorn-Knopp baselines (Kaggle 2xT4). PRE-REGISTERED before launch, 2026-12-17.
+Purpose: two baselines a reviewer will ask for in the batch-scaling table. Script kaggle_dino_b20.py (B19 script with a
+new config block); CPU dry run of the no-scaling CIFAR path and the SK ViT-S path passed.
+| run                         | setting                                                            | x per step | checker |
+|-----------------------------|--------------------------------------------------------------------|------------|---------|
+| B20_KB32_noscale (seeds 0,1)| CIFAR-10 r18 recipe, batch 2048 (32x), beta .996 and m .9 UNCHANGED | 25         | STABLE  |
+| B20_vits16x_noscale_adamw   | ViT-S/12 IN-100, batch 4096 (16x), beta .996 and m .9 unchanged     | 25         | STABLE  |
+| B20_vits16x_ema_SK          | ViT-S/12 IN-100 16x, Sinkhorn-Knopp, beta .996^16 (standard rule)   | -          | SK: m-beta loop absent; tau ratio .4 escapes |
+Predictions:
+- N1: the three no-scaling runs never reach dominant collapse (top < .9 at every epoch) and end healthy
+  (CIFAR: nproto >= 423; ViT-S: nproto >= 92). The centring condition holds because x per step is unchanged.
+- N2: the accuracy of no scaling relative to our rule is NOT predicted. Both readings were written down beforehand:
+  (a) no scaling is clearly worse than ours (kNN lower by more than 1 point on CIFAR, or by more than 10% relative on
+  ViT-S): three tiers, standard rule collapses / no scaling healthy but weaker / ours best. (b) no scaling matches
+  ours: the claim narrows to "if the teacher momentum is scaled, the centre momentum must be scaled too". The only
+  earlier data point is 2x (B4): no scaling .507 vs ours .490/.525.
+- N3: ViT-S with Sinkhorn-Knopp under the standard rule never reaches dominant collapse and ends with nproto >= 92,
+  unlike centring under the same rule (B17: 1 prototype).
+- B20 launched on Kaggle 2xT4 as dino-b20 at 09:51 UTC Dec 17 (script md5 6d8a4daf...); queued behind B19, which started running at about 09:45.

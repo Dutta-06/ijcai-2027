@@ -118,6 +118,7 @@ Training scripts were run as Kaggle or Colab sessions; each one downloads its ow
 | B17 | AdamW vs LAMB, ViT-S 16× | `kaggle_dino_b17.py` | `kaggle_b17_stdout.txt` |
 | B18 | ImageNet-1k, early training (pre-registered, not yet run) | `training/tpu/kaggle_in1k_b18.py` | — |
 | B19 | more batch-scaling comparisons (pre-registered, running) | `kaggle_dino_b19.py` | — |
+| B20 | no-scaling and ViT-S Sinkhorn–Knopp baselines (pre-registered, queued) | `kaggle_dino_b20.py` | — |
 
 ## Scope and known limits
 
