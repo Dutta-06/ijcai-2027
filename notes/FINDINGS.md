@@ -1717,3 +1717,50 @@ recipe leaves the uniform state after about 3 epochs, which scales to about 96 e
 Hind stays at .99 until about epoch 30 and has fallen only to .92 / .94 by epoch 100. The checker does not model the
 time needed to leave the uniform state when the number of steps shrinks, which is a gap in it.
 - 2026-12-17 ~17:20 UTC: adversarial paper review closed. Theory, evidence and reviewer judges all CONCEDE on round 3 (reviewer score 7/10, capped by experimental scale). Paper v0.9 = round 3 + their last nits + B20 numbers.
+
+## B21: fast-teacher margin sweep and third seed at 32x (Kaggle 2xT4). PRE-REGISTERED before launch, 2026-12-17 17:28 UTC.
+Purpose: the reviewer judge's remaining objection that the fast-teacher margin (checker constant 1.35) is empirical, and
+thin seeds on the headline CIFAR-10 row. Script kaggle_dino_b21.py (md5 7beb24eb...; the B20 script with a new config block;
+no new code paths: constant-beta runs as B3's F_ runs, recipe runs as B6/B7).
+Runs (19): constant beta, tau_t .04 (x* = 1.5), ResNet-18 CIFAR-10, 20 epochs, r = x / x*.
+- beta = .996^16 = .93788 and beta = .996^32 = .87963 (the teacher momenta of the 16x and 32x scale-ups):
+  r in {1.0, 1.15, 1.3, 1.45, 1.6, 2.0, 3.0}. The r = 3.0 run is the reference for the relative label (cut-off .4 x its
+  prototype count), fixed here before the results.
+- beta = .95: r = 1.25 (seed 0) and r = 1.333 (x = 2.0, seeds 1 and 2). Existing data: r 1.17 fails 3/3, r 1.33 healthy
+  1/1 (66 vs cut-off 48), r 1.67 healthy 3/3.
+- B21_KB32_ours_seed2 and B21_KB32_emarule_seed2: third seed of the 32x pair of Table 1.
+Checker verdicts (computed before launch): r 1.0 UNSTABLE; r 1.15, 1.3 (and .95 at 1.25, 1.33) AT RISK; r 1.45, 1.6 NEAR;
+r 2.0, 3.0 STABLE; KB32 ours STABLE; KB32 standard rule UNSTABLE at onset.
+Predictions:
+- M1 (monotone): at each beta the final label is monotone in r, so there is one crossing r_c(beta) on the grid.
+- M2 (checker, confident verdicts): r = 1.0 is not healthy and r = 2.0 is healthy at both betas (4 runs).
+- M3 (checker, AT RISK): r = 1.15 is not healthy at both betas. Not predicted: r = 1.3, 1.45, 1.6 (they bracket the
+  answer), and the .95 runs at 1.25 and 1.33.
+- M4 (the question; both readings written beforehand). (a) The discrete-time boundary x*/beta predicts r_c = 1.07 at
+  beta .938 and 1.14 at beta .880, so the crossing would fall in (1.0, 1.15]. The existing beta .95 data already
+  contradict this (r 1.17 fails against a predicted 1.05), so the expectation is (b): the crossing is above the
+  discrete boundary and grows with the teacher's rate. Extrapolating the existing brackets (beta .97: below 1.17;
+  beta .95: in (1.17, 1.33]) roughly linearly in 1 - beta gives the guess r_c in (1.15, 1.45] at beta .938 and in
+  (1.3, 2.0] at beta .880. If r_c at beta .880 is above 1.35 the checker's fixed factor is too small for the fastest
+  teachers and should become a function of 1 - beta. Whatever the outcome, the paper reports the measured brackets.
+- M5 (third seed): KB32 ours ends healthy (nproto >= 423) with kNN within 2 points of .835; the standard rule reaches
+  top >= .9 in the first 3 epochs and its loss diverges before epoch 14.
+- B21 launched on Kaggle 2xT4 as dino-b21 at 17:29 UTC Dec 17 (free slot after B20; B19 still running). Estimated 2.7 h.
+
+## B22: Sinkhorn-Knopp at tau_t .085 for 30 epochs; third ViT-S seed at 16x (Kaggle 2xT4). PRE-REGISTERED 2026-12-17 17:35 UTC, before launch (launch waits for B19 to free a slot).
+Purpose: the reviewer judge's points that the SK check at .085 was too short (10 epochs) to separate "stays uniform"
+from "slow escape", and that the ViT-S rows have thin seeds. Script kaggle_dino_b22.py (md5 ddee9708...; B20 script with
+a new config block; no new code paths).
+| run                           | setting                                                                 | est. time |
+|-------------------------------|-------------------------------------------------------------------------|-----------|
+| B22_M_SK_t0.085_ep30          | ModernViT-S, ImageNet-100, SK + iBOT + KoLeo, tau_t .085, 30 epochs (B15 setting, 3x longer; the lr schedule is stretched to 30 epochs) | ~6 h |
+| B22_vits16x_ours_adamw_seed2  | ViT-S/12 16x, m .9^16, beta .996^16, AdamW, seed 2                       | ~3 h |
+| B22_vits16x_ema_adamw_seed2   | same with m .9 (standard rule), seed 2                                   | ~3 h |
+Predictions:
+- S1: the point prediction recorded for B15 (threshold .0775 from rho at initialisation) says the SK run stays uniform:
+  Hind > .8 at epoch 30 (label U). The two other readings are written here beforehand. The checker's band (ratio .85)
+  says slow escape. The paper's interval rule (rho x tau_s between about .0775 at initialisation and about .09 at the
+  end of escaped SK runs) leaves .085 undecided. If the run escapes, we report the first epoch with Hind < .9, state
+  that the point estimate from rho at initialisation failed, and keep only the interval reading in the paper.
+- V2: ours ends healthy (nproto >= 92, top < .9 at every epoch). The standard rule reaches top >= .9 within the first
+  5 epochs and does not end healthy. kNN of ours is above kNN of the standard rule.
