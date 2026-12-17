@@ -1692,3 +1692,27 @@ Predictions:
   act within each chunk (512 images on CIFAR-10, 128 on ImageNet-100). The paper now states this.
 - C-11 "It suffices to scale m" was too strong (the standard rule at 16x satisfies Eq. (1) and collapses; B14 from
   m .99 ended partial in one seed). The paper now says the rule keeps x far above the boundary from DINO's defaults.
+
+## B20 RESULTS (Kaggle dino-b20, COMPLETE; log kaggle_b20_stdout.txt; scored 2026-12-17 17:10 UTC)
+| run                        | epochs | label | nproto end | max top | Hind end | kNN  | linear |
+|----------------------------|--------|-------|------------|---------|----------|------|--------|
+| B20_KB32_noscale           | 100    | U     | 39         | .23     | .92      | .493 | .629   |
+| B20_KB32_noscale_seed1     | 100    | U     | 39         | .25     | .94      | .482 | .612   |
+| B20_vits16x_noscale_adamw  | 30     | H     | 290        | .23     | .46      | .038 | .083   |
+| B20_vits16x_ema_SK         | 30     | H     | 1431       | .06     | .50      | .047 | .087   |
+Scores against the pre-registered predictions:
+- N1 PARTLY HELD. No dominant collapse in any of the three no-scaling runs (top <= .25 at every epoch), as predicted
+  from x = 25. End health: ViT-S held (290 >= 92). **CIFAR-10 MISSED in both seeds**: the runs end with 39 prototypes
+  and Hind .92 / .94, which is label U (still near the uniform state), not healthy. The checker's STABLE verdict is
+  therefore wrong for these two runs as a prediction of the final label.
+- N2 reading (a): no scaling is clearly worse than ours. CIFAR-10 32x: .493 / .482 against ours .834 / .836 (34 to 35
+  points). ViT-S 16x: .038 against ours .051 (25% lower). At 2x (B4, BS512_none) no scaling had matched ours
+  (.507 against .490 / .525, 324 prototypes). Three tiers at large k: standard rule collapses, no scaling stays
+  near uniform or is weaker, ours is best.
+- N3 HELD. ViT-S with SK under the standard rule: top <= .06 at every epoch, 1431 prototypes, kNN .047 (centring under
+  the same rule: 1 prototype, kNN .021; ours with centring: .051).
+Post hoc reading of the N1 miss (not predicted, labelled as such): with beta unscaled the teacher moves 32 times less
+per epoch, and the rate of leaving the uniform state is proportional to the teacher's rate (Theorem A). The base-batch
+recipe leaves the uniform state after about 3 epochs, which scales to about 96 epochs at 32x. The logs agree in kind:
+Hind stays at .99 until about epoch 30 and has fallen only to .92 / .94 by epoch 100. The checker does not model the
+time needed to leave the uniform state when the number of steps shrinks, which is a gap in it.
