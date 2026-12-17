@@ -122,7 +122,7 @@ x = (1 - m) / (1 - beta); x* = tau_s / tau_t - 1 (1.5 at tau_t .04, tau_s .1).
 |------|-------|-------------------|
 | gamma-1 boundary refinement fails across beta | B1 P2 | Replaced by the parameter-free x* (27/28) |
 | Fast teachers (1 - beta > .03) need a stricter x | B3, B4, B7 | Stated scope; empirical AT RISK band in the checker |
-| Recovery after onset collapse not predicted; permanent collapse at 24-32x | B5 R2, B6 KB1 | Became the recovery-timing law; permanence reported, linked to feature collapse (rho_z .37) |
+| Recovery after onset collapse not predicted; 24-32x standard-rule runs diverged | B5 R2, B6 KB1 | Became the recovery-timing law. CORRECTION 12-17: the 24x and 32x standard-rule runs diverged after 5-10 epochs (numbers are from the state at divergence), so permanence was not observed |
 | Kick test (relaxation at trained state) | B4 | Limitation: theory covers onset only |
 | Gram anchoring | B11 | Null; dropped as a claim |
 | ViT-B thin margin: onset dips; seed 1 stuck partial | B14 | Claim narrowed to "prevents persistent / dominant collapse"; checker flags this setting as seed-dependent |

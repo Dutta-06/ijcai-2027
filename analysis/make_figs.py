@@ -45,6 +45,8 @@ for lab, p, n, col, ls in runs:
     s = [(e, v[0]) for e, v in series(p, n) if e <= 40]
     ax.plot([e for e, _ in s], [max(v, 1) for _, v in s], color=col, lw=1.6, ls=ls, label=lab)
     print(lab, len(s), s[:3], s[-1])
+ax.plot([10], [2], marker="x", color=ORANGE, ms=5, mew=1.4)
+ax.annotate("diverged", (10, 2), xytext=(11.2, 1.7), fontsize=7, color=INK2, va="center")
 ax.set_yscale("log"); ax.set_xlabel("epoch"); ax.set_ylabel("prototypes in use")
 ax.grid(axis="y", color=GRID, lw=0.5)
 for s_ in ("top", "right"): ax.spines[s_].set_visible(False)

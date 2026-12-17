@@ -1653,3 +1653,28 @@ Predictions:
 - N3: ViT-S with Sinkhorn-Knopp under the standard rule never reaches dominant collapse and ends with nproto >= 92,
   unlike centring under the same rule (B17: 1 prototype).
 - B20 launched on Kaggle 2xT4 as dino-b20 at 09:51 UTC Dec 17 (script md5 6d8a4daf...); queued behind B19, which started running at about 09:45.
+
+## CORRECTIONS from the adversarial paper review (2026-12-17). The entries above are left as written; these supersede them.
+- C-1 (B6/B7, line "Seed 0 of 32x (B6) ran 100 ep and stayed at 2 prototypes"): WRONG. kaggle_b6a_stdout.txt has only 10
+  epoch lines for KB32_emarule_m0.9 before DONE; the worker stops a run when the loss is not finite. So the 32x
+  standard-rule runs DIVERGED after 10 epochs (seed 0) and 6 epochs (seed 1), and the 24x run after 5. Their kNN / linear
+  numbers (.301/.298, .301/.224, .283/.273) and prototype counts (2, 3, 1) are from the state at divergence, not from
+  epoch 100. "Permanent collapse" at 24-32x is therefore not observed: these runs collapsed onto one prototype from the
+  first epoch and diverged before the predicted schedule crossover (epoch 13.5), which was never tested. Persistence IS
+  observed at 16x on ViT-B and ViT-S (one prototype for 29-30 of 30 epochs).
+- C-2 (checker held-out score): the 24/24 confident verdicts are out of 34 later runs, 6 of them Sinkhorn-Knopp; among
+  the 28 centring runs the confident verdicts are 21/21. The SK category mapping was written on 12-14, after the
+  outcomes. 10 of the 28 repeat an earlier setting with a new seed or more epochs. Only B14c, B14d and B17 (8 runs, 8/8)
+  had checker verdicts registered before launch.
+- C-3 (checker description): for a fast teacher (1-beta > .03) the code compounds the margins, so STABLE needs
+  x > 1.35 x 1.2 = 1.62 x*. The checker has five empirical constants (1.2, 1.35, the .03 cut-off, ratio bands .6/.85),
+  calibrated on the first 148 runs, so its scores on those runs are in-sample.
+- C-4 (Fig. 1 of the paper drew a healthy point for our rule at 8x): no such run existed before B19.
+- C-5 (label robustness): accuracy of Eq. 1 is .986/.980/.959 at relative cut-offs .2/.3/.4 and .885 at .5, so the labels
+  are not invariant to the cut-off.
+- C-6 (accuracy cost of partial collapse): the ~10-point CIFAR gap is from 20-epoch runs that also differ in beta; the
+  100-epoch pair at equal beta (L_b0.996_x1.25 vs x2.5) differs by 2.1 points (.638 vs .659).
+- Theory notes: Theorem B has an exact criterion, stable iff x > x* - Delta with
+  Delta = eps_m (kappa + eps_m) / (g_s (g_s + kappa + eps_m)); in discrete time with a student that tracks its target
+  within a step the boundary is x > x*/beta (Jury test; matches disc_check.py at a = 1: 1.549, 1.604, 1.709 for
+  kappa .03, .062, .12). At 16x the standard rule's x = 1.61 sits on that boundary (1.60).
