@@ -1601,3 +1601,35 @@ reported as missing.
 - B18 first launch (dino-in1k-b18, 14:14 Dec 14) sat queued ~30 h; API cancel denied, cancelled by the user in the Kaggle UI; relaunched unchanged (md5 015d3eaa...) as dino-in1k-b18b at 20:19 UTC Dec 15.
 - B18 second launch (dino-in1k-b18b, 20:19 Dec 15) sat queued ~9 h, cancelled by the user; relaunched unchanged (md5 015d3eaa...) as dino-in1k-b18c at 05:24 UTC Dec 16.
 - B18 third launch (dino-in1k-b18c, 05:24 Dec 16) sat queued ~10 h, cancelled by the user; relaunched unchanged (md5 015d3eaa...) as dino-in1k-b18d at 15:40 UTC Dec 16.
+
+## B19: more comparisons for the batch-scaling table (Kaggle 2xT4). PRE-REGISTERED before launch, 2026-12-17.
+Purpose: the paper's main table had 5 settings against one baseline. B19 adds a second ViT-S seed, completes the
+CIFAR-10 sweep for our rule, adds a second dataset for ResNet-18, and tests the obvious alternative fix "just use a
+smaller fixed centre momentum". Script kaggle_dino_b19.py (kaggle_dino_b17.py with a new config block and a CIFAR-100
+download); CPU dry run of the ViT-S and CIFAR-10 paths before launch (CIFAR-100 cannot be fetched in the sandbox).
+Checker verdicts were computed before writing the predictions.
+| run                           | setting                                              | x     | checker  |
+|-------------------------------|------------------------------------------------------|-------|----------|
+| B19_vits16x_ours_adamw_seed1  | ViT-S/12 IN-100 16x, m .9^16, AdamW, 30 ep, seed 1    | 13.1  | STABLE   |
+| B19_vits16x_ema_adamw_seed1   | same, m .9 (standard rule), seed 1                    | 1.61  | AT RISK  |
+| B19_KB8_ours                  | CIFAR-10 r18 recipe, 8x, m .9^8                        | 18.0  | STABLE   |
+| B19_KB24_ours                 | CIFAR-10 r18 recipe, 24x, m .9^24                      | 10.0  | STABLE   |
+| B19_KB32_fixedm0.5            | CIFAR-10 32x, teacher scaled, centre fixed at .5      | 4.15  | STABLE (1-beta .12, outside validated scope) |
+| B19_KB32_fixedm0.8            | CIFAR-10 32x, teacher scaled, centre fixed at .8      | 1.66  | AT RISK  |
+| B19_C100_KB32_emarule         | CIFAR-100 r18 recipe, 32x, m .9 (standard rule)       | 0.83  | UNSTABLE |
+| B19_C100_KB32_ours            | CIFAR-100 r18 recipe, 32x, m .9^32                     | 8.0   | STABLE   |
+Predictions:
+- V1: ViT-S ours seed 1 ends healthy (nproto >= 92, the tau .04 ImageNet-100 cut-off) with top < .9 at every epoch.
+- V2: ViT-S standard rule seed 1 is not healthy at the end, or has top >= .4 in some epoch 1-10.
+- V3: kNN ours > standard rule (seed 1).
+- K1: KB8_ours and KB24_ours never reach dominant collapse (top < .9 at every epoch) and end healthy
+  (nproto >= 423 = 0.4 x the m .9 recipe reference 1058) with kNN >= .78.
+- K2: KB32_fixedm0.5 ends healthy (nproto >= 423, kNN >= .75). Lower confidence: the teacher is far faster than the
+  validated range.
+- K3: KB32_fixedm0.8 collapses at onset (top >= .9 or nproto < 20 in some epoch 1-3). Its final state is reported,
+  not predicted.
+- C1: C100 standard rule collapses at onset (as K3's criterion) and ends with kNN at least 20 points below C100 ours.
+- C2: C100 ours never reaches dominant collapse and ends with at least 5x the prototypes in use of the standard-rule run.
+Reading if K2 holds and K3 holds: a fixed smaller m works exactly when it satisfies the condition, so the condition, not
+the particular rule, is what matters; m -> m^k is the choice that preserves x.
+- B19 launched on Kaggle 2xT4 as dino-b19 at 09:41 UTC Dec 17 (script md5 f09495ba...). CPU dry run of the ViT-S (seed 1) and CIFAR-10 KB paths passed. Expected ~9 h once it starts.
