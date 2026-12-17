@@ -1764,3 +1764,32 @@ Predictions:
   that the point estimate from rho at initialisation failed, and keep only the interval reading in the paper.
 - V2: ours ends healthy (nproto >= 92, top < .9 at every epoch). The standard rule reaches top >= .9 within the first
   5 epochs and does not end healthy. kNN of ours is above kNN of the standard rule.
+
+## B23: Colab A100 batch (user's A100, 9 compute units/h, 123 units at start). PRE-REGISTERED 2026-12-17 17:58 UTC (runtime clock), before launch.
+Worker: tpu_worker_in1k.py (md5 36004ed6...; the TPU-P1 parity-tested worker, which also supports CUDA) with BACKEND=cuda,
+AUTOCAST=bf16 (backbone in bf16, DINO head fp32), chunks of 512 images. DEVIATION from the GPU rows of Table 1, which used
+the GPU worker with fp16 autocast and chunks of 128: for ViTs this changes numerics only (no batch norm, the centre is
+averaged over the full batch, no SK here).
+Throughput probe (synthetic 64 px data, batch 4096, 16 timed steps): ViT-S/8 bf16 chunk 512: 1.93 s/step (~2,120 img/s,
+~10 min per ImageNet-1k epoch); ViT-B/8 bf16 chunk 256: 4.43 s/step (~920 img/s, ~23 min/epoch); ViT-S fp32 chunk 128:
+7.99 s/step (bf16 is required).
+Jobs, run back to back in this order (an ImageNet-1k job is skipped forward until its data is ready):
+| job | run                           | data / arch               | batch | m        | beta      | x     | epochs | checker |
+|-----|-------------------------------|---------------------------|-------|----------|-----------|-------|--------|---------|
+| L   | B23_in100_vits16x_ours_ep100  | ImageNet-100, ViT-S/12 96 | 4096  | .185302  | .93788462 | 13.12 | 100    | STABLE  |
+| I   | B23_in1k_vits16x_ours         | ImageNet-1k 64 px, ViT-S/8| 4096  | .185302  | .93788462 | 13.12 | 5      | STABLE  |
+| I   | B23_in1k_vits16x_ema          | same                      | 4096  | .9       | .93788462 | 1.61  | 5      | AT RISK |
+| I   | B23_in1k_vits1x               | same                      | 256   | .9       | .996      | 25    | 5      | STABLE  |
+| L   | B23_in100_vits16x_ema_ep100   | ImageNet-100, ViT-S/12 96 | 4096  | .9       | .93788462 | 1.61  | 100    | AT RISK |
+Recipe otherwise as B17/B18: tau_t .04 constant, tau_s .1, K 4096, centring, default augmentation, AdamW, lr 5e-4 x 4 at
+16x (x 1 at 1x), 2-epoch warm-up then cosine. ImageNet-1k data prep as B18 (short side 64, centre crop, stored shuffled);
+kNN bank 50k, linear probe on a 50k subset for ImageNet-1k; kNN bank 20k for ImageNet-100 (as every earlier ImageNet-100 run).
+Predictions:
+- I1-I4 = B18's N1-N4 restricted to ViT-S: ours ends H with top < .9 at every epoch; the standard rule is not cleanly
+  healthy (final label not H, or top >= .4 in some epoch 1-5); kNN ours > standard; the 1x reference ends H.
+- L1: ours stays healthy for all 100 epochs (top < .9 every epoch, final H).
+- L2 (persistence): the standard rule, which put every image on 1 prototype for 29-30 of 30 epochs in B17/B19, is still
+  not healthy at epoch 100. If it recovers, we report the epoch at which nproto first exceeds the healthy cut-off.
+- L3: final kNN of ours exceeds the standard rule by more than 3 points. The level ours reaches is reported, not predicted
+  (my guess before the run: 10 to 15%, against 5.1% at 30 epochs).
+- B23: the first start (17:59:45 UTC) did nothing: the job script was named queue.py and shadowed the stdlib `queue` module, so the data-prep process imported it instead (no run started, no GPU time used by it). Renamed to b23_jobs.py and restarted at 18:05:13 UTC; ImageNet-100 prep (threads instead of a process pool) decoded in 101 s. ImageNet-1k jobs wait for data (no Kaggle key on the runtime yet; prep_in1k.py reads the competition zip directly, tested on a synthetic zip in the same layout).
