@@ -1678,3 +1678,17 @@ Predictions:
   Delta = eps_m (kappa + eps_m) / (g_s (g_s + kappa + eps_m)); in discrete time with a student that tracks its target
   within a step the boundary is x > x*/beta (Jury test; matches disc_check.py at a = 1: 1.549, 1.604, 1.709 for
   kappa .03, .062, .12). At 16x the standard rule's x = 1.61 sits on that boundary (1.60).
+
+### Round-2 additions from the adversarial paper review (2026-12-17)
+- C-7 Prospective split of the 148 boundary runs (analysis/baselines.py, runs split by source log). 44 runs come from
+  R, R2 and B1, which were run while the gain-based variant x* = gamma - 1 was still the registered rule. 104 runs come
+  from B2 onward, after the parameter-free x* = tau_s/tau_t - 1 was adopted. Eq. (1) is right on 42/44 of the early
+  runs and on 100/104 of the later ones (93/94 with beta >= .97; 49/50 near the boundary with beta >= .97).
+- C-8 Labelling rule: B1-B2 used the absolute cut-off N0 = 150 (Eq. (1) scores .920 in scope under it, against .978
+  with the relative 0.4 rule). The relative rule became primary at B4. The paper now states this.
+- C-9 Checker held-out claim narrowed in the paper to 21/21 confident verdicts on the 28 later centring runs. The six
+  SK runs are reported separately (temperature bands right 4/6), because the SK mapping was written after the outcomes.
+- C-10 Gradient accumulation: the centre is updated once per full batch from the whole-batch mean. SK and BatchNorm
+  act within each chunk (512 images on CIFAR-10, 128 on ImageNet-100). The paper now states this.
+- C-11 "It suffices to scale m" was too strong (the standard rule at 16x satisfies Eq. (1) and collapses; B14 from
+  m .99 ended partial in one seed). The paper now says the rule keeps x far above the boundary from DINO's defaults.
