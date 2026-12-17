@@ -1839,3 +1839,36 @@ linear .162 (50k subset), rho_end_z .952, gamma 2.03. Final label H (376 >= 179)
 nproto 312, 352, 352, 349, 349 over epochs 1-5; top <= .03 every epoch; kNN .030 (50k bank), linear .068 (50k subset);
 rho_end_z .942. I1 (ours H): top < .9 every epoch HELD; the H label waits for the 1x reference (cut-off .4 x its count).
 The standard-rule run started 20:36:26; its epoch 1 already shows 63 prototypes with top .17 (ours: 312, .03).
+
+## B21 RESULTS (Kaggle dino-b21, COMPLETE; log kaggle_b21_stdout.txt; scored 2026-12-17 21:15 UTC)
+Constant-beta sweep, tau_t .04, ResNet-18 CIFAR-10, 20 epochs, r = x / x*. Cut-off = .4 x the r=3.0 run at the same
+beta (beta .938: 108 -> 43.2; beta .880: 71 -> 28.4; beta .95: existing 48). Final nproto (label):
+| r     | beta .93788 (16x) | beta .87963 (32x) |
+|-------|-------------------|-------------------|
+| 1.0   | 10 (P)            | 6 (P), top .96 at some epoch |
+| 1.15  | 43 (P, 0.2 under the cut-off) | 26 (P) |
+| 1.3   | 44 (H, 0.8 over the cut-off)  | 26 (P) |
+| 1.45  | 84 (H)            | 26 (P) |
+| 1.6   | 89 (H)            | 38 (H) |
+| 2.0   | 97 (H)            | 60 (H) |
+| 3.0   | 108 (ref)         | 71 (ref) |
+beta .95: r 1.25 -> 37 (P); r 1.333 seeds 1 and 2 -> 64, 94 (H). (Earlier: r 1.17 P 3/3, r 1.333 seed 0 H 66.)
+KB32 seed 2: ours 900 prototypes, kNN .835, linear .859, max top .42; standard rule top .99 at ep1, 1 prototype from
+ep2, diverged after 10 epochs (kNN .261, linear .219).
+Scores (5 of 5 held):
+- M1 HELD: labels are monotone in r at every beta.
+- M2 HELD (4/4): r 1.0 not healthy and r 2.0 healthy at both betas.
+- M3 HELD: r 1.15 not healthy at both betas (at beta .938 by 0.2 of a prototype under the cut-off).
+- M4: reading (b) HELD and reading (a) REJECTED. The discrete boundary 1/beta (1.066 at .938, 1.137 at .880) is well
+  below the measured crossings. Measured brackets of r_c: beta .97 below 1.17; beta .95 in (1.25, 1.33]; beta .938 in
+  (1.15, 1.3] by label, with the step in prototype count between 1.3 (44) and 1.45 (84); beta .880 in (1.45, 1.6].
+  Both inside the recorded guesses ((1.15, 1.45] and (1.3, 2.0]). Because r_c at beta .880 exceeds 1.35, the checker's
+  fixed fast-teacher factor is too small for the fastest teachers, as the pre-registration said it would be in that case.
+  Post hoc (not predicted): r_c is roughly 1 + 5(1 - beta) over beta .97 to .88.
+- M5 HELD: ours seed 2 healthy (900 >= 423, kNN .835); standard rule top .99 at ep1 and diverged before epoch 14.
+Checker on the 19 runs: confident verdicts 6/6 (r 1.0 UNSTABLE, r 2.0 and 3.0 STABLE at both betas); NEAR 3/4 healthy
+(miss: beta .880 r 1.45, P); AT RISK correct 4/7 (misses: beta .938 r 1.3 by one prototype, beta .95 r 1.333 x2).
+Consequence for the paper: the standard rule at 16x has x = 1.07 x*, below the measured crossing at that teacher speed,
+which explains its collapse directly. Our rule keeps x at 8.7 x* (16x) and 5.35 x* (32x), far above every crossing.
+Three-seed means for the CIFAR-10 32x row: standard kNN 28.8, linear 24.7, prototypes 2; ours kNN 83.5, linear 86.0,
+prototypes 887; gain 54.7 points.
