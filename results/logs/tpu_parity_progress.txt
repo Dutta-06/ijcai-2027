@@ -1,0 +1,21 @@
+BENCH (v5e-1, ViT-S, 40 steps): medium defer 191.1 ms/step | medium compile 253.1 | bf16 defer 199.3 | bf16 compile 229.3 -> best mode: defer (both arms)
+[tpu0] TPU_medium_I_PD_x2.5_s0 ep10 loss=2.950 Hind=0.12 Hmean=0.71 nproto=466 top=0.01 uniqW=577 tau=0.0400 beta=0.99600 x=2.5 983s (train 96s)
+[tpu0] DONE TPU_medium_I_PD_x2.5_s0 knn=0.062 lin=0.1362 rho_init(bb/z)=0.797/0.774 rho_end(bb/z)=0.953/0.950 gamma=3.033 (run 1119s)
+# relaunch 07:00 UTC Dec 12 (user-opened v5e-1); bench again chose defer for both arms
+[tpu0] DONE TPU_medium_I_PD_x2.5_s0 knn=0.062 lin=0.1362 rho_init(bb/z)=0.797/0.774 rho_end(bb/z)=0.953/0.950 gamma=3.0327 (identical to the lost session's run: TPU runs are reproducible)
+[tpu0] TPU_medium_I_PD_x2.5_s0 ep10 nproto=466 top=0.01 Hind=0.12 loss=2.950
+[tpu0] TPU_medium_I_PD_x2.5_s1 ep10 loss=2.942 Hind=0.12 Hmean=0.71 nproto=449 top=0.01 uniqW=581 (train 93s/epoch)
+[tpu0] DONE TPU_medium_I_PD_x2.5_s1 knn=0.062 lin=0.1372 rho_init(bb/z)=0.799/0.772 rho_end(bb/z)=0.954/0.953 gamma=2.483   [GPU s1: 467 H, .064/.135, gamma 3.12]
+[tpu0] TPU_medium_I_PD_x0.75_s0 ep7 nproto=8 top=0.31 (P so far; GPU s0: 16 P)
+[tpu0] TPU_medium_I_PD_x0.75_s0 ep10 loss=1.038 Hind=0.04 Hmean=0.23 nproto=13 top=0.26 uniqW=386
+[tpu0] DONE TPU_medium_I_PD_x0.75_s0 knn=0.042 lin=0.0960 rho_end(bb/z)=0.946/0.942 gamma=2.910   [GPU s0: 16 P, kNN .045, gamma 2.86]
+[tpu0] TPU_medium_I_PD_x0.75_s1 ep10 loss=1.206 Hind=0.10 Hmean=0.32 nproto=22 top=0.23 uniqW=414
+[tpu0] DONE TPU_medium_I_PD_x0.75_s1 knn=0.047 lin=0.0978 rho_end(bb/z)=0.949/0.944 gamma=3.452   [GPU s1: 5 P, kNN .037, lin .094, gamma 2.66]
+MEDIUM ARM COMPLETE: labels 4/4 match GPU (H 466, H 449, P 13, P 22); H cells nproto in [284,662] and kNN .062 >= .05 -> medium passes the pre-registered rule (official verdict from summary.json pending).
+[tpu0] TPU_bf16_I_PD_x2.5_s0 ep10 loss=2.951 Hind=0.12 Hmean=0.71 nproto=457 top=0.01 uniqW=581 (train 107s/epoch)
+[tpu0] DONE TPU_bf16_I_PD_x2.5_s0 knn=0.064 lin=0.1352 rho_end(bb/z)=0.952/0.950 gamma=2.604   [GPU s0: 479 H, .064/.139]
+[tpu0] TPU_bf16_I_PD_x2.5_s1 ep10 nproto=458 top=0.01 loss=2.953
+[tpu0] DONE TPU_bf16_I_PD_x2.5_s1 knn=0.062 lin=0.1372 gamma=3.155   [GPU s1: 467 H .064/.135]
+[tpu0] TPU_bf16_I_PD_x0.75_s0 ep10 nproto=10 top=0.35 loss=0.991
+[tpu0] DONE TPU_bf16_I_PD_x0.75_s0 knn=0.044 lin=0.0984 gamma=4.018   [GPU s0: 16 P .045]
+[tpu0] TPU_bf16_I_PD_x0.75_s1 ep5 nproto=10 top=0.38 (P so far)

@@ -1,0 +1,4 @@
+beta=0.999 tau_t=0.04: r=2.50 gamma=2.64 (dims 63) -> predicted 1-m* r-based 0.00150, gamma-based 0.00164 | E5 onset 0.002-0.004
+beta=0.999 tau_t=0.06: r=1.67 gamma=1.86 (dims 63) -> predicted 1-m* r-based 0.00067, gamma-based 0.00086 | E5 onset 0.0005-0.001
+beta=0.998 tau_t=0.04: r=2.50 gamma=2.59 (dims 63) -> predicted 1-m* r-based 0.00300, gamma-based 0.00319 | E5 onset 0.004-0.008
+beta=0.998 tau_t=0.06: r=1.67 gamma=1.72 (dims 63) -> predicted 1-m* r-based 0.00133, gamma-based 0.00143 | E5 onset 0.001-0.002

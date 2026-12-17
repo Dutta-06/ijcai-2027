@@ -1,0 +1,10 @@
+# Checker: standard library only.
+# Analysis and figures:
+numpy
+matplotlib
+# Theory checks:
+scipy
+jax
+# Training (GPU scripts); TPU runs used TorchTPU 0.3.0 on torch 2.15 (see training/tpu/colab_tpu_setup.py):
+torch
+torchvision

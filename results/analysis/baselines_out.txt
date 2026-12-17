@@ -1,0 +1,99 @@
+== (1) uniform-collapse threshold: 49 runs, settings:
+   r18 c10 smin0.14   rho_init_z=0.652 rho_end_z=0.949  -> threshold 0.0652-0.0949 (tau_s .1)
+   r18 c10 smin0.4    rho_init_z=0.709 rho_end_z=0.983  -> threshold 0.0709-0.0983 (tau_s .1)
+   r18 c10 strong     rho_init_z=0.394 rho_end_z=0.909  -> threshold 0.0394-0.0909 (tau_s .1)
+   r18 c10 weak       rho_init_z=0.974 rho_end_z=0.998  -> threshold 0.0974-0.0998 (tau_s .1)
+   r18 c100           rho_init_z=0.730 rho_end_z=0.974  -> threshold 0.0730-0.0974 (tau_s .1)
+   vit c10            rho_init_z=0.799 rho_end_z=0.968  -> threshold 0.0799-0.0968 (tau_s .1)
+   vit64 tin          rho_init_z=0.790 rho_end_z=0.963  -> threshold 0.0790-0.0963 (tau_s .1)
+   DINO heuristic (tau_t <= 0.06)     36/49   misses: RA_s0.4_t0.08, L_RA_s0.4_t0.085, L_RA_s0.14_t0.08, L_RA_s0.14_t0.07, SK_b0.996_t0.08, S_ts0.2_r0.6, S_ts0.05_r1.0, S_ts0.2_r0.8, V_RA_t0.08, C_RA_t0.08, A_strong_t0.065, A_weak_t0.085, T_RA_t0.08
+   naive (tau_t < tau_s, rho = 1)     41/49   misses: RA_s0.4_t0.09, RA_s0.14_t0.08, RA_s0.14_t0.09, L_RA_s0.4_t0.09, SK_b0.996_t0.09, A_strong_t0.09, A_strong_t0.08, A_weak_t0.095
+   rho_init_z x tau_s                 36/49   misses: RA_s0.4_t0.08, L_RA_s0.4_t0.085, L_RA_s0.14_t0.08, L_RA_s0.14_t0.07, SK_b0.996_t0.08, S_ts0.05_r0.8, S_ts0.2_r0.8, V_RA_t0.08, C_RA_t0.08, A_strong_t0.065, A_strong_t0.05, A_weak_t0.095, T_RA_t0.08
+   rho_end_z x tau_s                  41/49   misses: RA_s0.4_t0.09, RA_s0.14_t0.08, RA_s0.14_t0.09, L_RA_s0.4_t0.09, SK_b0.996_t0.09, A_strong_t0.09, A_strong_t0.08, A_weak_t0.095
+   interval rule: 29/30 correct outside [rho_init, rho_end]*tau_s; 19 runs fall inside (undecided): RA_s0.4_t0.08, RA_s0.4_t0.09, RA_s0.14_t0.08, RA_s0.14_t0.09, L_RA_s0.4_t0.09, L_RA_s0.4_t0.085, L_RA_s0.14_t0.08, L_RA_s0.14_t0.07, SK_b0.996_t0.08, SK_b0.996_t0.09, S_ts0.05_r0.8, S_ts0.2_r0.8, V_RA_t0.08, C_RA_t0.08, A_strong_t0.065, A_strong_t0.05, A_strong_t0.09, A_strong_t0.08, T_RA_t0.08
+
+== (2) m-beta boundary: 148 runs (82 healthy). beta .95 runs flagged (outside the stated scope kappa <= .03)
+
+  subset: all: n=148
+    formula x > x* (0 epochs of training): 142/148 = 0.96
+    epoch  1 nproto    : best-threshold (in-sample) 122/148 = 0.82   leave-one-out 122/148 = 0.82
+    epoch  1 Hmean     : best-threshold (in-sample) 108/148 = 0.73   leave-one-out 105/148 = 0.71
+    epoch  1 Hind      : best-threshold (in-sample) 102/148 = 0.69   leave-one-out 92/148 = 0.62
+    epoch  1 top       : best-threshold (in-sample) 117/148 = 0.79   leave-one-out 116/148 = 0.78
+    epoch  1 nproto/ref: best-threshold (in-sample) 123/148 = 0.83   leave-one-out 122/148 = 0.82
+    epoch  2 nproto    : best-threshold (in-sample) 125/148 = 0.84   leave-one-out 122/148 = 0.82
+    epoch  2 Hmean     : best-threshold (in-sample) 114/148 = 0.77   leave-one-out 113/148 = 0.76
+    epoch  2 Hind      : best-threshold (in-sample) 111/148 = 0.75   leave-one-out 111/148 = 0.75
+    epoch  2 top       : best-threshold (in-sample) 111/148 = 0.75   leave-one-out 108/148 = 0.73
+    epoch  2 nproto/ref: best-threshold (in-sample) 122/148 = 0.82   leave-one-out 121/148 = 0.82
+    epoch  3 nproto    : best-threshold (in-sample) 125/148 = 0.84   leave-one-out 123/148 = 0.83
+    epoch  3 Hmean     : best-threshold (in-sample) 125/148 = 0.84   leave-one-out 117/148 = 0.79
+    epoch  3 Hind      : best-threshold (in-sample) 109/148 = 0.74   leave-one-out 108/148 = 0.73
+    epoch  3 top       : best-threshold (in-sample) 110/148 = 0.74   leave-one-out 108/148 = 0.73
+    epoch  3 nproto/ref: best-threshold (in-sample) 114/148 = 0.77   leave-one-out 113/148 = 0.76
+    epoch  5 nproto    : best-threshold (in-sample) 128/148 = 0.86   leave-one-out 121/148 = 0.82
+    epoch  5 Hmean     : best-threshold (in-sample) 131/148 = 0.89   leave-one-out 131/148 = 0.89
+    epoch  5 Hind      : best-threshold (in-sample) 107/148 = 0.72   leave-one-out 107/148 = 0.72
+    epoch  5 top       : best-threshold (in-sample) 122/148 = 0.82   leave-one-out 122/148 = 0.82
+    epoch  5 nproto/ref: best-threshold (in-sample) 126/148 = 0.85   leave-one-out 125/148 = 0.84
+    epoch 10 nproto    : best-threshold (in-sample) 136/148 = 0.92   leave-one-out 127/148 = 0.86
+    epoch 10 Hmean     : best-threshold (in-sample) 130/148 = 0.88   leave-one-out 124/148 = 0.84
+    epoch 10 Hind      : best-threshold (in-sample) 106/148 = 0.72   leave-one-out 106/148 = 0.72
+    epoch 10 top       : best-threshold (in-sample) 130/148 = 0.88   leave-one-out 130/148 = 0.88
+    epoch 10 nproto/ref: best-threshold (in-sample) 135/148 = 0.91   leave-one-out 134/148 = 0.91
+
+  subset: in scope (beta >= .97): n=138
+    formula x > x* (0 epochs of training): 135/138 = 0.98
+    epoch  1 nproto    : best-threshold (in-sample) 116/138 = 0.84   leave-one-out 116/138 = 0.84
+    epoch  1 Hmean     : best-threshold (in-sample) 101/138 = 0.73   leave-one-out 98/138 = 0.71
+    epoch  1 Hind      : best-threshold (in-sample) 97/138 = 0.70   leave-one-out 82/138 = 0.59
+    epoch  1 top       : best-threshold (in-sample) 110/138 = 0.80   leave-one-out 109/138 = 0.79
+    epoch  1 nproto/ref: best-threshold (in-sample) 117/138 = 0.85   leave-one-out 116/138 = 0.84
+    epoch  2 nproto    : best-threshold (in-sample) 115/138 = 0.83   leave-one-out 112/138 = 0.81
+    epoch  2 Hmean     : best-threshold (in-sample) 104/138 = 0.75   leave-one-out 103/138 = 0.75
+    epoch  2 Hind      : best-threshold (in-sample) 102/138 = 0.74   leave-one-out 102/138 = 0.74
+    epoch  2 top       : best-threshold (in-sample) 104/138 = 0.75   leave-one-out 101/138 = 0.73
+    epoch  2 nproto/ref: best-threshold (in-sample) 115/138 = 0.83   leave-one-out 114/138 = 0.83
+    epoch  3 nproto    : best-threshold (in-sample) 117/138 = 0.85   leave-one-out 115/138 = 0.83
+    epoch  3 Hmean     : best-threshold (in-sample) 117/138 = 0.85   leave-one-out 111/138 = 0.80
+    epoch  3 Hind      : best-threshold (in-sample) 103/138 = 0.75   leave-one-out 102/138 = 0.74
+    epoch  3 top       : best-threshold (in-sample) 103/138 = 0.75   leave-one-out 101/138 = 0.73
+    epoch  3 nproto/ref: best-threshold (in-sample) 108/138 = 0.78   leave-one-out 107/138 = 0.78
+    epoch  5 nproto    : best-threshold (in-sample) 119/138 = 0.86   leave-one-out 115/138 = 0.83
+    epoch  5 Hmean     : best-threshold (in-sample) 121/138 = 0.88   leave-one-out 119/138 = 0.86
+    epoch  5 Hind      : best-threshold (in-sample) 101/138 = 0.73   leave-one-out 91/138 = 0.66
+    epoch  5 top       : best-threshold (in-sample) 113/138 = 0.82   leave-one-out 112/138 = 0.81
+    epoch  5 nproto/ref: best-threshold (in-sample) 119/138 = 0.86   leave-one-out 118/138 = 0.86
+    epoch 10 nproto    : best-threshold (in-sample) 127/138 = 0.92   leave-one-out 124/138 = 0.90
+    epoch 10 Hmean     : best-threshold (in-sample) 122/138 = 0.88   leave-one-out 116/138 = 0.84
+    epoch 10 Hind      : best-threshold (in-sample) 102/138 = 0.74   leave-one-out 102/138 = 0.74
+    epoch 10 top       : best-threshold (in-sample) 120/138 = 0.87   leave-one-out 120/138 = 0.87
+    epoch 10 nproto/ref: best-threshold (in-sample) 128/138 = 0.93   leave-one-out 127/138 = 0.92
+
+  subset: near boundary |x-x*|/x* < .4, in scope: n=67
+    formula x > x* (0 epochs of training): 64/67 = 0.96
+    epoch  1 nproto    : best-threshold (in-sample) 49/67 = 0.73   leave-one-out 49/67 = 0.73
+    epoch  1 Hmean     : best-threshold (in-sample) 51/67 = 0.76   leave-one-out 42/67 = 0.63
+    epoch  1 Hind      : best-threshold (in-sample) 51/67 = 0.76   leave-one-out 42/67 = 0.63
+    epoch  1 top       : best-threshold (in-sample) 47/67 = 0.70   leave-one-out 46/67 = 0.69
+    epoch  1 nproto/ref: best-threshold (in-sample) 49/67 = 0.73   leave-one-out 41/67 = 0.61
+    epoch  2 nproto    : best-threshold (in-sample) 50/67 = 0.75   leave-one-out 49/67 = 0.73
+    epoch  2 Hmean     : best-threshold (in-sample) 45/67 = 0.67   leave-one-out 44/67 = 0.66
+    epoch  2 Hind      : best-threshold (in-sample) 46/67 = 0.69   leave-one-out 43/67 = 0.64
+    epoch  2 top       : best-threshold (in-sample) 44/67 = 0.66   leave-one-out 32/67 = 0.48
+    epoch  2 nproto/ref: best-threshold (in-sample) 52/67 = 0.78   leave-one-out 51/67 = 0.76
+    epoch  3 nproto    : best-threshold (in-sample) 51/67 = 0.76   leave-one-out 51/67 = 0.76
+    epoch  3 Hmean     : best-threshold (in-sample) 55/67 = 0.82   leave-one-out 50/67 = 0.75
+    epoch  3 Hind      : best-threshold (in-sample) 50/67 = 0.75   leave-one-out 46/67 = 0.69
+    epoch  3 top       : best-threshold (in-sample) 43/67 = 0.64   leave-one-out 40/67 = 0.60
+    epoch  3 nproto/ref: best-threshold (in-sample) 47/67 = 0.70   leave-one-out 46/67 = 0.69
+    epoch  5 nproto    : best-threshold (in-sample) 52/67 = 0.78   leave-one-out 48/67 = 0.72
+    epoch  5 Hmean     : best-threshold (in-sample) 61/67 = 0.91   leave-one-out 59/67 = 0.88
+    epoch  5 Hind      : best-threshold (in-sample) 54/67 = 0.81   leave-one-out 53/67 = 0.79
+    epoch  5 top       : best-threshold (in-sample) 49/67 = 0.73   leave-one-out 47/67 = 0.70
+    epoch  5 nproto/ref: best-threshold (in-sample) 51/67 = 0.76   leave-one-out 50/67 = 0.75
+    epoch 10 nproto    : best-threshold (in-sample) 58/67 = 0.87   leave-one-out 57/67 = 0.85
+    epoch 10 Hmean     : best-threshold (in-sample) 58/67 = 0.87   leave-one-out 53/67 = 0.79
+    epoch 10 Hind      : best-threshold (in-sample) 50/67 = 0.75   leave-one-out 42/67 = 0.63
+    epoch 10 top       : best-threshold (in-sample) 54/67 = 0.81   leave-one-out 52/67 = 0.78
+    epoch 10 nproto/ref: best-threshold (in-sample) 57/67 = 0.85   leave-one-out 55/67 = 0.82

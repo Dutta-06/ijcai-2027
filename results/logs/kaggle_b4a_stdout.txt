@@ -1,0 +1,740 @@
+cost per GPU (A0, A1, B0, B1): [324, 341, 323, 340] total configs 62
+PART A: 31 configs
+CIFAR-10 source: download
+  input: /kaggle/input [] []
+31 configs on 2 GPU(s): ['Tesla T4', 'Tesla T4']
+pixel rho c10_0.4_default: 0.8879 -> rho*0.1 = 0.0888
+[gpu1] PD_b0.999_x1.75_seed1 ep1 loss=7.224 Hind=0.84 Hmean=0.85 nproto=4 top=1.00 uniqW=4096 63s
+[gpu0] PD_b0.999_x1.25_seed2 ep1 loss=7.138 Hind=0.80 Hmean=0.81 nproto=5 top=1.00 uniqW=4096 64s
+[gpu1] PD_b0.999_x1.75_seed1 ep2 loss=6.893 Hind=0.80 Hmean=0.81 nproto=3 top=1.00 uniqW=4096 97s
+[gpu0] PD_b0.999_x1.25_seed2 ep2 loss=5.580 Hind=0.43 Hmean=0.44 nproto=1 top=1.00 uniqW=4096 99s
+[gpu1] PD_b0.999_x1.75_seed1 ep3 loss=6.618 Hind=0.79 Hmean=0.81 nproto=5 top=0.99 uniqW=4096 132s
+[gpu0] PD_b0.999_x1.25_seed2 ep3 loss=1.855 Hind=0.09 Hmean=0.10 nproto=2 top=1.00 uniqW=4096 136s
+[gpu1] PD_b0.999_x1.75_seed1 ep4 loss=7.054 Hind=0.88 Hmean=0.92 nproto=17 top=0.85 uniqW=4096 167s
+[gpu0] PD_b0.999_x1.25_seed2 ep4 loss=0.786 Hind=0.10 Hmean=0.12 nproto=3 top=0.99 uniqW=4096 173s
+[gpu1] PD_b0.999_x1.75_seed1 ep5 loss=7.608 Hind=0.89 Hmean=0.96 nproto=36 top=0.39 uniqW=4096 203s
+[gpu0] PD_b0.999_x1.25_seed2 ep5 loss=1.359 Hind=0.21 Hmean=0.26 nproto=11 top=0.95 uniqW=4096 210s
+[gpu1] PD_b0.999_x1.75_seed1 ep6 loss=7.411 Hind=0.81 Hmean=0.91 nproto=46 top=0.33 uniqW=4096 238s
+[gpu0] PD_b0.999_x1.25_seed2 ep6 loss=2.663 Hind=0.36 Hmean=0.47 nproto=18 top=0.70 uniqW=4096 247s
+[gpu1] PD_b0.999_x1.75_seed1 ep7 loss=6.574 Hind=0.67 Hmean=0.81 nproto=50 top=0.23 uniqW=4096 274s
+[gpu0] PD_b0.999_x1.25_seed2 ep7 loss=3.767 Hind=0.40 Hmean=0.55 nproto=17 top=0.32 uniqW=4096 285s
+[gpu1] PD_b0.999_x1.75_seed1 ep8 loss=5.517 Hind=0.52 Hmean=0.71 nproto=65 top=0.13 uniqW=4096 310s
+[gpu0] PD_b0.999_x1.25_seed2 ep8 loss=3.580 Hind=0.31 Hmean=0.46 nproto=12 top=0.36 uniqW=4096 323s
+[gpu1] PD_b0.999_x1.75_seed1 ep9 loss=4.495 Hind=0.40 Hmean=0.63 nproto=61 top=0.14 uniqW=4096 345s
+[gpu0] PD_b0.999_x1.25_seed2 ep9 loss=2.735 Hind=0.22 Hmean=0.38 nproto=11 top=0.36 uniqW=4096 360s
+[gpu1] PD_b0.999_x1.75_seed1 ep10 loss=3.710 Hind=0.31 Hmean=0.58 nproto=65 top=0.12 uniqW=4096 381s
+[gpu0] PD_b0.999_x1.25_seed2 ep10 loss=2.302 Hind=0.20 Hmean=0.38 nproto=15 top=0.33 uniqW=4096 398s
+[gpu1] PD_b0.999_x1.75_seed1 ep11 loss=3.207 Hind=0.26 Hmean=0.56 nproto=72 top=0.09 uniqW=4096 417s
+[gpu0] PD_b0.999_x1.25_seed2 ep11 loss=2.345 Hind=0.21 Hmean=0.42 nproto=21 top=0.24 uniqW=4096 435s
+[gpu1] PD_b0.999_x1.75_seed1 ep12 loss=2.925 Hind=0.23 Hmean=0.56 nproto=96 top=0.07 uniqW=4096 453s
+[gpu0] PD_b0.999_x1.25_seed2 ep12 loss=2.256 Hind=0.16 Hmean=0.38 nproto=27 top=0.26 uniqW=4096 472s
+[gpu1] PD_b0.999_x1.75_seed1 ep13 loss=2.802 Hind=0.21 Hmean=0.57 nproto=115 top=0.06 uniqW=4096 489s
+[gpu0] PD_b0.999_x1.25_seed2 ep13 loss=1.676 Hind=0.11 Hmean=0.32 nproto=25 top=0.41 uniqW=4096 510s
+[gpu1] PD_b0.999_x1.75_seed1 ep14 loss=2.717 Hind=0.19 Hmean=0.58 nproto=143 top=0.06 uniqW=4096 525s
+[gpu0] PD_b0.999_x1.25_seed2 ep14 loss=1.307 Hind=0.09 Hmean=0.31 nproto=23 top=0.41 uniqW=4096 548s
+[gpu1] PD_b0.999_x1.75_seed1 ep15 loss=2.622 Hind=0.18 Hmean=0.59 nproto=167 top=0.06 uniqW=4096 561s
+[gpu0] PD_b0.999_x1.25_seed2 ep15 loss=1.250 Hind=0.09 Hmean=0.33 nproto=31 top=0.32 uniqW=4096 585s
+[gpu1] PD_b0.999_x1.75_seed1 ep16 loss=2.509 Hind=0.16 Hmean=0.59 nproto=178 top=0.05 uniqW=4096 597s
+[gpu0] PD_b0.999_x1.25_seed2 ep16 loss=1.318 Hind=0.09 Hmean=0.36 nproto=35 top=0.21 uniqW=4096 623s
+[gpu1] PD_b0.999_x1.75_seed1 ep17 loss=2.418 Hind=0.15 Hmean=0.59 nproto=184 top=0.05 uniqW=4096 633s
+[gpu0] PD_b0.999_x1.25_seed2 ep17 loss=1.439 Hind=0.09 Hmean=0.39 nproto=39 top=0.13 uniqW=4096 660s
+[gpu1] PD_b0.999_x1.75_seed1 ep18 loss=2.354 Hind=0.14 Hmean=0.60 nproto=197 top=0.04 uniqW=4096 669s
+[gpu0] PD_b0.999_x1.25_seed2 ep18 loss=1.520 Hind=0.10 Hmean=0.41 nproto=46 top=0.10 uniqW=4096 698s
+[gpu1] PD_b0.999_x1.75_seed1 ep19 loss=2.275 Hind=0.13 Hmean=0.60 nproto=205 top=0.03 uniqW=4096 705s
+[gpu0] PD_b0.999_x1.25_seed2 ep19 loss=1.592 Hind=0.10 Hmean=0.43 nproto=53 top=0.11 uniqW=4096 735s
+[gpu1] PD_b0.999_x1.75_seed1 ep20 loss=2.228 Hind=0.13 Hmean=0.60 nproto=208 top=0.03 uniqW=4087 741s
+[gpu0] PD_b0.999_x1.25_seed2 ep20 loss=1.618 Hind=0.10 Hmean=0.44 nproto=52 top=0.10 uniqW=4096 773s
+[gpu1] PD_b0.999_x1.75_seed1 ep21 loss=2.178 Hind=0.12 Hmean=0.60 nproto=218 top=0.03 uniqW=3850 777s
+[gpu0] PD_b0.999_x1.25_seed2 ep21 loss=1.564 Hind=0.09 Hmean=0.43 nproto=53 top=0.09 uniqW=4096 810s
+[gpu1] PD_b0.999_x1.75_seed1 ep22 loss=2.152 Hind=0.12 Hmean=0.61 nproto=224 top=0.03 uniqW=2881 813s
+[gpu0] PD_b0.999_x1.25_seed2 ep22 loss=1.452 Hind=0.08 Hmean=0.41 nproto=49 top=0.10 uniqW=4048 848s
+[gpu1] PD_b0.999_x1.75_seed1 ep23 loss=2.129 Hind=0.12 Hmean=0.62 nproto=230 top=0.03 uniqW=1653 849s
+[gpu1] PD_b0.999_x1.75_seed1 ep24 loss=2.121 Hind=0.11 Hmean=0.62 nproto=240 top=0.03 uniqW=1149 885s
+[gpu0] PD_b0.999_x1.25_seed2 ep23 loss=1.356 Hind=0.07 Hmean=0.40 nproto=49 top=0.10 uniqW=3766 886s
+[gpu1] PD_b0.999_x1.75_seed1 ep25 loss=2.116 Hind=0.11 Hmean=0.63 nproto=242 top=0.02 uniqW=900 921s
+[gpu0] PD_b0.999_x1.25_seed2 ep24 loss=1.294 Hind=0.07 Hmean=0.40 nproto=50 top=0.10 uniqW=2758 923s
+[gpu1] PD_b0.999_x1.75_seed1 ep26 loss=2.089 Hind=0.11 Hmean=0.63 nproto=247 top=0.02 uniqW=749 957s
+[gpu0] PD_b0.999_x1.25_seed2 ep25 loss=1.272 Hind=0.07 Hmean=0.41 nproto=53 top=0.10 uniqW=1506 961s
+[gpu1] PD_b0.999_x1.75_seed1 ep27 loss=2.073 Hind=0.11 Hmean=0.64 nproto=250 top=0.02 uniqW=643 993s
+[gpu0] PD_b0.999_x1.25_seed2 ep26 loss=1.271 Hind=0.07 Hmean=0.41 nproto=55 top=0.09 uniqW=819 998s
+[gpu1] PD_b0.999_x1.75_seed1 ep28 loss=2.053 Hind=0.10 Hmean=0.64 nproto=256 top=0.02 uniqW=572 1029s
+[gpu0] PD_b0.999_x1.25_seed2 ep27 loss=1.285 Hind=0.07 Hmean=0.42 nproto=58 top=0.09 uniqW=552 1036s
+[gpu1] PD_b0.999_x1.75_seed1 ep29 loss=2.034 Hind=0.10 Hmean=0.64 nproto=261 top=0.02 uniqW=521 1065s
+[gpu0] PD_b0.999_x1.25_seed2 ep28 loss=1.306 Hind=0.07 Hmean=0.43 nproto=60 top=0.08 uniqW=426 1074s
+[gpu1] PD_b0.999_x1.75_seed1 ep30 loss=2.015 Hind=0.10 Hmean=0.64 nproto=265 top=0.02 uniqW=481 1101s
+[gpu0] PD_b0.999_x1.25_seed2 ep29 loss=1.321 Hind=0.07 Hmean=0.44 nproto=63 top=0.08 uniqW=342 1111s
+[gpu0] PD_b0.999_x1.25_seed2 ep30 loss=1.340 Hind=0.07 Hmean=0.45 nproto=64 top=0.08 uniqW=278 1149s
+[gpu1] DONE PD_b0.999_x1.75_seed1 knn=0.546 lin=0.6265999674797058 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.969/0.966 gamma=4.634728425831468
+[gpu0] DONE PD_b0.999_x1.25_seed2 knn=0.480 lin=0.5770999789237976 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.968/0.964 gamma=3.618798429347929
+[gpu1] W_t0.07_x0.6_seed1 ep1 loss=8.161 Hind=1.00 Hmean=1.00 nproto=101 top=0.31 uniqW=4096 36s
+[gpu1] W_t0.07_x0.6_seed1 ep2 loss=8.208 Hind=0.97 Hmean=0.97 nproto=2 top=1.00 uniqW=4096 72s
+[gpu0] W_t0.07_x0.25_seed2 ep1 loss=7.957 Hind=0.97 Hmean=0.97 nproto=2 top=1.00 uniqW=4096 37s
+[gpu1] W_t0.07_x0.6_seed1 ep3 loss=8.190 Hind=0.99 Hmean=1.00 nproto=37 top=0.18 uniqW=4096 108s
+[gpu0] W_t0.07_x0.25_seed2 ep2 loss=8.219 Hind=1.00 Hmean=1.00 nproto=26 top=0.27 uniqW=4096 75s
+[gpu1] W_t0.07_x0.6_seed1 ep4 loss=8.195 Hind=0.97 Hmean=0.98 nproto=17 top=0.40 uniqW=4096 143s
+[gpu0] W_t0.07_x0.25_seed2 ep3 loss=7.961 Hind=0.89 Hmean=0.89 nproto=4 top=0.97 uniqW=4096 112s
+[gpu1] W_t0.07_x0.6_seed1 ep5 loss=8.042 Hind=0.94 Hmean=0.98 nproto=15 top=0.31 uniqW=4096 179s
+[gpu0] W_t0.07_x0.25_seed2 ep4 loss=6.300 Hind=0.66 Hmean=0.68 nproto=5 top=0.90 uniqW=4096 149s
+[gpu1] W_t0.07_x0.6_seed1 ep6 loss=7.526 Hind=0.84 Hmean=0.92 nproto=22 top=0.28 uniqW=4096 215s
+[gpu0] W_t0.07_x0.25_seed2 ep5 loss=6.632 Hind=0.89 Hmean=0.94 nproto=5 top=0.34 uniqW=4096 187s
+[gpu1] W_t0.07_x0.6_seed1 ep7 loss=7.016 Hind=0.80 Hmean=0.92 nproto=31 top=0.22 uniqW=4096 251s
+[gpu0] W_t0.07_x0.25_seed2 ep6 loss=7.010 Hind=0.71 Hmean=0.79 nproto=15 top=0.25 uniqW=4096 224s
+[gpu1] W_t0.07_x0.6_seed1 ep8 loss=6.802 Hind=0.76 Hmean=0.91 nproto=58 top=0.13 uniqW=4096 287s
+[gpu0] W_t0.07_x0.25_seed2 ep7 loss=4.938 Hind=0.46 Hmean=0.57 nproto=11 top=0.37 uniqW=4096 262s
+[gpu1] W_t0.07_x0.6_seed1 ep9 loss=6.440 Hind=0.71 Hmean=0.89 nproto=80 top=0.17 uniqW=4096 323s
+[gpu0] W_t0.07_x0.25_seed2 ep8 loss=3.998 Hind=0.50 Hmean=0.64 nproto=20 top=0.26 uniqW=4096 299s
+[gpu1] W_t0.07_x0.6_seed1 ep10 loss=6.065 Hind=0.66 Hmean=0.87 nproto=101 top=0.10 uniqW=4096 359s
+[gpu0] W_t0.07_x0.25_seed2 ep9 loss=5.142 Hind=0.60 Hmean=0.77 nproto=38 top=0.14 uniqW=4096 337s
+[gpu1] W_t0.07_x0.6_seed1 ep11 loss=5.758 Hind=0.62 Hmean=0.86 nproto=134 top=0.09 uniqW=4096 395s
+[gpu0] W_t0.07_x0.25_seed2 ep10 loss=4.706 Hind=0.46 Hmean=0.65 nproto=36 top=0.25 uniqW=4096 374s
+[gpu1] W_t0.07_x0.6_seed1 ep12 loss=5.531 Hind=0.59 Hmean=0.86 nproto=182 top=0.06 uniqW=4096 431s
+[gpu0] W_t0.07_x0.25_seed2 ep11 loss=4.249 Hind=0.49 Hmean=0.71 nproto=71 top=0.11 uniqW=4096 412s
+[gpu1] W_t0.07_x0.6_seed1 ep13 loss=5.313 Hind=0.56 Hmean=0.85 nproto=220 top=0.03 uniqW=4095 467s
+[gpu1] W_t0.07_x0.6_seed1 ep14 loss=5.091 Hind=0.54 Hmean=0.85 nproto=245 top=0.03 uniqW=4095 504s
+[gpu0] W_t0.07_x0.25_seed2 ep12 loss=4.450 Hind=0.47 Hmean=0.71 nproto=78 top=0.07 uniqW=4096 450s
+[gpu1] W_t0.07_x0.6_seed1 ep15 loss=4.965 Hind=0.52 Hmean=0.85 nproto=320 top=0.03 uniqW=4094 540s
+[gpu0] W_t0.07_x0.25_seed2 ep13 loss=4.243 Hind=0.45 Hmean=0.71 nproto=95 top=0.07 uniqW=4096 487s
+[gpu1] W_t0.07_x0.6_seed1 ep16 loss=4.863 Hind=0.51 Hmean=0.85 nproto=402 top=0.03 uniqW=4083 576s
+[gpu0] W_t0.07_x0.25_seed2 ep14 loss=3.886 Hind=0.37 Hmean=0.64 nproto=81 top=0.11 uniqW=4096 525s
+[gpu1] W_t0.07_x0.6_seed1 ep17 loss=4.752 Hind=0.49 Hmean=0.85 nproto=460 top=0.02 uniqW=4070 612s
+[gpu0] W_t0.07_x0.25_seed2 ep15 loss=3.216 Hind=0.31 Hmean=0.59 nproto=71 top=0.09 uniqW=4096 562s
+[gpu1] W_t0.07_x0.6_seed1 ep18 loss=4.670 Hind=0.48 Hmean=0.86 nproto=520 top=0.02 uniqW=4008 648s
+[gpu0] W_t0.07_x0.25_seed2 ep16 loss=2.983 Hind=0.30 Hmean=0.59 nproto=74 top=0.07 uniqW=4093 600s
+[gpu1] W_t0.07_x0.6_seed1 ep19 loss=4.581 Hind=0.47 Hmean=0.86 nproto=580 top=0.02 uniqW=3835 684s
+[gpu0] W_t0.07_x0.25_seed2 ep17 loss=3.117 Hind=0.33 Hmean=0.64 nproto=111 top=0.05 uniqW=4093 638s
+[gpu1] W_t0.07_x0.6_seed1 ep20 loss=4.492 Hind=0.46 Hmean=0.86 nproto=643 top=0.02 uniqW=3585 720s
+[gpu0] W_t0.07_x0.25_seed2 ep18 loss=2.969 Hind=0.29 Hmean=0.60 nproto=99 top=0.07 uniqW=4092 675s
+[gpu1] W_t0.07_x0.6_seed1 ep21 loss=4.407 Hind=0.45 Hmean=0.87 nproto=689 top=0.02 uniqW=3204 756s
+[gpu0] W_t0.07_x0.25_seed2 ep19 loss=2.772 Hind=0.25 Hmean=0.58 nproto=88 top=0.07 uniqW=4086 713s
+[gpu1] W_t0.07_x0.6_seed1 ep22 loss=4.332 Hind=0.44 Hmean=0.87 nproto=740 top=0.02 uniqW=2911 792s
+[gpu0] W_t0.07_x0.25_seed2 ep20 loss=2.410 Hind=0.23 Hmean=0.55 nproto=89 top=0.08 uniqW=4065 750s
+[gpu1] W_t0.07_x0.6_seed1 ep23 loss=4.255 Hind=0.43 Hmean=0.87 nproto=799 top=0.02 uniqW=2690 828s
+[gpu0] W_t0.07_x0.25_seed2 ep21 loss=2.435 Hind=0.24 Hmean=0.57 nproto=102 top=0.06 uniqW=4022 788s
+[gpu1] W_t0.07_x0.6_seed1 ep24 loss=4.201 Hind=0.42 Hmean=0.87 nproto=837 top=0.02 uniqW=2518 864s
+[gpu0] W_t0.07_x0.25_seed2 ep22 loss=2.326 Hind=0.22 Hmean=0.56 nproto=109 top=0.08 uniqW=3916 826s
+[gpu1] W_t0.07_x0.6_seed1 ep25 loss=4.153 Hind=0.42 Hmean=0.88 nproto=879 top=0.01 uniqW=2455 900s
+[gpu0] W_t0.07_x0.25_seed2 ep23 loss=2.280 Hind=0.21 Hmean=0.55 nproto=95 top=0.05 uniqW=3724 863s
+[gpu1] W_t0.07_x0.6_seed1 ep26 loss=4.089 Hind=0.41 Hmean=0.88 nproto=909 top=0.01 uniqW=2412 936s
+[gpu0] W_t0.07_x0.25_seed2 ep24 loss=2.081 Hind=0.20 Hmean=0.54 nproto=99 top=0.07 uniqW=3334 901s
+[gpu1] W_t0.07_x0.6_seed1 ep27 loss=4.033 Hind=0.40 Hmean=0.88 nproto=930 top=0.01 uniqW=2392 973s
+[gpu0] W_t0.07_x0.25_seed2 ep25 loss=1.968 Hind=0.17 Hmean=0.51 nproto=84 top=0.08 uniqW=2880 938s
+[gpu1] W_t0.07_x0.6_seed1 ep28 loss=3.981 Hind=0.39 Hmean=0.88 nproto=987 top=0.01 uniqW=2395 1009s
+[gpu0] W_t0.07_x0.25_seed2 ep26 loss=1.822 Hind=0.17 Hmean=0.51 nproto=79 top=0.08 uniqW=2536 976s
+[gpu1] W_t0.07_x0.6_seed1 ep29 loss=3.928 Hind=0.39 Hmean=0.89 nproto=1037 top=0.01 uniqW=2406 1045s
+[gpu0] W_t0.07_x0.25_seed2 ep27 loss=1.660 Hind=0.14 Hmean=0.46 nproto=57 top=0.08 uniqW=2434 1014s
+[gpu1] W_t0.07_x0.6_seed1 ep30 loss=3.879 Hind=0.38 Hmean=0.89 nproto=1061 top=0.01 uniqW=2415 1081s
+[gpu0] W_t0.07_x0.25_seed2 ep28 loss=1.460 Hind=0.13 Hmean=0.44 nproto=50 top=0.11 uniqW=2226 1051s
+[gpu0] W_t0.07_x0.25_seed2 ep29 loss=1.536 Hind=0.15 Hmean=0.46 nproto=62 top=0.11 uniqW=2074 1089s
+[gpu1] DONE W_t0.07_x0.6_seed1 knn=0.584 lin=0.6718999743461609 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.983/0.981 gamma=2.4704423661852815
+[gpu0] W_t0.07_x0.25_seed2 ep30 loss=1.661 Hind=0.16 Hmean=0.48 nproto=67 top=0.07 uniqW=1906 1126s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep1 loss=7.977 Hind=0.99 Hmean=0.99 nproto=55 top=0.35 uniqW=4096 36s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep2 loss=8.012 Hind=0.85 Hmean=0.92 nproto=36 top=0.25 uniqW=4096 72s
+[gpu0] DONE W_t0.07_x0.25_seed2 knn=0.562 lin=0.6486999988555908 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.982/0.979 gamma=1.745219932903791
+[gpu1] KICK_b0.996_t0.04_x2.5 ep3 loss=5.549 Hind=0.49 Hmean=0.67 nproto=37 top=0.25 uniqW=4096 108s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep4 loss=4.554 Hind=0.42 Hmean=0.67 nproto=91 top=0.10 uniqW=4096 144s
+[gpu0] K65536_x4.0 ep1 loss=10.907 Hind=0.99 Hmean=1.00 nproto=257 top=0.26 uniqW=-1 46s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep5 loss=4.071 Hind=0.34 Hmean=0.66 nproto=122 top=0.06 uniqW=4096 180s
+[gpu0] K65536_x4.0 ep2 loss=10.810 Hind=0.92 Hmean=0.97 nproto=77 top=0.14 uniqW=-1 92s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep6 loss=3.583 Hind=0.27 Hmean=0.65 nproto=172 top=0.05 uniqW=4096 216s
+[gpu0] K65536_x4.0 ep3 loss=9.406 Hind=0.71 Hmean=0.84 nproto=96 top=0.12 uniqW=-1 138s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep7 loss=3.171 Hind=0.22 Hmean=0.64 nproto=205 top=0.04 uniqW=4096 252s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep8 loss=2.868 Hind=0.18 Hmean=0.64 nproto=237 top=0.03 uniqW=4096 288s
+[gpu0] K65536_x4.0 ep4 loss=7.985 Hind=0.59 Hmean=0.79 nproto=189 top=0.05 uniqW=-1 184s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep9 loss=2.676 Hind=0.16 Hmean=0.65 nproto=265 top=0.03 uniqW=4096 324s
+[gpu0] K65536_x4.0 ep5 loss=6.946 Hind=0.48 Hmean=0.74 nproto=298 top=0.04 uniqW=-1 230s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep10 loss=2.539 Hind=0.14 Hmean=0.65 nproto=279 top=0.02 uniqW=4058 360s
+[gpu0] K65536_x4.0 ep6 loss=6.130 Hind=0.41 Hmean=0.72 nproto=466 top=0.03 uniqW=-1 276s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep11 loss=2.447 Hind=0.13 Hmean=0.66 nproto=299 top=0.02 uniqW=3596 397s
+[gpu0] K65536_x4.0 ep7 loss=5.524 Hind=0.35 Hmean=0.70 nproto=619 top=0.02 uniqW=-1 323s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep12 loss=2.364 Hind=0.12 Hmean=0.66 nproto=304 top=0.02 uniqW=2102 433s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep13 loss=2.296 Hind=0.12 Hmean=0.66 nproto=311 top=0.02 uniqW=1288 469s
+[gpu0] K65536_x4.0 ep8 loss=5.084 Hind=0.31 Hmean=0.69 nproto=829 top=0.02 uniqW=-1 369s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep14 loss=2.221 Hind=0.11 Hmean=0.67 nproto=312 top=0.02 uniqW=977 505s
+[gpu0] K65536_x4.0 ep9 loss=4.774 Hind=0.28 Hmean=0.69 nproto=969 top=0.02 uniqW=-1 415s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep15 loss=2.175 Hind=0.11 Hmean=0.67 nproto=319 top=0.02 uniqW=791 541s
+[gpu0] K65536_x4.0 ep10 loss=4.535 Hind=0.26 Hmean=0.69 nproto=1074 top=0.01 uniqW=-1 462s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep16 loss=2.118 Hind=0.10 Hmean=0.67 nproto=325 top=0.02 uniqW=667 577s
+[gpu0] K65536_x4.0 ep11 loss=4.365 Hind=0.24 Hmean=0.69 nproto=1146 top=0.01 uniqW=-1 508s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep17 loss=2.074 Hind=0.10 Hmean=0.67 nproto=328 top=0.02 uniqW=592 613s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep18 loss=2.027 Hind=0.09 Hmean=0.67 nproto=326 top=0.02 uniqW=539 649s
+[gpu0] K65536_x4.0 ep12 loss=4.208 Hind=0.23 Hmean=0.69 nproto=1201 top=0.01 uniqW=-1 554s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep19 loss=1.995 Hind=0.09 Hmean=0.67 nproto=326 top=0.02 uniqW=503 685s
+[gpu0] K65536_x4.0 ep13 loss=4.086 Hind=0.22 Hmean=0.69 nproto=1227 top=0.01 uniqW=-1 600s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep20 loss=1.966 Hind=0.09 Hmean=0.67 nproto=326 top=0.02 uniqW=466 721s
+[gpu0] K65536_x4.0 ep14 loss=3.969 Hind=0.21 Hmean=0.69 nproto=1236 top=0.01 uniqW=-1 646s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep21 loss=1.926 Hind=0.09 Hmean=0.67 nproto=325 top=0.02 uniqW=434 757s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep22 loss=1.900 Hind=0.08 Hmean=0.67 nproto=325 top=0.02 uniqW=416 794s
+[gpu0] K65536_x4.0 ep15 loss=3.873 Hind=0.20 Hmean=0.69 nproto=1258 top=0.01 uniqW=-1 693s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep23 loss=1.872 Hind=0.08 Hmean=0.68 nproto=328 top=0.02 uniqW=401 830s
+[gpu0] K65536_x4.0 ep16 loss=3.788 Hind=0.19 Hmean=0.69 nproto=1286 top=0.01 uniqW=-1 739s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep24 loss=1.848 Hind=0.08 Hmean=0.68 nproto=330 top=0.02 uniqW=386 866s
+[gpu0] K65536_x4.0 ep17 loss=3.712 Hind=0.18 Hmean=0.69 nproto=1288 top=0.01 uniqW=-1 785s
+[gpu1] KICK_b0.996_t0.04_x2.5 ep25 loss=1.820 Hind=0.08 Hmean=0.68 nproto=331 top=0.02 uniqW=377 902s
+[gpu1] KICK KICK_b0.996_t0.04_x2.5 delta=0.01600 pre=200 bin=5 top_mass=0.968 c=[-0.001486, -0.0015, -0.00151, -0.001517, -0.001521, -0.001532, -0.001533, -0.001532, -0.001537, -0.001542, -0.001552, -0.001564, -0.00157, -0.001577, -0.001584, -0.001585, -0.001576, -0.001566, -0.001564, -0.001558, -0.001566, -0.001568, -0.001562, -0.001562, -0.001548, -0.001536, -0.001531, -0.001526, -0.001522, -0.001517, -0.001512, -0.001508, -0.001497, -0.00148, -0.001456, -0.001446, -0.00144, -0.001423, -0.001405, -0.001387, 0.014159, 0.013414, 0.012689, 0.011992, 0.011333, 0.010683, 0.010056, 0.009448, 0.008853, 0.008279, 0.007713, 0.007148, 0.006616, 0.006095, 0.005573, 0.005075, 0.00459, 0.004126, 0.00367, 0.003214, 0.002784, 0.002356, 0.001928, 0.001519, 0.00112, 0.000733, 0.000352, -1.8e-05, -0.000371, -0.000714, -0.001043, -0.001367, -0.001679, -0.001985, -0.002282, -0.002572, -0.002851, -0.003124, -0.003382, -0.003639, -0.003883, -0.004123, -0.00436, -0.004567, -0.004775, -0.004964, -0.005149, -0.005323, -0.005496, -0.005663, -0.005818, -0.005965, -0.006105, -0.006245, -0.006364, -0.006481, -0.006597, -0.006701, -0.006801, -0.006891, -0.006979, -0.007064, -0.007142, -0.007208, -0.007268, -0.007326, -0.007376, -0.007421, -0.00747, -0.007508, -0.007533, -0.007558, -0.007572, -0.007586, -0.007602, -0.007618, -0.007622, -0.00762, -0.007613, -0.0076, -0.007588, -0.007581, -0.007574, -0.007544, -0.007513, -0.007482, -0.007447, -0.007419, -0.00739, -0.007345, -0.007291, -0.007245, -0.007204, -0.007162, -0.007109, -0.007044, -0.006989, -0.006928, -0.006877, -0.006812, -0.006744, -0.006666, -0.006583, -0.006513, -0.006435, -0.006354, -0.00627, -0.006181, -0.006091, -0.006007, -0.005915, -0.005836, -0.005757, -0.005677, -0.00559, -0.00551, -0.005431, -0.005347, -0.005255, -0.005173, -0.005094, -0.005008, -0.004926, -0.004835, -0.004737, -0.004652, -0.004561, -0.004474, -0.004387, -0.004294, -0.004199, -0.004107, -0.00402, -0.003938, -0.003852, -0.003765, -0.00369, -0.0036, -0.003513, -0.003432, -0.003354, -0.003275, -0.003193, -0.003105, -0.003025, -0.002936, -0.002851, -0.002762, -0.002681, -0.00261, -0.002531, -0.002459, -0.002384, -0.002307, -0.002235, -0.002168, -0.002094, -0.002014, -0.001944, -0.001873, -0.001804, -0.001743, -0.00168, -0.001604, -0.001529, -0.001465, -0.001399, -0.001332, -0.001267, -0.001197, -0.001135, -0.001065, -0.001008, -0.000942, -0.000888, -0.000832, -0.000763, -0.000707, -0.000652, -0.000596, -0.000543, -0.000489, -0.000428, -0.000369, -0.000319, -0.000267, -0.000208, -0.000159, -0.000117, -6.4e-05, -7e-06, 4.6e-05, 9.9e-05, 0.000146, 0.000192, 0.000239, 0.000285, 0.000328, 0.000362, 0.000389, 0.000423, 0.00047, 0.000502, 0.000541, 0.000569, 0.000595, 0.000618, 0.000652, 0.000683, 0.000709, 0.000735, 0.00077, 0.000788, 0.000811, 0.000832, 0.000852, 0.000878, 0.000897, 0.000921, 0.000944, 0.00098, 0.001005, 0.001028, 0.001051, 0.001083, 0.00112, 0.001146, 0.00117, 0.001186, 0.001196, 0.001218, 0.001241, 0.001248, 0.001268, 0.001281, 0.0013, 0.001308, 0.00133, 0.001347, 0.001363, 0.00138, 0.001399, 0.001409, 0.001406, 0.001413, 0.00142, 0.001433, 0.001449, 0.001458, 0.001471, 0.001478, 0.001475, 0.00148, 0.00148, 0.001478, 0.001479, 0.001486, 0.001499, 0.0015, 0.001498, 0.001499, 0.001503, 0.001507, 0.001511, 0.001515, 0.001522, 0.001533, 0.001547, 0.001559, 0.001562, 0.001562, 0.001574, 0.001574, 0.001575, 0.001581, 0.001592, 0.001595, 0.00159, 0.001593, 0.001586, 0.001586, 0.001585, 0.001583, 0.001579, 0.001568, 0.001562, 0.001563, 0.001559, 0.001552, 0.001554, 0.001546, 0.001526, 0.001522, 0.001516, 0.001517, 0.001522, 0.001524, 0.001519, 0.001503, 0.001504, 0.001497, 0.001491, 0.001494, 0.001486, 0.001475, 0.001471, 0.001471, 0.00146, 0.001447, 0.001443, 0.001441, 0.00143, 0.001423, 0.001411, 0.001403, 0.001385, 0.00139, 0.001392, 0.001391, 0.001391, 0.001392, 0.001395, 0.001387, 0.001367, 0.001353, 0.001332, 0.001316, 0.001304, 0.001301, 0.001291, 0.001277, 0.001269, 0.001261, 0.001258, 0.001266, 0.001263, 0.001257, 0.001247, 0.001236, 0.001223, 0.001219, 0.001218, 0.001214, 0.001211, 0.001205, 0.001197, 0.001197, 0.001193, 0.001194, 0.001194, 0.001196, 0.001193, 0.001189, 0.001188, 0.001175, 0.001162, 0.001162, 0.001159, 0.001146, 0.001138, 0.001127, 0.001108, 0.001098, 0.001083, 0.00109, 0.001092, 0.001084, 0.001058, 0.001039, 0.001026, 0.001015, 0.001005, 0.000995, 0.000977, 0.000967, 0.000957, 0.000955, 0.000944, 0.000932, 0.000915, 0.000911, 0.000919, 0.000911, 0.000892, 0.000888, 0.000882, 0.000885, 0.000883, 0.000881, 0.000879, 0.000876, 0.000876, 0.000886, 0.000879, 0.00088, 0.00088, 0.000874, 0.000865, 0.000862, 0.000852, 0.000843, 0.000844, 0.000838, 0.000836, 0.000831, 0.000826, 0.00083, 0.000843, 0.000854, 0.000847, 0.000843, 0.000841, 0.000837, 0.000831, 0.000822, 0.00082, 0.000815, 0.000812, 0.000805, 0.000815, 0.000817, 0.000811, 0.000814, 0.00082, 0.000823, 0.000821, 0.000811, 0.000814, 0.000799, 0.000806, 0.00081, 0.000808, 0.000805, 0.000819, 0.000819, 0.00081, 0.000823, 0.000829, 0.000814, 0.000812, 0.000811, 0.000802, 0.000797, 0.000802, 0.0008, 0.00079, 0.000791, 0.000793, 0.000801, 0.000809, 0.000811, 0.000814, 0.000827, 0.000842, 0.000841, 0.000851, 0.000857, 0.000856, 0.000858, 0.00086, 0.000867, 0.000864, 0.000863, 0.000863, 0.000867, 0.000862, 0.000879, 0.000879, 0.000886, 0.000895, 0.0009, 0.00091, 0.000913, 0.000909, 0.000906, 0.000906, 0.000904, 0.000906, 0.0009, 0.000888, 0.000881, 0.00088, 0.000875, 0.000878, 0.000879, 0.000873, 0.000869, 0.000863, 0.000865, 0.000856, 0.000849, 0.000855, 0.000852, 0.000841, 0.000836, 0.000827, 0.000825, 0.000828, 0.000831, 0.000829] v=[-0.001627, -0.001774, -0.001665, -0.00162, -0.001739, -0.001645, -0.001473, -0.001498, -0.001665, -0.001745, -0.001806, -0.001741, -0.001715, -0.001582, -0.001788, -0.00152, -0.001395, -0.001418, -0.001471, -0.001493, -0.001711, -0.001691, -0.001382, -0.001445, -0.001356, -0.001268, -0.001418, -0.001374, -0.001489, -0.001484, -0.001383, -0.00137, -0.00117, -0.001129, -0.001066, -0.001362, -0.001187, -0.001107, -0.00109, -0.000912, -0.001119, -0.001024, -0.001535, -0.001382, -0.001688, -0.00207, -0.002123, -0.002508, -0.002903, -0.002749, -0.003672, -0.003731, -0.003875, -0.004129, -0.004684, -0.004534, -0.00496, -0.004931, -0.005435, -0.005611, -0.005543, -0.006234, -0.00638, -0.00645, -0.006808, -0.006805, -0.007134, -0.007181, -0.007299, -0.007434, -0.007434, -0.007725, -0.007887, -0.007915, -0.008041, -0.008282, -0.00835, -0.008377, -0.008563, -0.008503, -0.008639, -0.009028, -0.008705, -0.008711, -0.008836, -0.008582, -0.008657, -0.008791, -0.008826, -0.008923, -0.008915, -0.008672, -0.008958, -0.008876, -0.008636, -0.008748, -0.008864, -0.008726, -0.008733, -0.008669, -0.008563, -0.008836, -0.008577, -0.008458, -0.008392, -0.008447, -0.008267, -0.008375, -0.008331, -0.008242, -0.007928, -0.00787, -0.008016, -0.007869, -0.007896, -0.007844, -0.007742, -0.007399, -0.007454, -0.007443, -0.00734, -0.007473, -0.00719, -0.006929, -0.006943, -0.006817, -0.006731, -0.00689, -0.006908, -0.006242, -0.00618, -0.006392, -0.006429, -0.006347, -0.005903, -0.005737, -0.005899, -0.005779, -0.005877, -0.005431, -0.005437, -0.004931, -0.004997, -0.005167, -0.004875, -0.004614, -0.004598, -0.004556, -0.004122, -0.004501, -0.004014, -0.004359, -0.004228, -0.004085, -0.003758, -0.004016, -0.003836, -0.003512, -0.003605, -0.003501, -0.003609, -0.003299, -0.00328, -0.002839, -0.002898, -0.003147, -0.00258, -0.002881, -0.002569, -0.002425, -0.002263, -0.002367, -0.002377, -0.002288, -0.001979, -0.00233, -0.002098, -0.001732, -0.001869, -0.00178, -0.001872, -0.001721, -0.00144, -0.001498, -0.001457, -0.001113, -0.001112, -0.000983, -0.001295, -0.001106, -0.001088, -0.000941, -0.000917, -0.000824, -0.000813, -0.000762, -0.000591, -0.000581, -0.000505, -0.000421, -0.000373, -0.00078, -0.000371, 0.000108, -0.000202, -0.000293, 2e-05, 1.3e-05, -6.4e-05, 0.000213, 6.3e-05, 0.000445, 2.6e-05, 0.000286, 0.000255, 0.00035, 0.000437, 0.000378, 0.000525, 0.000526, 0.000393, 0.000694, 0.000806, 0.000717, 0.000678, 0.000768, 0.000981, 0.000675, 0.000728, 0.001182, 0.000997, 0.001151, 0.000982, 0.001133, 0.001177, 0.001151, 0.001115, 0.001152, 0.001006, 0.000919, 0.001256, 0.001223, 0.00115, 0.001362, 0.001039, 0.001121, 0.001016, 0.001418, 0.001266, 0.001169, 0.001354, 0.001279, 0.001215, 0.001326, 0.00127, 0.001112, 0.001408, 0.001322, 0.001311, 0.001591, 0.001566, 0.001686, 0.001241, 0.001564, 0.001861, 0.001809, 0.001455, 0.001808, 0.001272, 0.00161, 0.001574, 0.001732, 0.001348, 0.001642, 0.001508, 0.001733, 0.001497, 0.001738, 0.001763, 0.001605, 0.00174, 0.001692, 0.001506, 0.001394, 0.001538, 0.00163, 0.00167, 0.001794, 0.001637, 0.001683, 0.001609, 0.001287, 0.001698, 0.001389, 0.001492, 0.001615, 0.00162, 0.001738, 0.001333, 0.001501, 0.001516, 0.001797, 0.001535, 0.00145, 0.001618, 0.001776, 0.001723, 0.001783, 0.001837, 0.001541, 0.001686, 0.00178, 0.001503, 0.001598, 0.001699, 0.001841, 0.001537, 0.001554, 0.001775, 0.001195, 0.001799, 0.001519, 0.001494, 0.00148, 0.001362, 0.001502, 0.00151, 0.001501, 0.001342, 0.001687, 0.001302, 0.001095, 0.0016, 0.00139, 0.001489, 0.001735, 0.001495, 0.001262, 0.001288, 0.001587, 0.0013, 0.001347, 0.001479, 0.001421, 0.001201, 0.001414, 0.001518, 0.001191, 0.0012, 0.00146, 0.001228, 0.001295, 0.001223, 0.001199, 0.001272, 0.00094, 0.00156, 0.001515, 0.001398, 0.001363, 0.001469, 0.00143, 0.000975, 0.000998, 0.00117, 0.000889, 0.000964, 0.001177, 0.001334, 0.000874, 0.001159, 0.001033, 0.00113, 0.001291, 0.001471, 0.00105, 0.001183, 0.001016, 0.001074, 0.000923, 0.001175, 0.001237, 0.001112, 0.001119, 0.001057, 0.00108, 0.001086, 0.001199, 0.001244, 0.001229, 0.001212, 0.001149, 0.000968, 0.001212, 0.000829, 0.001091, 0.00119, 0.000976, 0.000964, 0.000884, 0.000975, 0.000679, 0.000858, 0.000848, 0.001329, 0.001058, 0.000757, 0.000734, 0.000571, 0.000751, 0.000844, 0.000937, 0.000671, 0.000651, 0.000813, 0.000709, 0.000943, 0.000659, 0.000622, 0.000579, 0.0011, 0.000958, 0.000672, 0.000583, 0.000843, 0.00077, 0.000812, 0.00098, 0.000769, 0.000803, 0.000904, 0.000953, 0.001035, 0.000709, 0.000949, 0.0008, 0.000702, 0.000834, 0.000661, 0.000767, 0.000605, 0.000823, 0.000807, 0.000806, 0.000664, 0.000779, 0.000899, 0.001372, 0.000815, 0.000561, 0.000759, 0.000967, 0.000732, 0.000645, 0.000606, 0.000912, 0.000722, 0.000638, 0.00079, 0.00097, 0.000719, 0.000902, 0.000791, 0.001011, 0.000833, 0.000722, 0.000653, 0.000781, 0.000541, 0.001175, 0.000591, 0.000829, 0.000906, 0.001042, 0.000755, 0.000706, 0.001208, 0.00063, 0.000607, 0.000954, 0.000635, 0.00059, 0.00076, 0.000895, 0.000727, 0.000654, 0.00078, 0.000838, 0.001029, 0.000941, 0.00078, 0.000952, 0.0013, 0.000972, 0.000823, 0.000995, 0.000987, 0.000698, 0.001043, 0.000853, 0.001006, 0.00071, 0.000966, 0.000838, 0.000769, 0.001115, 0.000983, 0.000988, 0.000973, 0.00111, 0.000979, 0.001117, 0.000885, 0.000806, 0.000886, 0.000955, 0.000869, 0.000964, 0.000589, 0.000675, 0.000816, 0.000892, 0.000756, 0.000949, 0.000902, 0.000761, 0.000687, 0.000874, 0.00077, 0.000815, 0.000709, 0.00098, 0.000742, 0.000579, 0.000909, 0.000491, 0.000817, 0.000976, 0.000803, 0.000824]
+[gpu0] K65536_x4.0 ep18 loss=3.640 Hind=0.18 Hmean=0.69 nproto=1301 top=0.01 uniqW=-1 831s
+[gpu0] K65536_x4.0 ep19 loss=3.586 Hind=0.17 Hmean=0.69 nproto=1306 top=0.01 uniqW=-1 877s
+[gpu1] DONE KICK_b0.996_t0.04_x2.5 knn=0.533 lin=0.625499963760376 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.977/0.973 gamma=2.0409327070719865
+[gpu0] K65536_x4.0 ep20 loss=3.532 Hind=0.17 Hmean=0.69 nproto=1315 top=0.01 uniqW=-1 923s
+[gpu1] PD_b0.99_x1.75_seed1 ep1 loss=7.984 Hind=0.90 Hmean=0.94 nproto=43 top=0.23 uniqW=4096 36s
+[gpu1] PD_b0.99_x1.75_seed1 ep2 loss=5.388 Hind=0.37 Hmean=0.59 nproto=24 top=0.15 uniqW=4096 72s
+[gpu0] DONE K65536_x4.0 knn=0.524 lin=0.6195999979972839 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.976/0.973 gamma=None
+[gpu1] PD_b0.99_x1.75_seed1 ep3 loss=3.833 Hind=0.27 Hmean=0.58 nproto=74 top=0.13 uniqW=4096 108s
+[gpu0] PD_b0.996_x1.25_seed2 ep1 loss=6.567 Hind=0.58 Hmean=0.59 nproto=2 top=1.00 uniqW=4096 38s
+[gpu1] PD_b0.99_x1.75_seed1 ep4 loss=2.984 Hind=0.20 Hmean=0.56 nproto=105 top=0.06 uniqW=4096 144s
+[gpu0] PD_b0.996_x1.25_seed2 ep2 loss=5.497 Hind=0.85 Hmean=0.91 nproto=25 top=0.58 uniqW=4096 75s
+[gpu1] PD_b0.99_x1.75_seed1 ep5 loss=2.665 Hind=0.16 Hmean=0.57 nproto=132 top=0.05 uniqW=4096 180s
+[gpu0] PD_b0.996_x1.25_seed2 ep3 loss=5.060 Hind=0.18 Hmean=0.34 nproto=20 top=0.42 uniqW=4096 112s
+[gpu1] PD_b0.99_x1.75_seed1 ep6 loss=2.422 Hind=0.14 Hmean=0.57 nproto=157 top=0.04 uniqW=4096 217s
+[gpu1] PD_b0.99_x1.75_seed1 ep7 loss=2.318 Hind=0.12 Hmean=0.59 nproto=176 top=0.03 uniqW=4096 253s
+[gpu0] PD_b0.996_x1.25_seed2 ep4 loss=1.589 Hind=0.10 Hmean=0.32 nproto=25 top=0.32 uniqW=4096 150s
+[gpu1] PD_b0.99_x1.75_seed1 ep8 loss=2.187 Hind=0.11 Hmean=0.59 nproto=174 top=0.03 uniqW=4084 289s
+[gpu0] PD_b0.996_x1.25_seed2 ep5 loss=1.714 Hind=0.13 Hmean=0.40 nproto=32 top=0.11 uniqW=4096 187s
+[gpu1] PD_b0.99_x1.75_seed1 ep9 loss=2.080 Hind=0.10 Hmean=0.60 nproto=177 top=0.02 uniqW=3559 325s
+[gpu0] PD_b0.996_x1.25_seed2 ep6 loss=1.703 Hind=0.09 Hmean=0.37 nproto=34 top=0.16 uniqW=4096 225s
+[gpu1] PD_b0.99_x1.75_seed1 ep10 loss=1.998 Hind=0.09 Hmean=0.60 nproto=181 top=0.02 uniqW=1944 361s
+[gpu0] PD_b0.996_x1.25_seed2 ep7 loss=1.436 Hind=0.08 Hmean=0.36 nproto=35 top=0.15 uniqW=4096 263s
+[gpu1] PD_b0.99_x1.75_seed1 ep11 loss=1.933 Hind=0.09 Hmean=0.60 nproto=185 top=0.02 uniqW=1145 397s
+[gpu0] PD_b0.996_x1.25_seed2 ep8 loss=1.467 Hind=0.08 Hmean=0.39 nproto=45 top=0.14 uniqW=4096 300s
+[gpu1] PD_b0.99_x1.75_seed1 ep12 loss=1.869 Hind=0.08 Hmean=0.60 nproto=185 top=0.02 uniqW=881 433s
+[gpu0] PD_b0.996_x1.25_seed2 ep9 loss=1.429 Hind=0.07 Hmean=0.39 nproto=37 top=0.09 uniqW=4096 338s
+[gpu1] PD_b0.99_x1.75_seed1 ep13 loss=1.820 Hind=0.08 Hmean=0.61 nproto=185 top=0.02 uniqW=724 469s
+[gpu0] PD_b0.996_x1.25_seed2 ep10 loss=1.366 Hind=0.07 Hmean=0.40 nproto=37 top=0.09 uniqW=4093 376s
+[gpu1] PD_b0.99_x1.75_seed1 ep14 loss=1.775 Hind=0.08 Hmean=0.61 nproto=186 top=0.02 uniqW=618 506s
+[gpu0] PD_b0.996_x1.25_seed2 ep11 loss=1.370 Hind=0.07 Hmean=0.41 nproto=43 top=0.11 uniqW=3954 413s
+[gpu1] PD_b0.99_x1.75_seed1 ep15 loss=1.733 Hind=0.07 Hmean=0.61 nproto=188 top=0.02 uniqW=542 542s
+[gpu0] PD_b0.996_x1.25_seed2 ep12 loss=1.334 Hind=0.07 Hmean=0.41 nproto=48 top=0.14 uniqW=3625 451s
+[gpu1] PD_b0.99_x1.75_seed1 ep16 loss=1.704 Hind=0.07 Hmean=0.61 nproto=188 top=0.02 uniqW=486 578s
+[gpu0] PD_b0.996_x1.25_seed2 ep13 loss=1.349 Hind=0.07 Hmean=0.42 nproto=51 top=0.12 uniqW=2943 488s
+[gpu1] PD_b0.99_x1.75_seed1 ep17 loss=1.670 Hind=0.07 Hmean=0.61 nproto=188 top=0.02 uniqW=437 614s
+[gpu0] PD_b0.996_x1.25_seed2 ep14 loss=1.309 Hind=0.06 Hmean=0.43 nproto=52 top=0.11 uniqW=1813 526s
+[gpu1] PD_b0.99_x1.75_seed1 ep18 loss=1.640 Hind=0.07 Hmean=0.61 nproto=188 top=0.02 uniqW=387 650s
+[gpu0] PD_b0.996_x1.25_seed2 ep15 loss=1.321 Hind=0.06 Hmean=0.45 nproto=53 top=0.07 uniqW=897 564s
+[gpu1] PD_b0.99_x1.75_seed1 ep19 loss=1.610 Hind=0.06 Hmean=0.61 nproto=189 top=0.02 uniqW=357 686s
+[gpu0] PD_b0.996_x1.25_seed2 ep16 loss=1.334 Hind=0.06 Hmean=0.46 nproto=55 top=0.05 uniqW=512 601s
+[gpu1] PD_b0.99_x1.75_seed1 ep20 loss=1.585 Hind=0.06 Hmean=0.61 nproto=189 top=0.02 uniqW=331 723s
+[gpu0] PD_b0.996_x1.25_seed2 ep17 loss=1.322 Hind=0.06 Hmean=0.46 nproto=55 top=0.05 uniqW=399 639s
+[gpu0] PD_b0.996_x1.25_seed2 ep18 loss=1.279 Hind=0.05 Hmean=0.46 nproto=55 top=0.04 uniqW=342 676s
+[gpu0] PD_b0.996_x1.25_seed2 ep19 loss=1.243 Hind=0.05 Hmean=0.46 nproto=55 top=0.04 uniqW=287 714s
+[gpu1] DONE PD_b0.99_x1.75_seed1 knn=0.531 lin=0.6158999800682068 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.976/0.975 gamma=1.933144243908017
+[gpu0] PD_b0.996_x1.25_seed2 ep20 loss=1.231 Hind=0.05 Hmean=0.47 nproto=55 top=0.04 uniqW=256 751s
+[gpu1] PD_b0.996_x1.75_seed2 ep1 loss=7.681 Hind=0.96 Hmean=0.97 nproto=13 top=0.91 uniqW=4096 36s
+[gpu1] PD_b0.996_x1.75_seed2 ep2 loss=8.020 Hind=0.86 Hmean=0.93 nproto=48 top=0.25 uniqW=4096 73s
+[gpu1] PD_b0.996_x1.75_seed2 ep3 loss=4.431 Hind=0.19 Hmean=0.39 nproto=25 top=0.40 uniqW=4096 109s
+[gpu0] DONE PD_b0.996_x1.25_seed2 knn=0.497 lin=0.5900999903678894 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.973/0.969 gamma=1.739260829031932
+[gpu1] PD_b0.996_x1.75_seed2 ep4 loss=2.586 Hind=0.26 Hmean=0.53 nproto=57 top=0.15 uniqW=4096 145s
+[gpu0] T5_b0.996_x0.75_seed2 ep1 loss=7.560 Hind=0.89 Hmean=0.90 nproto=2 top=1.00 uniqW=4096 37s
+[gpu1] PD_b0.996_x1.75_seed2 ep5 loss=3.164 Hind=0.21 Hmean=0.55 nproto=85 top=0.06 uniqW=4096 182s
+[gpu0] T5_b0.996_x0.75_seed2 ep2 loss=7.696 Hind=0.96 Hmean=0.97 nproto=10 top=0.87 uniqW=4096 75s
+[gpu1] PD_b0.996_x1.75_seed2 ep6 loss=2.458 Hind=0.16 Hmean=0.52 nproto=97 top=0.08 uniqW=4096 218s
+[gpu0] T5_b0.996_x0.75_seed2 ep3 loss=8.036 Hind=0.91 Hmean=0.96 nproto=60 top=0.20 uniqW=4096 112s
+[gpu1] PD_b0.996_x1.75_seed2 ep7 loss=2.286 Hind=0.13 Hmean=0.51 nproto=115 top=0.08 uniqW=4096 255s
+[gpu0] T5_b0.996_x0.75_seed2 ep4 loss=5.976 Hind=0.33 Hmean=0.47 nproto=20 top=0.56 uniqW=4096 149s
+[gpu1] PD_b0.996_x1.75_seed2 ep8 loss=2.188 Hind=0.13 Hmean=0.54 nproto=136 top=0.06 uniqW=4096 291s
+[gpu0] T5_b0.996_x0.75_seed2 ep5 loss=2.152 Hind=0.16 Hmean=0.34 nproto=20 top=0.44 uniqW=4096 187s
+[gpu1] PD_b0.996_x1.75_seed2 ep9 loss=2.132 Hind=0.11 Hmean=0.54 nproto=144 top=0.06 uniqW=4094 327s
+[gpu0] T5_b0.996_x0.75_seed2 ep6 loss=2.009 Hind=0.19 Hmean=0.42 nproto=30 top=0.21 uniqW=4096 224s
+[gpu1] PD_b0.996_x1.75_seed2 ep10 loss=2.065 Hind=0.11 Hmean=0.57 nproto=151 top=0.05 uniqW=3898 364s
+[gpu0] T5_b0.996_x0.75_seed2 ep7 loss=2.459 Hind=0.23 Hmean=0.50 nproto=52 top=0.10 uniqW=4096 262s
+[gpu1] PD_b0.996_x1.75_seed2 ep11 loss=2.052 Hind=0.10 Hmean=0.58 nproto=165 top=0.03 uniqW=3414 400s
+[gpu0] T5_b0.996_x0.75_seed2 ep8 loss=2.409 Hind=0.18 Hmean=0.48 nproto=58 top=0.09 uniqW=4096 300s
+[gpu1] PD_b0.996_x1.75_seed2 ep12 loss=2.018 Hind=0.10 Hmean=0.59 nproto=177 top=0.02 uniqW=2124 437s
+[gpu1] PD_b0.996_x1.75_seed2 ep13 loss=1.983 Hind=0.10 Hmean=0.60 nproto=181 top=0.02 uniqW=1049 473s
+[gpu0] T5_b0.996_x0.75_seed2 ep9 loss=2.043 Hind=0.15 Hmean=0.47 nproto=67 top=0.10 uniqW=4096 337s
+[gpu1] PD_b0.996_x1.75_seed2 ep14 loss=1.933 Hind=0.09 Hmean=0.60 nproto=183 top=0.02 uniqW=715 509s
+[gpu0] T5_b0.996_x0.75_seed2 ep10 loss=1.856 Hind=0.12 Hmean=0.45 nproto=64 top=0.09 uniqW=4096 375s
+[gpu1] PD_b0.996_x1.75_seed2 ep15 loss=1.879 Hind=0.08 Hmean=0.60 nproto=182 top=0.02 uniqW=596 546s
+[gpu0] T5_b0.996_x0.75_seed2 ep11 loss=1.736 Hind=0.12 Hmean=0.45 nproto=77 top=0.09 uniqW=4096 413s
+[gpu1] PD_b0.996_x1.75_seed2 ep16 loss=1.830 Hind=0.08 Hmean=0.61 nproto=183 top=0.02 uniqW=506 582s
+[gpu0] T5_b0.996_x0.75_seed2 ep12 loss=1.710 Hind=0.12 Hmean=0.46 nproto=76 top=0.08 uniqW=3969 450s
+[gpu1] PD_b0.996_x1.75_seed2 ep17 loss=1.799 Hind=0.08 Hmean=0.61 nproto=184 top=0.02 uniqW=444 618s
+[gpu0] T5_b0.996_x0.75_seed2 ep13 loss=1.607 Hind=0.10 Hmean=0.45 nproto=74 top=0.12 uniqW=3344 488s
+[gpu1] PD_b0.996_x1.75_seed2 ep18 loss=1.752 Hind=0.08 Hmean=0.61 nproto=184 top=0.02 uniqW=401 654s
+[gpu0] T5_b0.996_x0.75_seed2 ep14 loss=1.571 Hind=0.10 Hmean=0.47 nproto=77 top=0.08 uniqW=2270 525s
+[gpu1] PD_b0.996_x1.75_seed2 ep19 loss=1.721 Hind=0.07 Hmean=0.61 nproto=184 top=0.02 uniqW=363 691s
+[gpu0] T5_b0.996_x0.75_seed2 ep15 loss=1.576 Hind=0.10 Hmean=0.48 nproto=74 top=0.08 uniqW=1257 563s
+[gpu1] PD_b0.996_x1.75_seed2 ep20 loss=1.672 Hind=0.07 Hmean=0.61 nproto=184 top=0.02 uniqW=340 727s
+[gpu0] T5_b0.996_x0.75_seed2 ep16 loss=1.495 Hind=0.09 Hmean=0.48 nproto=80 top=0.09 uniqW=855 601s
+[gpu0] T5_b0.996_x0.75_seed2 ep17 loss=1.503 Hind=0.10 Hmean=0.49 nproto=83 top=0.08 uniqW=695 638s
+[gpu0] T5_b0.996_x0.75_seed2 ep18 loss=1.493 Hind=0.09 Hmean=0.49 nproto=86 top=0.08 uniqW=572 676s
+[gpu1] DONE PD_b0.996_x1.75_seed2 knn=0.527 lin=0.6176999807357788 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.974/0.971 gamma=2.0173128793558828
+[gpu0] T5_b0.996_x0.75_seed2 ep19 loss=1.483 Hind=0.09 Hmean=0.49 nproto=86 top=0.07 uniqW=474 713s
+[gpu1] T5_b0.996_x1.25_seed2 ep1 loss=7.882 Hind=0.97 Hmean=0.97 nproto=11 top=0.94 uniqW=4096 36s
+[gpu0] T5_b0.996_x0.75_seed2 ep20 loss=1.471 Hind=0.09 Hmean=0.50 nproto=87 top=0.06 uniqW=405 751s
+[gpu1] T5_b0.996_x1.25_seed2 ep2 loss=8.215 Hind=0.98 Hmean=0.99 nproto=78 top=0.22 uniqW=4096 72s
+[gpu1] T5_b0.996_x1.25_seed2 ep3 loss=7.846 Hind=0.85 Hmean=0.91 nproto=30 top=0.50 uniqW=4096 108s
+[gpu0] DONE T5_b0.996_x0.75_seed2 knn=0.515 lin=0.6054999828338623 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.974/0.972 gamma=3.07859066233631
+[gpu1] T5_b0.996_x1.25_seed2 ep4 loss=5.780 Hind=0.50 Hmean=0.65 nproto=22 top=0.41 uniqW=4096 145s
+[gpu1] T5_b0.996_x1.25_seed2 ep5 loss=4.769 Hind=0.52 Hmean=0.72 nproto=48 top=0.21 uniqW=4096 181s
+[gpu0] T6_b0.99_x0.4_seed2 ep1 loss=7.862 Hind=0.97 Hmean=0.97 nproto=2 top=0.99 uniqW=4096 37s
+[gpu1] T5_b0.996_x1.25_seed2 ep6 loss=5.073 Hind=0.49 Hmean=0.74 nproto=104 top=0.10 uniqW=4096 217s
+[gpu0] T6_b0.99_x0.4_seed2 ep2 loss=8.176 Hind=0.94 Hmean=0.95 nproto=12 top=0.54 uniqW=4096 75s
+[gpu1] T5_b0.996_x1.25_seed2 ep7 loss=4.378 Hind=0.38 Hmean=0.68 nproto=109 top=0.08 uniqW=4096 253s
+[gpu0] T6_b0.99_x0.4_seed2 ep3 loss=5.108 Hind=0.24 Hmean=0.32 nproto=5 top=0.72 uniqW=4096 112s
+[gpu1] T5_b0.996_x1.25_seed2 ep8 loss=3.754 Hind=0.34 Hmean=0.68 nproto=147 top=0.05 uniqW=4096 290s
+[gpu0] T6_b0.99_x0.4_seed2 ep4 loss=3.127 Hind=0.54 Hmean=0.66 nproto=12 top=0.34 uniqW=4096 150s
+[gpu1] T5_b0.996_x1.25_seed2 ep9 loss=3.625 Hind=0.31 Hmean=0.69 nproto=212 top=0.03 uniqW=4096 326s
+[gpu0] T6_b0.99_x0.4_seed2 ep5 loss=5.516 Hind=0.50 Hmean=0.66 nproto=24 top=0.27 uniqW=4096 187s
+[gpu1] T5_b0.996_x1.25_seed2 ep10 loss=3.336 Hind=0.26 Hmean=0.68 nproto=239 top=0.04 uniqW=4096 362s
+[gpu0] T6_b0.99_x0.4_seed2 ep6 loss=3.700 Hind=0.33 Hmean=0.54 nproto=31 top=0.14 uniqW=4096 225s
+[gpu1] T5_b0.996_x1.25_seed2 ep11 loss=3.090 Hind=0.24 Hmean=0.68 nproto=281 top=0.02 uniqW=4096 398s
+[gpu0] T6_b0.99_x0.4_seed2 ep7 loss=3.250 Hind=0.29 Hmean=0.53 nproto=43 top=0.12 uniqW=4096 262s
+[gpu1] T5_b0.996_x1.25_seed2 ep12 loss=2.914 Hind=0.22 Hmean=0.69 nproto=332 top=0.04 uniqW=4083 435s
+[gpu0] T6_b0.99_x0.4_seed2 ep8 loss=2.749 Hind=0.25 Hmean=0.52 nproto=48 top=0.11 uniqW=4096 300s
+[gpu1] T5_b0.996_x1.25_seed2 ep13 loss=2.784 Hind=0.20 Hmean=0.69 nproto=346 top=0.02 uniqW=3468 471s
+[gpu0] T6_b0.99_x0.4_seed2 ep9 loss=2.541 Hind=0.21 Hmean=0.49 nproto=58 top=0.12 uniqW=4096 337s
+[gpu1] T5_b0.996_x1.25_seed2 ep14 loss=2.724 Hind=0.20 Hmean=0.70 nproto=394 top=0.02 uniqW=2262 508s
+[gpu0] T6_b0.99_x0.4_seed2 ep10 loss=2.122 Hind=0.17 Hmean=0.47 nproto=53 top=0.11 uniqW=4095 375s
+[gpu1] T5_b0.996_x1.25_seed2 ep15 loss=2.657 Hind=0.18 Hmean=0.70 nproto=432 top=0.02 uniqW=1652 544s
+[gpu0] T6_b0.99_x0.4_seed2 ep11 loss=1.960 Hind=0.14 Hmean=0.44 nproto=54 top=0.13 uniqW=4095 412s
+[gpu1] T5_b0.996_x1.25_seed2 ep16 loss=2.578 Hind=0.18 Hmean=0.71 nproto=435 top=0.02 uniqW=1323 580s
+[gpu0] T6_b0.99_x0.4_seed2 ep12 loss=1.677 Hind=0.13 Hmean=0.43 nproto=52 top=0.10 uniqW=4094 450s
+[gpu1] T5_b0.996_x1.25_seed2 ep17 loss=2.533 Hind=0.17 Hmean=0.71 nproto=450 top=0.02 uniqW=1131 616s
+[gpu0] T6_b0.99_x0.4_seed2 ep13 loss=1.441 Hind=0.09 Hmean=0.38 nproto=36 top=0.13 uniqW=3909 487s
+[gpu1] T5_b0.996_x1.25_seed2 ep18 loss=2.479 Hind=0.16 Hmean=0.72 nproto=469 top=0.02 uniqW=974 653s
+[gpu1] T5_b0.996_x1.25_seed2 ep19 loss=2.437 Hind=0.16 Hmean=0.72 nproto=474 top=0.02 uniqW=868 689s
+[gpu0] T6_b0.99_x0.4_seed2 ep14 loss=1.203 Hind=0.11 Hmean=0.37 nproto=32 top=0.21 uniqW=3592 525s
+[gpu1] T5_b0.996_x1.25_seed2 ep20 loss=2.389 Hind=0.15 Hmean=0.72 nproto=485 top=0.02 uniqW=790 726s
+[gpu0] T6_b0.99_x0.4_seed2 ep15 loss=1.308 Hind=0.12 Hmean=0.37 nproto=31 top=0.20 uniqW=3867 562s
+[gpu0] T6_b0.99_x0.4_seed2 ep16 loss=1.460 Hind=0.13 Hmean=0.40 nproto=36 top=0.17 uniqW=3827 600s
+[gpu0] T6_b0.99_x0.4_seed2 ep17 loss=1.470 Hind=0.13 Hmean=0.42 nproto=45 top=0.15 uniqW=2823 637s
+[gpu1] DONE T5_b0.996_x1.25_seed2 knn=0.531 lin=0.6240000128746033 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.976/0.974 gamma=3.092521932556779
+[gpu0] T6_b0.99_x0.4_seed2 ep18 loss=1.522 Hind=0.13 Hmean=0.44 nproto=56 top=0.10 uniqW=2009 675s
+[gpu0] T6_b0.99_x0.4_seed2 ep19 loss=1.519 Hind=0.14 Hmean=0.45 nproto=65 top=0.15 uniqW=1651 713s
+[gpu1] T6_b0.996_x0.4_seed1 ep1 loss=7.715 Hind=0.91 Hmean=0.91 nproto=1 top=1.00 uniqW=4096 36s
+[gpu0] T6_b0.99_x0.4_seed2 ep20 loss=1.524 Hind=0.12 Hmean=0.44 nproto=59 top=0.11 uniqW=1412 750s
+[gpu1] T6_b0.996_x0.4_seed1 ep2 loss=7.650 Hind=0.93 Hmean=0.94 nproto=1 top=1.00 uniqW=4096 72s
+[gpu1] T6_b0.996_x0.4_seed1 ep3 loss=7.967 Hind=0.98 Hmean=0.98 nproto=11 top=0.76 uniqW=4096 109s
+[gpu1] T6_b0.996_x0.4_seed1 ep4 loss=8.201 Hind=0.98 Hmean=0.99 nproto=46 top=0.23 uniqW=4096 145s
+[gpu0] DONE T6_b0.99_x0.4_seed2 knn=0.502 lin=0.5997999906539917 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.978/0.974 gamma=2.7354395517676338
+[gpu1] T6_b0.996_x0.4_seed1 ep5 loss=7.897 Hind=0.88 Hmean=0.92 nproto=24 top=0.52 uniqW=4096 181s
+[gpu1] T6_b0.996_x0.4_seed1 ep6 loss=6.575 Hind=0.61 Hmean=0.69 nproto=12 top=0.54 uniqW=4096 218s
+[gpu0] T6_b0.996_x0.85_seed2 ep1 loss=7.963 Hind=0.97 Hmean=0.97 nproto=4 top=0.98 uniqW=4096 37s
+[gpu1] T6_b0.996_x0.4_seed1 ep7 loss=4.150 Hind=0.37 Hmean=0.49 nproto=11 top=0.47 uniqW=4096 254s
+[gpu0] T6_b0.996_x0.85_seed2 ep2 loss=8.218 Hind=0.99 Hmean=1.00 nproto=61 top=0.33 uniqW=4096 75s
+[gpu1] T6_b0.996_x0.4_seed1 ep8 loss=3.107 Hind=0.32 Hmean=0.47 nproto=14 top=0.35 uniqW=4096 290s
+[gpu0] T6_b0.996_x0.85_seed2 ep3 loss=8.236 Hind=0.97 Hmean=0.98 nproto=25 top=0.56 uniqW=4096 112s
+[gpu1] T6_b0.996_x0.4_seed1 ep9 loss=3.309 Hind=0.39 Hmean=0.57 nproto=28 top=0.26 uniqW=4096 327s
+[gpu0] T6_b0.996_x0.85_seed2 ep4 loss=7.958 Hind=0.93 Hmean=0.95 nproto=20 top=0.61 uniqW=4096 149s
+[gpu1] T6_b0.996_x0.4_seed1 ep10 loss=4.031 Hind=0.43 Hmean=0.65 nproto=47 top=0.16 uniqW=4096 363s
+[gpu0] T6_b0.996_x0.85_seed2 ep5 loss=7.649 Hind=0.89 Hmean=0.94 nproto=16 top=0.45 uniqW=4096 186s
+[gpu1] T6_b0.996_x0.4_seed1 ep11 loss=3.503 Hind=0.28 Hmean=0.52 nproto=31 top=0.17 uniqW=4096 399s
+[gpu0] T6_b0.996_x0.85_seed2 ep6 loss=7.389 Hind=0.83 Hmean=0.92 nproto=42 top=0.25 uniqW=4096 224s
+[gpu1] T6_b0.996_x0.4_seed1 ep12 loss=2.553 Hind=0.23 Hmean=0.49 nproto=41 top=0.16 uniqW=4096 436s
+[gpu0] T6_b0.996_x0.85_seed2 ep7 loss=6.855 Hind=0.75 Hmean=0.87 nproto=62 top=0.21 uniqW=4096 261s
+[gpu1] T6_b0.996_x0.4_seed1 ep13 loss=2.335 Hind=0.20 Hmean=0.47 nproto=48 top=0.21 uniqW=4096 472s
+[gpu0] T6_b0.996_x0.85_seed2 ep8 loss=6.259 Hind=0.67 Hmean=0.83 nproto=54 top=0.12 uniqW=4096 298s
+[gpu1] T6_b0.996_x0.4_seed1 ep14 loss=2.199 Hind=0.20 Hmean=0.48 nproto=65 top=0.23 uniqW=4096 509s
+[gpu0] T6_b0.996_x0.85_seed2 ep9 loss=5.723 Hind=0.60 Hmean=0.81 nproto=64 top=0.11 uniqW=4096 336s
+[gpu1] T6_b0.996_x0.4_seed1 ep15 loss=2.330 Hind=0.22 Hmean=0.52 nproto=76 top=0.14 uniqW=4096 545s
+[gpu0] T6_b0.996_x0.85_seed2 ep10 loss=5.305 Hind=0.55 Hmean=0.80 nproto=104 top=0.09 uniqW=4096 373s
+[gpu1] T6_b0.996_x0.4_seed1 ep16 loss=2.323 Hind=0.20 Hmean=0.51 nproto=79 top=0.13 uniqW=4065 582s
+[gpu0] T6_b0.996_x0.85_seed2 ep11 loss=4.980 Hind=0.50 Hmean=0.79 nproto=166 top=0.05 uniqW=4096 411s
+[gpu1] T6_b0.996_x0.4_seed1 ep17 loss=2.222 Hind=0.20 Hmean=0.52 nproto=85 top=0.09 uniqW=3626 618s
+[gpu0] T6_b0.996_x0.85_seed2 ep12 loss=4.593 Hind=0.44 Hmean=0.76 nproto=169 top=0.05 uniqW=4096 449s
+[gpu1] T6_b0.996_x0.4_seed1 ep18 loss=2.230 Hind=0.19 Hmean=0.53 nproto=98 top=0.06 uniqW=2646 655s
+[gpu0] T6_b0.996_x0.85_seed2 ep13 loss=4.188 Hind=0.40 Hmean=0.75 nproto=195 top=0.06 uniqW=4096 486s
+[gpu1] T6_b0.996_x0.4_seed1 ep19 loss=2.118 Hind=0.18 Hmean=0.53 nproto=95 top=0.07 uniqW=2020 691s
+[gpu0] T6_b0.996_x0.85_seed2 ep14 loss=4.006 Hind=0.38 Hmean=0.76 nproto=254 top=0.05 uniqW=4096 524s
+[gpu1] T6_b0.996_x0.4_seed1 ep20 loss=2.033 Hind=0.17 Hmean=0.52 nproto=106 top=0.09 uniqW=1675 727s
+[gpu0] T6_b0.996_x0.85_seed2 ep15 loss=3.918 Hind=0.37 Hmean=0.77 nproto=337 top=0.04 uniqW=4096 561s
+[gpu0] T6_b0.996_x0.85_seed2 ep16 loss=3.827 Hind=0.36 Hmean=0.77 nproto=374 top=0.03 uniqW=4094 599s
+[gpu1] DONE T6_b0.996_x0.4_seed1 knn=0.504 lin=0.6036999821662903 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.976/0.973 gamma=4.0382729005808065
+[gpu0] T6_b0.996_x0.85_seed2 ep17 loss=3.720 Hind=0.34 Hmean=0.78 nproto=426 top=0.03 uniqW=3972 636s
+[gpu0] T6_b0.996_x0.85_seed2 ep18 loss=3.637 Hind=0.33 Hmean=0.79 nproto=507 top=0.03 uniqW=3498 674s
+[gpu1] W_t0.03_x3.0_seed2 ep1 loss=6.617 Hind=0.14 Hmean=0.29 nproto=15 top=0.46 uniqW=4096 36s
+[gpu0] T6_b0.996_x0.85_seed2 ep19 loss=3.571 Hind=0.32 Hmean=0.79 nproto=552 top=0.03 uniqW=3023 712s
+[gpu1] W_t0.03_x3.0_seed2 ep2 loss=2.410 Hind=0.14 Hmean=0.41 nproto=44 top=0.18 uniqW=4096 73s
+[gpu0] T6_b0.996_x0.85_seed2 ep20 loss=3.479 Hind=0.31 Hmean=0.80 nproto=580 top=0.02 uniqW=2685 749s
+[gpu1] W_t0.03_x3.0_seed2 ep3 loss=2.095 Hind=0.09 Hmean=0.44 nproto=64 top=0.09 uniqW=4096 109s
+[gpu1] W_t0.03_x3.0_seed2 ep4 loss=2.030 Hind=0.07 Hmean=0.45 nproto=73 top=0.14 uniqW=4096 146s
+[gpu1] W_t0.03_x3.0_seed2 ep5 loss=1.863 Hind=0.07 Hmean=0.48 nproto=79 top=0.06 uniqW=4096 182s
+[gpu0] DONE T6_b0.996_x0.85_seed2 knn=0.529 lin=0.6254000067710876 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.977/0.975 gamma=3.1215655478202806
+[gpu1] W_t0.03_x3.0_seed2 ep6 loss=1.803 Hind=0.06 Hmean=0.49 nproto=78 top=0.06 uniqW=4096 219s
+[gpu1] W_t0.03_x3.0_seed2 ep7 loss=1.711 Hind=0.05 Hmean=0.50 nproto=78 top=0.05 uniqW=4086 255s
+[gpu0] W_t0.03_x5.0_seed1 ep1 loss=7.633 Hind=0.63 Hmean=0.78 nproto=30 top=0.23 uniqW=4096 37s
+[gpu1] W_t0.03_x3.0_seed2 ep8 loss=1.635 Hind=0.05 Hmean=0.50 nproto=78 top=0.04 uniqW=3864 291s
+[gpu0] W_t0.03_x5.0_seed1 ep2 loss=4.620 Hind=0.29 Hmean=0.61 nproto=118 top=0.10 uniqW=4096 75s
+[gpu1] W_t0.03_x3.0_seed2 ep9 loss=1.575 Hind=0.05 Hmean=0.50 nproto=78 top=0.04 uniqW=2761 328s
+[gpu0] W_t0.03_x5.0_seed1 ep3 loss=3.282 Hind=0.15 Hmean=0.58 nproto=163 top=0.05 uniqW=4096 113s
+[gpu1] W_t0.03_x3.0_seed2 ep10 loss=1.529 Hind=0.05 Hmean=0.51 nproto=78 top=0.03 uniqW=1479 364s
+[gpu0] W_t0.03_x5.0_seed1 ep4 loss=2.748 Hind=0.11 Hmean=0.59 nproto=192 top=0.04 uniqW=4096 150s
+[gpu1] W_t0.03_x3.0_seed2 ep11 loss=1.476 Hind=0.04 Hmean=0.51 nproto=78 top=0.03 uniqW=738 401s
+[gpu0] W_t0.03_x5.0_seed1 ep5 loss=2.486 Hind=0.09 Hmean=0.59 nproto=193 top=0.03 uniqW=4096 188s
+[gpu1] W_t0.03_x3.0_seed2 ep12 loss=1.433 Hind=0.04 Hmean=0.51 nproto=78 top=0.03 uniqW=477 437s
+[gpu0] W_t0.03_x5.0_seed1 ep6 loss=2.306 Hind=0.08 Hmean=0.60 nproto=190 top=0.03 uniqW=4096 225s
+[gpu1] W_t0.03_x3.0_seed2 ep13 loss=1.402 Hind=0.04 Hmean=0.51 nproto=78 top=0.03 uniqW=391 474s
+[gpu0] W_t0.03_x5.0_seed1 ep7 loss=2.176 Hind=0.07 Hmean=0.60 nproto=194 top=0.03 uniqW=4091 263s
+[gpu1] W_t0.03_x3.0_seed2 ep14 loss=1.373 Hind=0.04 Hmean=0.51 nproto=78 top=0.03 uniqW=339 510s
+[gpu0] W_t0.03_x5.0_seed1 ep8 loss=2.077 Hind=0.07 Hmean=0.60 nproto=193 top=0.02 uniqW=3325 300s
+[gpu1] W_t0.03_x3.0_seed2 ep15 loss=1.336 Hind=0.04 Hmean=0.51 nproto=78 top=0.03 uniqW=288 546s
+[gpu0] W_t0.03_x5.0_seed1 ep9 loss=1.981 Hind=0.06 Hmean=0.61 nproto=193 top=0.02 uniqW=1653 338s
+[gpu1] W_t0.03_x3.0_seed2 ep16 loss=1.313 Hind=0.04 Hmean=0.51 nproto=78 top=0.03 uniqW=262 583s
+[gpu0] W_t0.03_x5.0_seed1 ep10 loss=1.909 Hind=0.06 Hmean=0.61 nproto=195 top=0.02 uniqW=962 375s
+[gpu1] W_t0.03_x3.0_seed2 ep17 loss=1.299 Hind=0.04 Hmean=0.51 nproto=78 top=0.03 uniqW=236 619s
+[gpu0] W_t0.03_x5.0_seed1 ep11 loss=1.860 Hind=0.06 Hmean=0.61 nproto=195 top=0.02 uniqW=719 413s
+[gpu1] W_t0.03_x3.0_seed2 ep18 loss=1.268 Hind=0.03 Hmean=0.51 nproto=78 top=0.03 uniqW=212 656s
+[gpu0] W_t0.03_x5.0_seed1 ep12 loss=1.801 Hind=0.05 Hmean=0.61 nproto=197 top=0.02 uniqW=588 450s
+[gpu1] W_t0.03_x3.0_seed2 ep19 loss=1.246 Hind=0.03 Hmean=0.51 nproto=78 top=0.03 uniqW=195 692s
+[gpu0] W_t0.03_x5.0_seed1 ep13 loss=1.753 Hind=0.05 Hmean=0.61 nproto=197 top=0.02 uniqW=493 488s
+[gpu1] W_t0.03_x3.0_seed2 ep20 loss=1.219 Hind=0.03 Hmean=0.51 nproto=78 top=0.03 uniqW=175 729s
+[gpu0] W_t0.03_x5.0_seed1 ep14 loss=1.712 Hind=0.05 Hmean=0.61 nproto=197 top=0.02 uniqW=423 526s
+[gpu0] W_t0.03_x5.0_seed1 ep15 loss=1.675 Hind=0.05 Hmean=0.62 nproto=197 top=0.02 uniqW=379 563s
+[gpu0] W_t0.03_x5.0_seed1 ep16 loss=1.647 Hind=0.05 Hmean=0.62 nproto=198 top=0.02 uniqW=355 601s
+[gpu1] DONE W_t0.03_x3.0_seed2 knn=0.514 lin=0.6072999835014343 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.975/0.972 gamma=1.5110775567361077
+[gpu0] W_t0.03_x5.0_seed1 ep17 loss=1.611 Hind=0.05 Hmean=0.62 nproto=198 top=0.02 uniqW=326 639s
+[gpu1] F_b0.95_x1.75_seed2 ep1 loss=6.468 Hind=0.45 Hmean=0.60 nproto=12 top=0.29 uniqW=4096 36s
+[gpu0] W_t0.03_x5.0_seed1 ep18 loss=1.594 Hind=0.05 Hmean=0.62 nproto=198 top=0.02 uniqW=301 676s
+[gpu1] F_b0.95_x1.75_seed2 ep2 loss=3.493 Hind=0.25 Hmean=0.47 nproto=24 top=0.17 uniqW=4096 73s
+[gpu0] W_t0.03_x5.0_seed1 ep19 loss=1.555 Hind=0.05 Hmean=0.62 nproto=198 top=0.02 uniqW=279 714s
+[gpu1] F_b0.95_x1.75_seed2 ep3 loss=2.493 Hind=0.24 Hmean=0.48 nproto=28 top=0.18 uniqW=4096 109s
+[gpu0] W_t0.03_x5.0_seed1 ep20 loss=1.538 Hind=0.05 Hmean=0.62 nproto=198 top=0.02 uniqW=265 752s
+[gpu1] F_b0.95_x1.75_seed2 ep4 loss=2.148 Hind=0.13 Hmean=0.41 nproto=37 top=0.18 uniqW=4096 146s
+[gpu1] F_b0.95_x1.75_seed2 ep5 loss=1.739 Hind=0.10 Hmean=0.40 nproto=37 top=0.10 uniqW=4096 182s
+[gpu1] F_b0.95_x1.75_seed2 ep6 loss=1.532 Hind=0.07 Hmean=0.38 nproto=34 top=0.10 uniqW=4096 219s
+[gpu0] DONE W_t0.03_x5.0_seed1 knn=0.551 lin=0.6281999945640564 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.976/0.974 gamma=2.2997600811205046
+[gpu1] F_b0.95_x1.75_seed2 ep7 loss=1.355 Hind=0.07 Hmean=0.39 nproto=34 top=0.13 uniqW=4096 255s
+[gpu0] F_b0.95_x2.5_seed1 ep1 loss=6.917 Hind=0.52 Hmean=0.69 nproto=15 top=0.23 uniqW=4096 37s
+[gpu1] F_b0.95_x1.75_seed2 ep8 loss=1.321 Hind=0.06 Hmean=0.40 nproto=38 top=0.15 uniqW=4096 292s
+[gpu0] F_b0.95_x2.5_seed1 ep2 loss=4.648 Hind=0.42 Hmean=0.66 nproto=45 top=0.11 uniqW=4096 75s
+[gpu1] F_b0.95_x1.75_seed2 ep9 loss=1.266 Hind=0.06 Hmean=0.42 nproto=36 top=0.06 uniqW=4079 328s
+[gpu0] F_b0.95_x2.5_seed1 ep3 loss=3.766 Hind=0.31 Hmean=0.60 nproto=86 top=0.12 uniqW=4096 113s
+[gpu1] F_b0.95_x1.75_seed2 ep10 loss=1.210 Hind=0.05 Hmean=0.42 nproto=36 top=0.06 uniqW=3545 364s
+[gpu0] F_b0.95_x2.5_seed1 ep4 loss=2.884 Hind=0.17 Hmean=0.54 nproto=124 top=0.10 uniqW=4096 150s
+[gpu1] F_b0.95_x1.75_seed2 ep11 loss=1.174 Hind=0.05 Hmean=0.42 nproto=36 top=0.05 uniqW=2505 401s
+[gpu0] F_b0.95_x2.5_seed1 ep5 loss=2.282 Hind=0.12 Hmean=0.54 nproto=124 top=0.05 uniqW=4096 188s
+[gpu1] F_b0.95_x1.75_seed2 ep12 loss=1.142 Hind=0.05 Hmean=0.42 nproto=36 top=0.05 uniqW=1820 437s
+[gpu0] F_b0.95_x2.5_seed1 ep6 loss=2.005 Hind=0.10 Hmean=0.54 nproto=116 top=0.04 uniqW=4096 226s
+[gpu1] F_b0.95_x1.75_seed2 ep13 loss=1.112 Hind=0.05 Hmean=0.42 nproto=36 top=0.05 uniqW=1399 474s
+[gpu0] F_b0.95_x2.5_seed1 ep7 loss=1.837 Hind=0.08 Hmean=0.54 nproto=109 top=0.02 uniqW=4096 263s
+[gpu1] F_b0.95_x1.75_seed2 ep14 loss=1.098 Hind=0.04 Hmean=0.42 nproto=36 top=0.05 uniqW=1156 510s
+[gpu1] F_b0.95_x1.75_seed2 ep15 loss=1.066 Hind=0.04 Hmean=0.42 nproto=36 top=0.05 uniqW=957 546s
+[gpu0] F_b0.95_x2.5_seed1 ep8 loss=1.736 Hind=0.07 Hmean=0.55 nproto=109 top=0.03 uniqW=4055 301s
+[gpu1] F_b0.95_x1.75_seed2 ep16 loss=1.046 Hind=0.04 Hmean=0.42 nproto=36 top=0.06 uniqW=803 583s
+[gpu0] F_b0.95_x2.5_seed1 ep9 loss=1.655 Hind=0.07 Hmean=0.55 nproto=109 top=0.03 uniqW=3003 338s
+[gpu1] F_b0.95_x1.75_seed2 ep17 loss=1.025 Hind=0.04 Hmean=0.42 nproto=36 top=0.06 uniqW=680 619s
+[gpu0] F_b0.95_x2.5_seed1 ep10 loss=1.612 Hind=0.07 Hmean=0.55 nproto=110 top=0.02 uniqW=2116 376s
+[gpu1] F_b0.95_x1.75_seed2 ep18 loss=1.005 Hind=0.04 Hmean=0.42 nproto=36 top=0.06 uniqW=596 656s
+[gpu0] F_b0.95_x2.5_seed1 ep11 loss=1.569 Hind=0.06 Hmean=0.55 nproto=110 top=0.02 uniqW=1430 413s
+[gpu1] F_b0.95_x1.75_seed2 ep19 loss=0.983 Hind=0.04 Hmean=0.42 nproto=36 top=0.05 uniqW=523 692s
+[gpu0] F_b0.95_x2.5_seed1 ep12 loss=1.530 Hind=0.06 Hmean=0.55 nproto=110 top=0.02 uniqW=976 451s
+[gpu1] F_b0.95_x1.75_seed2 ep20 loss=0.969 Hind=0.04 Hmean=0.42 nproto=36 top=0.06 uniqW=456 728s
+[gpu0] F_b0.95_x2.5_seed1 ep13 loss=1.494 Hind=0.06 Hmean=0.55 nproto=110 top=0.02 uniqW=721 488s
+[gpu0] F_b0.95_x2.5_seed1 ep14 loss=1.465 Hind=0.06 Hmean=0.55 nproto=110 top=0.02 uniqW=567 526s
+[gpu0] F_b0.95_x2.5_seed1 ep15 loss=1.435 Hind=0.06 Hmean=0.55 nproto=110 top=0.02 uniqW=464 564s
+[gpu1] DONE F_b0.95_x1.75_seed2 knn=0.513 lin=0.6047999858856201 rho_init(bb/z)=0.769/0.706 rho_end(bb/z)=0.978/0.975 gamma=1.2014553654466609
+[gpu0] F_b0.95_x2.5_seed1 ep16 loss=1.416 Hind=0.06 Hmean=0.55 nproto=110 top=0.02 uniqW=408 601s
+[gpu1] F_b0.95_x4.0_seed1 ep1 loss=7.048 Hind=0.67 Hmean=0.83 nproto=49 top=0.15 uniqW=4096 36s
+[gpu0] F_b0.95_x2.5_seed1 ep17 loss=1.377 Hind=0.06 Hmean=0.55 nproto=110 top=0.02 uniqW=348 639s
+[gpu1] F_b0.95_x4.0_seed1 ep2 loss=5.322 Hind=0.43 Hmean=0.70 nproto=132 top=0.07 uniqW=4096 73s
+[gpu0] F_b0.95_x2.5_seed1 ep18 loss=1.365 Hind=0.06 Hmean=0.56 nproto=110 top=0.02 uniqW=303 677s
+[gpu1] F_b0.95_x4.0_seed1 ep3 loss=3.627 Hind=0.21 Hmean=0.62 nproto=210 top=0.05 uniqW=4096 109s
+[gpu0] F_b0.95_x2.5_seed1 ep19 loss=1.345 Hind=0.05 Hmean=0.56 nproto=110 top=0.02 uniqW=275 714s
+[gpu1] F_b0.95_x4.0_seed1 ep4 loss=2.666 Hind=0.13 Hmean=0.60 nproto=186 top=0.02 uniqW=4096 146s
+[gpu0] F_b0.95_x2.5_seed1 ep20 loss=1.318 Hind=0.05 Hmean=0.56 nproto=110 top=0.02 uniqW=261 752s
+[gpu1] F_b0.95_x4.0_seed1 ep5 loss=2.286 Hind=0.11 Hmean=0.60 nproto=178 top=0.02 uniqW=4096 182s
+[gpu1] F_b0.95_x4.0_seed1 ep6 loss=2.070 Hind=0.09 Hmean=0.60 nproto=175 top=0.02 uniqW=4096 219s
+[gpu0] DONE F_b0.95_x2.5_seed1 knn=0.537 lin=0.6372999548912048 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.978/0.976 gamma=1.4528039259347125
+[gpu1] F_b0.95_x4.0_seed1 ep7 loss=1.942 Hind=0.08 Hmean=0.60 nproto=176 top=0.02 uniqW=4044 255s
+[gpu1] F_b0.95_x4.0_seed1 ep8 loss=1.866 Hind=0.08 Hmean=0.60 nproto=177 top=0.02 uniqW=3189 292s
+[gpu0] F_b0.97_x1.75_seed1 ep1 loss=6.774 Hind=0.40 Hmean=0.54 nproto=10 top=0.36 uniqW=4096 37s
+[gpu1] F_b0.95_x4.0_seed1 ep9 loss=1.795 Hind=0.08 Hmean=0.61 nproto=177 top=0.02 uniqW=1955 328s
+[gpu0] F_b0.97_x1.75_seed1 ep2 loss=4.016 Hind=0.32 Hmean=0.55 nproto=35 top=0.15 uniqW=4096 75s
+[gpu1] F_b0.95_x4.0_seed1 ep10 loss=1.749 Hind=0.07 Hmean=0.61 nproto=178 top=0.02 uniqW=1286 365s
+[gpu0] F_b0.97_x1.75_seed1 ep3 loss=2.996 Hind=0.21 Hmean=0.48 nproto=51 top=0.19 uniqW=4096 113s
+[gpu1] F_b0.95_x4.0_seed1 ep11 loss=1.710 Hind=0.07 Hmean=0.61 nproto=177 top=0.02 uniqW=884 401s
+[gpu0] F_b0.97_x1.75_seed1 ep4 loss=2.468 Hind=0.16 Hmean=0.46 nproto=66 top=0.21 uniqW=4096 150s
+[gpu1] F_b0.95_x4.0_seed1 ep12 loss=1.657 Hind=0.07 Hmean=0.61 nproto=177 top=0.02 uniqW=630 438s
+[gpu0] F_b0.97_x1.75_seed1 ep5 loss=2.041 Hind=0.11 Hmean=0.45 nproto=61 top=0.09 uniqW=4096 188s
+[gpu1] F_b0.95_x4.0_seed1 ep13 loss=1.629 Hind=0.07 Hmean=0.61 nproto=177 top=0.02 uniqW=500 474s
+[gpu0] F_b0.97_x1.75_seed1 ep6 loss=1.862 Hind=0.10 Hmean=0.48 nproto=69 top=0.06 uniqW=4096 225s
+[gpu1] F_b0.95_x4.0_seed1 ep14 loss=1.596 Hind=0.07 Hmean=0.61 nproto=178 top=0.02 uniqW=411 510s
+[gpu0] F_b0.97_x1.75_seed1 ep7 loss=1.711 Hind=0.08 Hmean=0.49 nproto=67 top=0.05 uniqW=4096 263s
+[gpu1] F_b0.95_x4.0_seed1 ep15 loss=1.567 Hind=0.07 Hmean=0.61 nproto=177 top=0.02 uniqW=342 547s
+[gpu0] F_b0.97_x1.75_seed1 ep8 loss=1.603 Hind=0.07 Hmean=0.49 nproto=68 top=0.04 uniqW=4095 301s
+[gpu1] F_b0.95_x4.0_seed1 ep16 loss=1.543 Hind=0.06 Hmean=0.61 nproto=177 top=0.01 uniqW=293 583s
+[gpu0] F_b0.97_x1.75_seed1 ep9 loss=1.534 Hind=0.07 Hmean=0.50 nproto=70 top=0.04 uniqW=3879 338s
+[gpu1] F_b0.95_x4.0_seed1 ep17 loss=1.514 Hind=0.06 Hmean=0.61 nproto=176 top=0.01 uniqW=269 620s
+[gpu0] F_b0.97_x1.75_seed1 ep10 loss=1.496 Hind=0.06 Hmean=0.50 nproto=71 top=0.04 uniqW=2373 376s
+[gpu1] F_b0.95_x4.0_seed1 ep18 loss=1.495 Hind=0.06 Hmean=0.61 nproto=175 top=0.01 uniqW=246 656s
+[gpu0] F_b0.97_x1.75_seed1 ep11 loss=1.463 Hind=0.06 Hmean=0.50 nproto=71 top=0.03 uniqW=1547 413s
+[gpu1] F_b0.95_x4.0_seed1 ep19 loss=1.465 Hind=0.06 Hmean=0.61 nproto=177 top=0.01 uniqW=227 692s
+[gpu0] F_b0.97_x1.75_seed1 ep12 loss=1.413 Hind=0.06 Hmean=0.50 nproto=71 top=0.03 uniqW=1153 451s
+[gpu1] F_b0.95_x4.0_seed1 ep20 loss=1.448 Hind=0.06 Hmean=0.61 nproto=177 top=0.01 uniqW=215 729s
+[gpu0] F_b0.97_x1.75_seed1 ep13 loss=1.380 Hind=0.06 Hmean=0.50 nproto=71 top=0.03 uniqW=910 488s
+[gpu0] F_b0.97_x1.75_seed1 ep14 loss=1.346 Hind=0.06 Hmean=0.50 nproto=71 top=0.03 uniqW=766 526s
+[gpu1] DONE F_b0.95_x4.0_seed1 knn=0.572 lin=0.6565999984741211 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.978/0.976 gamma=1.8295143313065267
+[gpu0] F_b0.97_x1.75_seed1 ep15 loss=1.310 Hind=0.05 Hmean=0.50 nproto=71 top=0.03 uniqW=636 563s
+[gpu0] F_b0.97_x1.75_seed1 ep16 loss=1.289 Hind=0.05 Hmean=0.50 nproto=71 top=0.03 uniqW=549 601s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep1 loss=8.060 Hind=0.91 Hmean=0.95 nproto=24 top=0.24 uniqW=4096 36s
+[gpu0] F_b0.97_x1.75_seed1 ep17 loss=1.261 Hind=0.05 Hmean=0.50 nproto=71 top=0.03 uniqW=465 639s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep2 loss=6.276 Hind=0.63 Hmean=0.81 nproto=65 top=0.11 uniqW=4096 73s
+[gpu0] F_b0.97_x1.75_seed1 ep18 loss=1.239 Hind=0.05 Hmean=0.50 nproto=71 top=0.03 uniqW=407 676s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep3 loss=4.930 Hind=0.40 Hmean=0.70 nproto=130 top=0.09 uniqW=4096 109s
+[gpu0] F_b0.97_x1.75_seed1 ep19 loss=1.217 Hind=0.05 Hmean=0.50 nproto=71 top=0.03 uniqW=350 714s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep4 loss=3.782 Hind=0.27 Hmean=0.66 nproto=162 top=0.05 uniqW=4096 145s
+[gpu0] F_b0.97_x1.75_seed1 ep20 loss=1.195 Hind=0.05 Hmean=0.50 nproto=71 top=0.03 uniqW=314 751s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep5 loss=3.142 Hind=0.20 Hmean=0.63 nproto=193 top=0.04 uniqW=4096 182s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep6 loss=2.753 Hind=0.16 Hmean=0.64 nproto=236 top=0.04 uniqW=4096 218s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep7 loss=2.547 Hind=0.14 Hmean=0.64 nproto=259 top=0.03 uniqW=4096 255s
+[gpu0] DONE F_b0.97_x1.75_seed1 knn=0.525 lin=0.6182999610900879 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.978/0.974 gamma=1.5598477948463854
+[gpu1] KICK_b0.99_t0.04_x2.5 ep8 loss=2.386 Hind=0.12 Hmean=0.64 nproto=264 top=0.02 uniqW=4069 291s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep9 loss=2.272 Hind=0.11 Hmean=0.64 nproto=256 top=0.02 uniqW=3361 328s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep1 loss=8.158 Hind=0.95 Hmean=0.99 nproto=44 top=0.28 uniqW=4096 37s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep10 loss=2.171 Hind=0.10 Hmean=0.64 nproto=258 top=0.02 uniqW=2032 365s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep2 loss=6.826 Hind=0.64 Hmean=0.83 nproto=93 top=0.13 uniqW=4096 75s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep11 loss=2.105 Hind=0.10 Hmean=0.65 nproto=265 top=0.02 uniqW=1258 401s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep3 loss=5.246 Hind=0.42 Hmean=0.73 nproto=155 top=0.09 uniqW=4096 113s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep12 loss=2.041 Hind=0.09 Hmean=0.65 nproto=271 top=0.02 uniqW=949 438s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep4 loss=4.095 Hind=0.29 Hmean=0.69 nproto=198 top=0.04 uniqW=4096 150s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep13 loss=2.002 Hind=0.09 Hmean=0.65 nproto=274 top=0.02 uniqW=828 474s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep5 loss=3.357 Hind=0.22 Hmean=0.67 nproto=242 top=0.03 uniqW=4096 188s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep14 loss=1.944 Hind=0.09 Hmean=0.65 nproto=274 top=0.02 uniqW=698 510s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep6 loss=2.914 Hind=0.17 Hmean=0.66 nproto=290 top=0.03 uniqW=4096 225s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep15 loss=1.915 Hind=0.08 Hmean=0.65 nproto=276 top=0.02 uniqW=596 547s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep7 loss=2.672 Hind=0.14 Hmean=0.67 nproto=321 top=0.03 uniqW=4096 263s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep16 loss=1.873 Hind=0.08 Hmean=0.66 nproto=277 top=0.02 uniqW=512 583s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep8 loss=2.498 Hind=0.13 Hmean=0.67 nproto=325 top=0.02 uniqW=4034 301s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep17 loss=1.842 Hind=0.08 Hmean=0.66 nproto=277 top=0.02 uniqW=448 620s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep9 loss=2.377 Hind=0.12 Hmean=0.67 nproto=323 top=0.02 uniqW=2872 338s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep18 loss=1.809 Hind=0.08 Hmean=0.66 nproto=278 top=0.02 uniqW=406 656s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep10 loss=2.273 Hind=0.11 Hmean=0.67 nproto=331 top=0.02 uniqW=1704 376s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep19 loss=1.783 Hind=0.07 Hmean=0.66 nproto=275 top=0.02 uniqW=381 693s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep11 loss=2.213 Hind=0.10 Hmean=0.67 nproto=337 top=0.02 uniqW=1227 413s
+[gpu1] KICK_b0.99_t0.04_x2.5 ep20 loss=1.760 Hind=0.07 Hmean=0.66 nproto=279 top=0.01 uniqW=355 729s
+[gpu1] KICK KICK_b0.99_t0.04_x2.5 delta=0.01600 pre=200 bin=5 top_mass=0.995 c=[0.000275, 0.000342, 0.000368, 0.000377, 0.000431, 0.00048, 0.000579, 0.000626, 0.000614, 0.000596, 0.000626, 0.000653, 0.000684, 0.000695, 0.000666, 0.000694, 0.000704, 0.000725, 0.00073, 0.000746, 0.000701, 0.000672, 0.000656, 0.000659, 0.000673, 0.00064, 0.0006, 0.000612, 0.00059, 0.000517, 0.000528, 0.000522, 0.000477, 0.000444, 0.000444, 0.000401, 0.000352, 0.000331, 0.00025, 0.000204, 0.015039, 0.013221, 0.011584, 0.010137, 0.008836, 0.007628, 0.006553, 0.00553, 0.004569, 0.003751, 0.002944, 0.002158, 0.001464, 0.000885, 0.000291, -0.000255, -0.000727, -0.001151, -0.001576, -0.001951, -0.002294, -0.002651, -0.003002, -0.003317, -0.003596, -0.003838, -0.004043, -0.004182, -0.004329, -0.004482, -0.004621, -0.00474, -0.004773, -0.004784, -0.004839, -0.004895, -0.004944, -0.004966, -0.004981, -0.004973, -0.004948, -0.004935, -0.004915, -0.004814, -0.004708, -0.004618, -0.004488, -0.004359, -0.004248, -0.004126, -0.004033, -0.003987, -0.003921, -0.003849, -0.003706, -0.003553, -0.003443, -0.003361, -0.00326, -0.003132, -0.003004, -0.002911, -0.002736, -0.002614, -0.002556, -0.00244, -0.002311, -0.002215, -0.002131, -0.002023, -0.001903, -0.001794, -0.001719, -0.001629, -0.001527, -0.001428, -0.001296, -0.001199, -0.001094, -0.000979, -0.000907, -0.000815, -0.000748, -0.000699, -0.000621, -0.000549, -0.000484, -0.00045, -0.000457, -0.000391, -0.000302, -0.000254, -0.00024, -0.000197, -0.000144, -7.1e-05, 2e-06, 4e-05, 7e-05, 0.000121, 0.000116, 0.000116, 0.000152, 0.000144, 0.000144, 0.000174, 0.000197, 0.000246, 0.000325, 0.000373, 0.000392, 0.000449, 0.000517, 0.00054, 0.000541, 0.000594, 0.000572, 0.000571, 0.000576, 0.00058, 0.000592, 0.000604, 0.000568, 0.000552, 0.000544, 0.000489, 0.000417, 0.000385, 0.000412, 0.000442, 0.000437, 0.000459, 0.000383, 0.000382, 0.000399, 0.000409, 0.000381, 0.000329, 0.000355, 0.000335, 0.000333, 0.000338, 0.000364, 0.000434, 0.000425, 0.000451, 0.000492, 0.000503, 0.000518, 0.000527, 0.000569, 0.000573, 0.000596, 0.000595, 0.000581, 0.000564, 0.000524, 0.00051, 0.000498, 0.000491, 0.000469, 0.000453, 0.000464, 0.000476, 0.000438, 0.000461, 0.000495, 0.000497, 0.000524, 0.000498, 0.000438, 0.000446, 0.000404, 0.000439, 0.000441, 0.000473, 0.000433, 0.000385, 0.000373, 0.000353, 0.000361, 0.000358, 0.000327, 0.000276, 0.000281, 0.000262, 0.000291, 0.000305, 0.000252, 0.000223, 0.000218, 0.000213, 0.000253, 0.000279, 0.000319, 0.000292, 0.000306, 0.000271, 0.000261, 0.000216, 0.000255, 0.000308, 0.000348, 0.000373, 0.000393, 0.000369, 0.000341, 0.000377, 0.000448, 0.00046, 0.000483, 0.000464, 0.000435, 0.000398, 0.000371, 0.000331, 0.000327, 0.000306, 0.000273, 0.000282, 0.000294, 0.000312, 0.000269, 0.000265, 0.000275, 0.000241, 0.000228, 0.000207, 0.000221, 0.000232, 0.000238, 0.000192, 0.000168, 0.000166, 0.000116, 0.000118, 0.00011, 0.000156, 0.000172, 0.000186, 0.000176, 0.000192, 0.000194, 0.000138, 0.000128, 0.000136, 0.000125, 0.000124, 0.000148, 0.000195, 0.000163, 9.2e-05, 7.1e-05, 8.9e-05, 0.000112, 0.000151, 0.00015, 0.000169, 0.000154, 0.000188, 0.000198, 0.000262, 0.000261, 0.000252, 0.000263, 0.000243, 0.000276, 0.000292, 0.000261, 0.000222, 0.000177, 0.000192, 0.000174, 0.000155, 0.000121, 0.000101, 0.000103, 7.1e-05, 5.6e-05, 4.7e-05, 3.6e-05, 2.6e-05, 3e-05, 7e-05, 4.2e-05, 8e-05, 0.000124, 0.000182, 0.000172, 0.000167, 0.00016, 0.000134, 0.000175, 0.000196, 0.000229, 0.000265, 0.000252, 0.000241, 0.000255, 0.000278] v=[0.000608, 0.000837, 0.000569, 0.000486, 0.000745, 0.001077, 0.001459, 0.000559, 0.000515, 0.000587, 0.000844, 0.000864, 0.00098, 0.000704, 0.00036, 0.000984, 0.000761, 0.000835, 0.000949, 0.000637, 0.00018, 0.000688, 0.000438, 0.000918, 0.000545, 0.000277, 0.00041, 0.00088, 8.4e-05, 9.7e-05, 0.000861, 0.000275, 0.000172, 0.000236, 0.00033, -6.5e-05, 0.000102, -6.5e-05, -0.000414, 0.000284, -0.000211, -0.000265, -0.000627, -0.000488, -0.001071, -0.001392, -0.001306, -0.0028, -0.00221, -0.002481, -0.003527, -0.003668, -0.003491, -0.003546, -0.004524, -0.004064, -0.004384, -0.00438, -0.00459, -0.004837, -0.004938, -0.005477, -0.005758, -0.005526, -0.00578, -0.005559, -0.00569, -0.004932, -0.005434, -0.005815, -0.00554, -0.005493, -0.00505, -0.004841, -0.005361, -0.005191, -0.005408, -0.004935, -0.005101, -0.004844, -0.004755, -0.004879, -0.004411, -0.004236, -0.003687, -0.004076, -0.003281, -0.003287, -0.003549, -0.003198, -0.003504, -0.003498, -0.003556, -0.002911, -0.002466, -0.002469, -0.002723, -0.002657, -0.002614, -0.001873, -0.002111, -0.002102, -0.001376, -0.001971, -0.001908, -0.001594, -0.00114, -0.00178, -0.0012, -0.001207, -0.000976, -0.000967, -0.001277, -0.000829, -0.000723, -0.000526, -0.000489, -0.00044, -4.5e-05, -0.000407, -0.000285, 7.1e-05, -0.000312, -0.000491, 7.5e-05, 0.000189, -0.000336, -0.000222, -0.000459, 0.000456, 0.000173, 8e-06, -6e-06, 2.4e-05, 0.000599, 0.000314, 0.000484, 0.000407, 0.000209, 0.000455, -5.5e-05, 0.000437, 0.000277, -1.7e-05, 0.000288, 0.000432, 0.000281, 0.000785, 0.001116, 0.000475, 0.000444, 0.001078, 0.001098, 0.000573, 0.000592, 0.000918, 0.000366, 0.000519, 0.000704, 0.00068, 0.00065, 0.000719, -1.6e-05, 0.000797, 7.6e-05, 1.4e-05, -0.000135, 0.000492, 0.000708, 0.000523, 0.000562, 0.000411, -0.000269, 0.000707, 0.000395, 0.000354, 1.3e-05, 1.7e-05, 0.000763, 0.000129, 0.000167, 0.000667, 0.000607, 0.000776, 0.000386, 0.000774, 0.000699, 0.000649, 0.000389, 0.001016, 0.000715, 0.000582, 0.000865, 0.000412, 0.000426, 0.000462, 5.9e-05, 0.000578, 0.000267, 0.00062, 0.000314, 0.000281, 0.000577, 0.000466, 0.000186, 0.000788, 0.00052, 0.000674, 0.000585, 0.000123, 0.000134, 0.000729, -0.000104, 0.000768, 0.000555, 0.000587, 7e-06, 0.000142, 0.000366, -5.6e-05, 0.000708, 3.8e-05, 0.000138, 1.9e-05, 0.000271, 0.000495, 9.2e-05, 0.000333, -0.000149, 0.000171, 4.9e-05, 0.000378, 0.000576, 0.000512, 0.000396, 0.000291, 0.000214, 0.000113, 0.00021, -0.000291, 0.000904, 0.000663, 0.000351, 0.000846, 0.000207, 0.000522, 3.6e-05, 0.000747, 0.00096, 0.000498, 0.000559, 0.000406, 0.000166, 7.7e-05, 0.000273, -0.000127, 0.000208, 0.000224, 5.2e-05, 0.000281, 0.000568, 0.000451, -0.00027, 0.000413, 0.00022, 1.6e-05, 0.000163, 8.2e-05, 0.000144, 0.000504, 2.1e-05, 0.00013, -4.4e-05, -2.3e-05, -0.000239, 0.000176, 7.1e-05, 0.00086, -7.4e-05, 0.000236, 0.000234, 0.000378, -2.2e-05, -0.000285, 0.000324, 3.4e-05, -4.5e-05, 0.000406, 9.8e-05, 0.000713, -0.000295, -0.000461, 6.2e-05, 0.000394, 0.000287, 0.000229, 0.000217, 0.000286, 9.3e-05, 0.000254, 0.000695, 0.000653, 5.6e-05, 7.5e-05, 0.000436, 0.00035, 0.000253, 0.000579, -0.000242, -5.1e-05, -0.000199, 0.000669, -0.000309, 0.000153, -0.000179, -0.000101, 8.8e-05, -0.000261, 0.000241, -0.000256, 0.000161, 5e-06, 7.3e-05, 0.000335, -0.000314, 0.000525, 0.000552, 0.000488, -8.7e-05, 0.000289, -7e-06, 9.5e-05, 0.000512, 0.000238, 0.000714, 0.000402, 5.4e-05, 7e-05, 0.000543, 0.000564]
+[gpu0] KICK_b0.99_t0.04_x4.0 ep12 loss=2.144 Hind=0.10 Hmean=0.68 nproto=334 top=0.02 uniqW=922 451s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep13 loss=2.105 Hind=0.09 Hmean=0.68 nproto=335 top=0.02 uniqW=810 488s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep14 loss=2.045 Hind=0.09 Hmean=0.68 nproto=342 top=0.02 uniqW=711 526s
+[gpu1] DONE KICK_b0.99_t0.04_x2.5 knn=0.526 lin=0.620199978351593 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.976/0.975 gamma=2.2287770904270907
+[gpu0] KICK_b0.99_t0.04_x4.0 ep15 loss=2.017 Hind=0.09 Hmean=0.68 nproto=344 top=0.01 uniqW=589 563s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep1 loss=8.182 Hind=0.99 Hmean=0.99 nproto=17 top=0.34 uniqW=4096 36s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep16 loss=1.972 Hind=0.09 Hmean=0.68 nproto=342 top=0.01 uniqW=512 601s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep2 loss=8.133 Hind=0.98 Hmean=0.99 nproto=12 top=0.30 uniqW=4096 72s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep17 loss=1.936 Hind=0.09 Hmean=0.68 nproto=343 top=0.01 uniqW=452 638s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep3 loss=7.948 Hind=0.88 Hmean=0.94 nproto=19 top=0.33 uniqW=4096 109s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep18 loss=1.903 Hind=0.08 Hmean=0.68 nproto=342 top=0.01 uniqW=422 676s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep4 loss=7.102 Hind=0.77 Hmean=0.89 nproto=48 top=0.21 uniqW=4096 145s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep19 loss=1.877 Hind=0.08 Hmean=0.68 nproto=344 top=0.01 uniqW=401 714s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep5 loss=6.408 Hind=0.69 Hmean=0.86 nproto=71 top=0.15 uniqW=4096 182s
+[gpu0] KICK_b0.99_t0.04_x4.0 ep20 loss=1.852 Hind=0.08 Hmean=0.68 nproto=346 top=0.01 uniqW=389 751s
+[gpu0] KICK KICK_b0.99_t0.04_x4.0 delta=0.01600 pre=200 bin=5 top_mass=0.962 c=[-0.00229, -0.002364, -0.002321, -0.002314, -0.002291, -0.002275, -0.002306, -0.002354, -0.002324, -0.002288, -0.002296, -0.002353, -0.002356, -0.002387, -0.00233, -0.002285, -0.002257, -0.002273, -0.002262, -0.002246, -0.002226, -0.002219, -0.002224, -0.002201, -0.002202, -0.002246, -0.002224, -0.002294, -0.002331, -0.002371, -0.00248, -0.002535, -0.00254, -0.002553, -0.002548, -0.002554, -0.002548, -0.002577, -0.002513, -0.002519, 0.011606, 0.009007, 0.006917, 0.005114, 0.003597, 0.002313, 0.001165, 0.000257, -0.000523, -0.001243, -0.001856, -0.00233, -0.002738, -0.003195, -0.003573, -0.003903, -0.004175, -0.00442, -0.004585, -0.004714, -0.004806, -0.004889, -0.004919, -0.004963, -0.004994, -0.005009, -0.005002, -0.005092, -0.005085, -0.005138, -0.005152, -0.005119, -0.005194, -0.005237, -0.005176, -0.005159, -0.005094, -0.005077, -0.004996, -0.004894, -0.004809, -0.004735, -0.004671, -0.004647, -0.00463, -0.004611, -0.004614, -0.004548, -0.004505, -0.004487, -0.004408, -0.004286, -0.004199, -0.004142, -0.004103, -0.00414, -0.004062, -0.004059, -0.004015, -0.003955, -0.003932, -0.003899, -0.003973, -0.003938, -0.003879, -0.003865, -0.003868, -0.003839, -0.003811, -0.003744, -0.003684, -0.00365, -0.003548, -0.003481, -0.003474, -0.003501, -0.003487, -0.003497, -0.003515, -0.003553, -0.003518, -0.003488, -0.003462, -0.003449, -0.003415, -0.003434, -0.003423, -0.003391, -0.00329, -0.003228, -0.003165, -0.003093, -0.003007, -0.002984, -0.003001, -0.002961, -0.003025, -0.003087, -0.003076, -0.003085, -0.003081, -0.003015, -0.002988, -0.002902, -0.00284, -0.002819, -0.002692, -0.002669, -0.002685, -0.002681, -0.00259, -0.002612, -0.002626, -0.002588, -0.002576, -0.002587, -0.002567, -0.00255, -0.002538, -0.002474, -0.002465, -0.002384, -0.002381, -0.00238, -0.002329, -0.002235, -0.002171, -0.002161, -0.002167, -0.002185, -0.002164, -0.002158, -0.002041, -0.002008, -0.00202, -0.002018, -0.002002, -0.002001, -0.002036, -0.001997, -0.001963, -0.001945, -0.001985, -0.002055, -0.002009, -0.002061, -0.002147, -0.002099, -0.002063, -0.002095, -0.002148, -0.00213, -0.002127, -0.002098, -0.002068, -0.002067, -0.00199, -0.00194, -0.001938, -0.001998, -0.002015, -0.002051, -0.002085, -0.002098, -0.002072, -0.002101, -0.002114, -0.002122, -0.002112, -0.002065, -0.002, -0.001918, -0.001851, -0.001881, -0.001854, -0.001895, -0.001849, -0.001795, -0.001782, -0.001729, -0.001784, -0.001758, -0.001706, -0.001671, -0.001673, -0.00163, -0.00161, -0.001615, -0.00159, -0.001567, -0.001563, -0.001524, -0.001515, -0.001477, -0.001479, -0.001434, -0.001425, -0.001353, -0.001301, -0.001218, -0.001222, -0.001232, -0.00127, -0.001287, -0.001274, -0.001201, -0.001109, -0.001076, -0.001105, -0.001111, -0.001064, -0.001015, -0.000948, -0.000929, -0.000898, -0.000851, -0.000839, -0.000814, -0.000745, -0.000759, -0.000834, -0.000908, -0.000916, -0.00094, -0.000929, -0.000905, -0.000862, -0.000879, -0.000922, -0.000969, -0.000962, -0.000923, -0.000847, -0.0008, -0.000719, -0.000732, -0.000676, -0.000693, -0.000689, -0.0007, -0.000654, -0.000637, -0.000626, -0.000626, -0.00066, -0.000707, -0.000712, -0.000667, -0.000728, -0.000768, -0.000758, -0.000668, -0.000622, -0.000577, -0.000576, -0.000581, -0.000539, -0.000535, -0.000521, -0.000544, -0.000496, -0.000562, -0.000607, -0.000577, -0.000595, -0.000569, -0.000649, -0.000657, -0.000615, -0.000569, -0.000552, -0.000577, -0.000554, -0.00056, -0.000484, -0.000481, -0.000514, -0.000517, -0.000563, -0.000566, -0.000519, -0.000463, -0.000474, -0.000465, -0.000478, -0.000526, -0.000532, -0.000509, -0.000519, -0.00051, -0.000555, -0.000556, -0.000578, -0.000586, -0.000567, -0.000584, -0.000546, -0.000576, -0.000574, -0.0006] v=[-0.002225, -0.002647, -0.002098, -0.00234, -0.002148, -0.002246, -0.002652, -0.002161, -0.00231, -0.002196, -0.002436, -0.002467, -0.002448, -0.002466, -0.001886, -0.002223, -0.002174, -0.002447, -0.002085, -0.002131, -0.001978, -0.002531, -0.001948, -0.002197, -0.002495, -0.002003, -0.002433, -0.002627, -0.002346, -0.002742, -0.003133, -0.002548, -0.002582, -0.002627, -0.002465, -0.002569, -0.002786, -0.002303, -0.002258, -0.002802, -0.002756, -0.002182, -0.002602, -0.002937, -0.003194, -0.003493, -0.004064, -0.003553, -0.004397, -0.004492, -0.004285, -0.004566, -0.004772, -0.00532, -0.005096, -0.005507, -0.005331, -0.005574, -0.005483, -0.005148, -0.00512, -0.005276, -0.004921, -0.005283, -0.004974, -0.005057, -0.005024, -0.005632, -0.004986, -0.005413, -0.005236, -0.00499, -0.005602, -0.005149, -0.004961, -0.005154, -0.004527, -0.005396, -0.004489, -0.004106, -0.004582, -0.004314, -0.004621, -0.004326, -0.004891, -0.004121, -0.004649, -0.004381, -0.004265, -0.004284, -0.004038, -0.003636, -0.003827, -0.003929, -0.004143, -0.004162, -0.003778, -0.00399, -0.003581, -0.003892, -0.00377, -0.00383, -0.004392, -0.00335, -0.003889, -0.003748, -0.003963, -0.00359, -0.003719, -0.003348, -0.003486, -0.003356, -0.003047, -0.003359, -0.003467, -0.003661, -0.003337, -0.003589, -0.003598, -0.003651, -0.003448, -0.003265, -0.003418, -0.003237, -0.003484, -0.003538, -0.003042, -0.003234, -0.002714, -0.00326, -0.002645, -0.002608, -0.00281, -0.003136, -0.002876, -0.002834, -0.003356, -0.003322, -0.003014, -0.003198, -0.002849, -0.002904, -0.002679, -0.002529, -0.002635, -0.002619, -0.001944, -0.00288, -0.002735, -0.002418, -0.00231, -0.002788, -0.002627, -0.002432, -0.002543, -0.002592, -0.002525, -0.002385, -0.002526, -0.002152, -0.002419, -0.001992, -0.002509, -0.002227, -0.001945, -0.00181, -0.001962, -0.00213, -0.002364, -0.00212, -0.002229, -0.001932, -0.001378, -0.0021, -0.002085, -0.001819, -0.00197, -0.001878, -0.002419, -0.001584, -0.001922, -0.001992, -0.002171, -0.002333, -0.001904, -0.002332, -0.002366, -0.001797, -0.001895, -0.002652, -0.002027, -0.002219, -0.002069, -0.001943, -0.00195, -0.002007, -0.001373, -0.001937, -0.001971, -0.002306, -0.00224, -0.001923, -0.002353, -0.002151, -0.002006, -0.002319, -0.001915, -0.002294, -0.002108, -0.001602, -0.001769, -0.001558, -0.001576, -0.002007, -0.00175, -0.002222, -0.001441, -0.00168, -0.001509, -0.001614, -0.002063, -0.001425, -0.001522, -0.001621, -0.001575, -0.001702, -0.001303, -0.001494, -0.001693, -0.001407, -0.001449, -0.001409, -0.001559, -0.001209, -0.001402, -0.001376, -0.001193, -0.001102, -0.000919, -0.000925, -0.001376, -0.001394, -0.001206, -0.001588, -0.000905, -0.001046, -0.000558, -0.000984, -0.001322, -0.001051, -0.000738, -0.000784, -0.000977, -0.000482, -0.00094, -0.0005, -0.000862, -0.000576, -0.000326, -0.001065, -0.001358, -0.001044, -0.000911, -0.001137, -0.000831, -0.000695, -0.000777, -0.000988, -0.001196, -0.001009, -0.000874, -0.000842, -0.00037, -0.000586, -0.000493, -0.000578, -0.000485, -0.001053, -0.000539, -0.000564, -0.000669, -0.000537, -0.000482, -0.000599, -0.000933, -0.000927, -0.000464, -0.000759, -0.001024, -0.000891, -0.000495, -0.00042, -0.000263, -0.000736, -0.000304, -0.000505, -0.000423, -0.000548, -0.000453, -0.000443, -0.000697, -0.000706, -0.000752, -0.000411, -0.000702, -0.000616, -0.000917, -0.000819, -0.000168, -0.000488, -0.000464, -0.000607, -0.000444, -0.000626, 6.1e-05, -0.000711, -0.00053, -0.000581, -0.001026, -0.000198, -0.00046, -0.000273, -0.000584, -0.000267, -0.000657, -0.000814, -0.000466, -0.000439, -0.000416, -0.000646, -0.000676, -0.00073, -0.000531, -0.000575, -0.000626, -0.000505, -0.000441, -0.000678, -0.000747, -0.000526]
+[gpu1] KICK_b0.99_t0.06_x1.0 ep6 loss=5.910 Hind=0.61 Hmean=0.84 nproto=116 top=0.08 uniqW=4096 218s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep7 loss=5.419 Hind=0.55 Hmean=0.82 nproto=153 top=0.06 uniqW=4096 254s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep8 loss=5.047 Hind=0.50 Hmean=0.80 nproto=180 top=0.05 uniqW=4095 290s
+[gpu0] DONE KICK_b0.99_t0.04_x4.0 knn=0.526 lin=0.6207000017166138 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.978/0.976 gamma=2.3148020965126492
+[gpu1] KICK_b0.99_t0.06_x1.0 ep9 loss=4.718 Hind=0.46 Hmean=0.80 nproto=225 top=0.04 uniqW=4096 327s
+[gpu0] K1024_x1.25 ep1 loss=5.510 Hind=0.66 Hmean=0.68 nproto=4 top=0.52 uniqW=1024 37s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep10 loss=4.465 Hind=0.43 Hmean=0.80 nproto=323 top=0.04 uniqW=4095 363s
+[gpu0] K1024_x1.25 ep2 loss=4.351 Hind=0.64 Hmean=0.75 nproto=9 top=0.42 uniqW=1024 74s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep11 loss=4.220 Hind=0.40 Hmean=0.79 nproto=357 top=0.03 uniqW=4090 400s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep12 loss=4.084 Hind=0.38 Hmean=0.80 nproto=445 top=0.03 uniqW=4078 437s
+[gpu0] K1024_x1.25 ep3 loss=4.533 Hind=0.38 Hmean=0.54 nproto=14 top=0.33 uniqW=1024 111s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep13 loss=3.930 Hind=0.36 Hmean=0.80 nproto=521 top=0.03 uniqW=3991 473s
+[gpu0] K1024_x1.25 ep4 loss=2.181 Hind=0.19 Hmean=0.41 nproto=21 top=0.27 uniqW=1024 148s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep14 loss=3.803 Hind=0.35 Hmean=0.80 nproto=587 top=0.02 uniqW=3384 510s
+[gpu0] K1024_x1.25 ep5 loss=1.796 Hind=0.15 Hmean=0.41 nproto=22 top=0.21 uniqW=1024 185s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep15 loss=3.701 Hind=0.33 Hmean=0.80 nproto=643 top=0.02 uniqW=2720 546s
+[gpu0] K1024_x1.25 ep6 loss=1.627 Hind=0.12 Hmean=0.43 nproto=26 top=0.12 uniqW=1024 222s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep16 loss=3.604 Hind=0.32 Hmean=0.81 nproto=700 top=0.02 uniqW=2292 583s
+[gpu0] K1024_x1.25 ep7 loss=1.552 Hind=0.10 Hmean=0.44 nproto=29 top=0.12 uniqW=1024 259s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep17 loss=3.504 Hind=0.31 Hmean=0.81 nproto=741 top=0.02 uniqW=2003 619s
+[gpu0] K1024_x1.25 ep8 loss=1.362 Hind=0.09 Hmean=0.43 nproto=29 top=0.17 uniqW=1024 296s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep18 loss=3.420 Hind=0.30 Hmean=0.81 nproto=777 top=0.02 uniqW=1802 655s
+[gpu0] K1024_x1.25 ep9 loss=1.337 Hind=0.08 Hmean=0.43 nproto=31 top=0.13 uniqW=1024 333s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep19 loss=3.345 Hind=0.29 Hmean=0.82 nproto=790 top=0.02 uniqW=1670 692s
+[gpu0] K1024_x1.25 ep10 loss=1.206 Hind=0.07 Hmean=0.42 nproto=30 top=0.14 uniqW=1024 370s
+[gpu1] KICK_b0.99_t0.06_x1.0 ep20 loss=3.279 Hind=0.28 Hmean=0.82 nproto=807 top=0.02 uniqW=1596 728s
+[gpu1] KICK KICK_b0.99_t0.06_x1.0 delta=0.02400 pre=200 bin=5 top_mass=0.612 c=[0.00075, 0.000753, 0.000762, 0.000764, 0.000766, 0.000762, 0.000767, 0.000766, 0.00076, 0.000756, 0.000755, 0.000749, 0.000739, 0.000722, 0.000704, 0.000683, 0.000658, 0.00063, 0.000603, 0.000574, 0.000544, 0.000511, 0.000473, 0.00044, 0.000399, 0.000351, 0.000309, 0.000256, 0.000206, 0.000153, 9.7e-05, 5.1e-05, 3e-06, -5.3e-05, -0.000108, -0.000171, -0.000236, -0.000301, -0.000368, -0.000435, 0.022786, 0.021557, 0.020351, 0.019157, 0.017955, 0.016752, 0.01555, 0.014354, 0.013157, 0.011966, 0.01079, 0.009618, 0.008454, 0.007299, 0.006148, 0.004998, 0.003871, 0.002761, 0.001662, 0.000574, -0.000492, -0.001543, -0.002583, -0.003604, -0.004615, -0.005602, -0.006569, -0.007525, -0.008453, -0.009364, -0.010259, -0.011125, -0.01197, -0.012786, -0.013582, -0.014364, -0.01511, -0.015831, -0.016534, -0.017222, -0.017883, -0.01851, -0.019121, -0.019707, -0.020273, -0.020817, -0.021333, -0.021821, -0.022292, -0.022739, -0.023161, -0.023561, -0.023948, -0.024322, -0.024665, -0.024993, -0.025285, -0.02555, -0.025799, -0.026019, -0.026222, -0.0264, -0.026553, -0.026684, -0.026794, -0.026895, -0.026974, -0.027036, -0.027071, -0.027084, -0.027086, -0.027082, -0.027046, -0.026998, -0.026943, -0.026862, -0.026774, -0.026669, -0.026553, -0.026423, -0.026267, -0.026095, -0.025912, -0.025717, -0.025521, -0.025308, -0.025085, -0.024857, -0.024619, -0.024363, -0.024103, -0.023836, -0.023561, -0.023272, -0.022976, -0.022671, -0.022355, -0.022034, -0.021713, -0.021381, -0.021046, -0.020709, -0.020353, -0.02001, -0.019663, -0.019305, -0.018943, -0.018566, -0.018194, -0.017825, -0.017455, -0.017079, -0.016708, -0.016338, -0.015946, -0.015559, -0.015183, -0.01481, -0.014437, -0.014071, -0.013699, -0.013338, -0.012971, -0.012604, -0.012237, -0.011884, -0.011528, -0.011175, -0.010834, -0.010497, -0.010161, -0.009832, -0.009512, -0.009192, -0.008873, -0.008562, -0.008266, -0.007964, -0.00767, -0.007391, -0.007127, -0.006855, -0.006591, -0.006339, -0.006089, -0.005839, -0.005603, -0.005368, -0.005144, -0.004922, -0.004699, -0.004505, -0.004303, -0.004115, -0.003928, -0.003747, -0.003574, -0.003407, -0.00325, -0.003102, -0.002967, -0.002839, -0.002707, -0.002568, -0.002442, -0.002329, -0.002224, -0.002122, -0.002025, -0.001928, -0.001839, -0.00176, -0.001682, -0.001613, -0.001558, -0.001514, -0.001451, -0.001409, -0.001366, -0.001319, -0.001278, -0.001257, -0.001238, -0.001216, -0.001196, -0.001179, -0.001162, -0.001162, -0.001151, -0.00115, -0.001157, -0.001166, -0.001191, -0.00123, -0.001263, -0.001292, -0.001316, -0.001344, -0.001382, -0.001421, -0.001464, -0.001519, -0.001566, -0.001619, -0.001675, -0.001725, -0.00178, -0.001844, -0.00191, -0.001973, -0.002035, -0.002113, -0.00219, -0.002256, -0.002333, -0.002407, -0.002473, -0.002544, -0.002621, -0.002715, -0.002804, -0.002885, -0.002951, -0.003029, -0.003115, -0.003204, -0.003303, -0.003393, -0.003486, -0.00358, -0.003666, -0.003741, -0.00381, -0.003898, -0.004, -0.004077, -0.004153, -0.004229, -0.004304, -0.004389, -0.004473, -0.004538, -0.004611, -0.004676, -0.004743, -0.00482, -0.004899, -0.004972, -0.005027, -0.005098, -0.005157, -0.005223, -0.005262, -0.005312, -0.005365, -0.005421, -0.005468, -0.005508, -0.005548, -0.005616, -0.005669, -0.005711, -0.005753, -0.005791, -0.005827, -0.005859, -0.005904, -0.005945, -0.005979, -0.006026, -0.006057, -0.006097, -0.00612, -0.006137, -0.006156, -0.00617, -0.006202, -0.006221, -0.006235, -0.006242, -0.00625, -0.006264, -0.006278, -0.00628, -0.006287, -0.006292, -0.006303, -0.006304, -0.006287, -0.006273, -0.006249, -0.006229, -0.006221, -0.006206, -0.006184, -0.006158, -0.006154, -0.006145, -0.006104, -0.006076] v=[0.000845, 0.000834, 0.000887, 0.000857, 0.000718, 0.000754, 0.000842, 0.000682, 0.000702, 0.000636, 0.000756, 0.00063, 0.000472, 0.000295, 0.000353, 0.000235, 0.00017, 4.9e-05, 3.9e-05, 1.8e-05, -8.8e-05, -0.000183, -0.000247, -0.000244, -0.000457, -0.000577, -0.000587, -0.000851, -0.000681, -0.001017, -0.000962, -0.000786, -0.001039, -0.001175, -0.001224, -0.001471, -0.001435, -0.001715, -0.00165, -0.001782, -0.001928, -0.002547, -0.003381, -0.004527, -0.005944, -0.00692, -0.008326, -0.009293, -0.010458, -0.011559, -0.012435, -0.013577, -0.014478, -0.015538, -0.016668, -0.017592, -0.018278, -0.019126, -0.020032, -0.020897, -0.021384, -0.022283, -0.022992, -0.023778, -0.024373, -0.025104, -0.025541, -0.026251, -0.026636, -0.027335, -0.027797, -0.02811, -0.028446, -0.028735, -0.0292, -0.029716, -0.029642, -0.029891, -0.030443, -0.030571, -0.030783, -0.030671, -0.031123, -0.031029, -0.031296, -0.031506, -0.031308, -0.031318, -0.031471, -0.031303, -0.031369, -0.031375, -0.031486, -0.0315, -0.031343, -0.031317, -0.030678, -0.030695, -0.030567, -0.030114, -0.030186, -0.029663, -0.02943, -0.029094, -0.028908, -0.028742, -0.028464, -0.02791, -0.027595, -0.027262, -0.027002, -0.026955, -0.026105, -0.026003, -0.025649, -0.025164, -0.024987, -0.024309, -0.024354, -0.023511, -0.022992, -0.022716, -0.022165, -0.021849, -0.021526, -0.021001, -0.02065, -0.020256, -0.019844, -0.019135, -0.018966, -0.018475, -0.018028, -0.017414, -0.017119, -0.016532, -0.016044, -0.015697, -0.015218, -0.014791, -0.014331, -0.014014, -0.013396, -0.013062, -0.012845, -0.012102, -0.011768, -0.011085, -0.010843, -0.010538, -0.010051, -0.009536, -0.009532, -0.008811, -0.008166, -0.007944, -0.007802, -0.007459, -0.00706, -0.006869, -0.006417, -0.006069, -0.005713, -0.005353, -0.005034, -0.004992, -0.004505, -0.00415, -0.004232, -0.003788, -0.003543, -0.003429, -0.003231, -0.002773, -0.002595, -0.002498, -0.002403, -0.002074, -0.001904, -0.001969, -0.001942, -0.001444, -0.001413, -0.001381, -0.001276, -0.000896, -0.001017, -0.000597, -0.001049, -0.000352, -0.00049, -0.000615, -0.000422, -0.000415, -0.000296, -0.000202, -0.000134, -0.000241, -0.000234, -0.000179, -0.00041, -0.000417, 0.000146, 6.7e-05, -7.1e-05, -0.000239, -0.000106, -0.00016, -8.5e-05, -7e-06, -0.000249, -0.000114, -0.000286, -0.000279, -0.000665, -0.000553, -0.000123, -0.000876, -0.000341, -0.000387, -0.000738, -0.000798, -0.000804, -0.000726, -0.000934, -0.000878, -0.000767, -0.001201, -0.000994, -0.00118, -0.001274, -0.001527, -0.001826, -0.001912, -0.001968, -0.001797, -0.001791, -0.001897, -0.002247, -0.002206, -0.002419, -0.002546, -0.002546, -0.00266, -0.002793, -0.002712, -0.002964, -0.003179, -0.003132, -0.003216, -0.003211, -0.003862, -0.003586, -0.003525, -0.003968, -0.003882, -0.003635, -0.004053, -0.004243, -0.004633, -0.0045, -0.004398, -0.004225, -0.004704, -0.004838, -0.004945, -0.005299, -0.0052, -0.005444, -0.005291, -0.005373, -0.005022, -0.005278, -0.005913, -0.005678, -0.005712, -0.005633, -0.005745, -0.005836, -0.006076, -0.006045, -0.005789, -0.005962, -0.006038, -0.00619, -0.006448, -0.006269, -0.006406, -0.005992, -0.006466, -0.006463, -0.006275, -0.006095, -0.006318, -0.006645, -0.006268, -0.006498, -0.006064, -0.0068, -0.006814, -0.006529, -0.006468, -0.006785, -0.006338, -0.006657, -0.006446, -0.006931, -0.006599, -0.006784, -0.006882, -0.006673, -0.006683, -0.006672, -0.006331, -0.006578, -0.006492, -0.007023, -0.006292, -0.006554, -0.006318, -0.006521, -0.00653, -0.006615, -0.006102, -0.006492, -0.00643, -0.006416, -0.006283, -0.005925, -0.005982, -0.005704, -0.005933, -0.006142, -0.005744, -0.005633, -0.005878, -0.006169, -0.005698, -0.005299, -0.005446]
+[gpu0] K1024_x1.25 ep11 loss=1.222 Hind=0.08 Hmean=0.46 nproto=35 top=0.11 uniqW=1024 407s
+[gpu0] K1024_x1.25 ep12 loss=1.276 Hind=0.07 Hmean=0.47 nproto=33 top=0.09 uniqW=1024 444s
+[gpu0] K1024_x1.25 ep13 loss=1.204 Hind=0.07 Hmean=0.47 nproto=35 top=0.08 uniqW=1023 481s
+[gpu1] DONE KICK_b0.99_t0.06_x1.0 knn=0.523 lin=0.6197999715805054 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.979/0.977 gamma=2.869073929855137
+[gpu0] K1024_x1.25 ep14 loss=1.197 Hind=0.07 Hmean=0.49 nproto=37 top=0.08 uniqW=1006 518s
+[gpu0] K1024_x1.25 ep15 loss=1.232 Hind=0.07 Hmean=0.49 nproto=39 top=0.11 uniqW=936 555s
+[gpu1] K1024_x4.0 ep1 loss=6.738 Hind=0.99 Hmean=1.00 nproto=128 top=0.11 uniqW=1024 36s
+[gpu0] K1024_x1.25 ep16 loss=1.220 Hind=0.07 Hmean=0.50 nproto=40 top=0.08 uniqW=866 592s
+[gpu1] K1024_x4.0 ep2 loss=6.631 Hind=0.83 Hmean=0.92 nproto=45 top=0.33 uniqW=1024 72s
+[gpu0] K1024_x1.25 ep17 loss=1.220 Hind=0.06 Hmean=0.51 nproto=41 top=0.06 uniqW=685 629s
+[gpu1] K1024_x4.0 ep3 loss=5.296 Hind=0.64 Hmean=0.83 nproto=63 top=0.20 uniqW=1024 108s
+[gpu0] K1024_x1.25 ep18 loss=1.193 Hind=0.06 Hmean=0.52 nproto=41 top=0.06 uniqW=428 666s
+[gpu1] K1024_x4.0 ep4 loss=4.479 Hind=0.47 Hmean=0.76 nproto=84 top=0.09 uniqW=1024 144s
+[gpu1] K1024_x4.0 ep5 loss=3.708 Hind=0.36 Hmean=0.73 nproto=117 top=0.07 uniqW=1024 180s
+[gpu0] K1024_x1.25 ep19 loss=1.179 Hind=0.06 Hmean=0.52 nproto=42 top=0.06 uniqW=289 703s
+[gpu1] K1024_x4.0 ep6 loss=3.219 Hind=0.28 Hmean=0.71 nproto=146 top=0.06 uniqW=1024 216s
+[gpu0] K1024_x1.25 ep20 loss=1.159 Hind=0.06 Hmean=0.52 nproto=42 top=0.06 uniqW=215 740s
+[gpu1] K1024_x4.0 ep7 loss=2.866 Hind=0.23 Hmean=0.71 nproto=162 top=0.05 uniqW=1024 252s
+[gpu1] K1024_x4.0 ep8 loss=2.562 Hind=0.18 Hmean=0.71 nproto=174 top=0.05 uniqW=1024 288s
+[gpu0] DONE K1024_x1.25 knn=0.487 lin=0.5825999975204468 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.973/0.969 gamma=2.0489076308619327
+[gpu1] K1024_x4.0 ep9 loss=2.350 Hind=0.15 Hmean=0.71 nproto=176 top=0.04 uniqW=1024 324s
+[gpu1] K1024_x4.0 ep10 loss=2.206 Hind=0.14 Hmean=0.71 nproto=182 top=0.04 uniqW=1024 360s
+[gpu0] K16384_x2.5 ep1 loss=9.389 Hind=0.99 Hmean=1.00 nproto=140 top=0.29 uniqW=-1 39s
+[gpu1] K1024_x4.0 ep11 loss=2.120 Hind=0.13 Hmean=0.72 nproto=186 top=0.04 uniqW=1024 396s
+[gpu0] K16384_x2.5 ep2 loss=9.414 Hind=0.89 Hmean=0.95 nproto=55 top=0.15 uniqW=-1 78s
+[gpu1] K1024_x4.0 ep12 loss=2.026 Hind=0.12 Hmean=0.72 nproto=184 top=0.03 uniqW=1008 432s
+[gpu0] K16384_x2.5 ep3 loss=7.245 Hind=0.55 Hmean=0.71 nproto=50 top=0.28 uniqW=-1 117s
+[gpu1] K1024_x4.0 ep13 loss=1.968 Hind=0.11 Hmean=0.72 nproto=188 top=0.03 uniqW=893 468s
+[gpu0] K16384_x2.5 ep4 loss=5.680 Hind=0.44 Hmean=0.67 nproto=92 top=0.10 uniqW=-1 156s
+[gpu1] K1024_x4.0 ep14 loss=1.906 Hind=0.11 Hmean=0.73 nproto=190 top=0.03 uniqW=665 504s
+[gpu0] K16384_x2.5 ep5 loss=4.733 Hind=0.35 Hmean=0.64 nproto=160 top=0.06 uniqW=-1 195s
+[gpu1] K1024_x4.0 ep15 loss=1.862 Hind=0.10 Hmean=0.73 nproto=193 top=0.03 uniqW=502 540s
+[gpu0] K16384_x2.5 ep6 loss=4.298 Hind=0.30 Hmean=0.64 nproto=238 top=0.05 uniqW=-1 235s
+[gpu1] K1024_x4.0 ep16 loss=1.819 Hind=0.10 Hmean=0.73 nproto=194 top=0.03 uniqW=389 576s
+[gpu0] K16384_x2.5 ep7 loss=3.850 Hind=0.24 Hmean=0.62 nproto=286 top=0.04 uniqW=-1 274s
+[gpu1] K1024_x4.0 ep17 loss=1.775 Hind=0.09 Hmean=0.73 nproto=195 top=0.03 uniqW=328 611s
+[gpu0] K16384_x2.5 ep8 loss=3.511 Hind=0.22 Hmean=0.63 nproto=381 top=0.03 uniqW=-1 313s
+[gpu1] K1024_x4.0 ep18 loss=1.732 Hind=0.09 Hmean=0.73 nproto=195 top=0.03 uniqW=298 647s
+[gpu1] K1024_x4.0 ep19 loss=1.714 Hind=0.09 Hmean=0.73 nproto=195 top=0.03 uniqW=274 683s
+[gpu0] K16384_x2.5 ep9 loss=3.344 Hind=0.19 Hmean=0.63 nproto=451 top=0.03 uniqW=-1 352s
+[gpu1] K1024_x4.0 ep20 loss=1.695 Hind=0.08 Hmean=0.74 nproto=195 top=0.03 uniqW=258 719s
+[gpu0] K16384_x2.5 ep10 loss=3.165 Hind=0.18 Hmean=0.64 nproto=510 top=0.02 uniqW=-1 392s
+[gpu0] K16384_x2.5 ep11 loss=3.078 Hind=0.16 Hmean=0.64 nproto=566 top=0.02 uniqW=-1 431s
+[gpu0] K16384_x2.5 ep12 loss=2.987 Hind=0.15 Hmean=0.65 nproto=606 top=0.02 uniqW=-1 470s
+[gpu1] DONE K1024_x4.0 knn=0.512 lin=0.6085000038146973 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.974/0.972 gamma=2.5854477946497663
+[gpu0] K16384_x2.5 ep13 loss=2.907 Hind=0.15 Hmean=0.65 nproto=617 top=0.01 uniqW=-1 509s
+[gpu1] SK_b0.99_t0.02 ep1 loss=7.934 Hind=0.60 Hmean=0.93 nproto=543 top=0.03 uniqW=4096 37s
+[gpu0] K16384_x2.5 ep14 loss=2.824 Hind=0.14 Hmean=0.65 nproto=640 top=0.01 uniqW=-1 548s
+[gpu1] SK_b0.99_t0.02 ep2 loss=6.490 Hind=0.34 Hmean=0.96 nproto=1355 top=0.00 uniqW=4096 74s
+[gpu0] K16384_x2.5 ep15 loss=2.760 Hind=0.13 Hmean=0.65 nproto=650 top=0.01 uniqW=-1 588s
+[gpu1] SK_b0.99_t0.02 ep3 loss=5.745 Hind=0.24 Hmean=0.96 nproto=1506 top=0.00 uniqW=4096 111s
+[gpu0] K16384_x2.5 ep16 loss=2.698 Hind=0.13 Hmean=0.66 nproto=662 top=0.01 uniqW=-1 627s
+[gpu1] SK_b0.99_t0.02 ep4 loss=5.440 Hind=0.21 Hmean=0.96 nproto=1538 top=0.00 uniqW=4096 148s
+[gpu0] K16384_x2.5 ep17 loss=2.637 Hind=0.12 Hmean=0.66 nproto=662 top=0.01 uniqW=-1 666s
+[gpu1] SK_b0.99_t0.02 ep5 loss=5.261 Hind=0.20 Hmean=0.95 nproto=1539 top=0.00 uniqW=4096 185s
+[gpu0] K16384_x2.5 ep18 loss=2.583 Hind=0.12 Hmean=0.66 nproto=659 top=0.01 uniqW=-1 706s
+[gpu1] SK_b0.99_t0.02 ep6 loss=5.117 Hind=0.19 Hmean=0.95 nproto=1543 top=0.00 uniqW=4096 222s
+[gpu0] K16384_x2.5 ep19 loss=2.545 Hind=0.11 Hmean=0.66 nproto=683 top=0.01 uniqW=-1 745s
+[gpu1] SK_b0.99_t0.02 ep7 loss=5.021 Hind=0.18 Hmean=0.95 nproto=1521 top=0.00 uniqW=4094 259s
+[gpu0] K16384_x2.5 ep20 loss=2.506 Hind=0.11 Hmean=0.66 nproto=685 top=0.01 uniqW=-1 784s
+[gpu1] SK_b0.99_t0.02 ep8 loss=4.946 Hind=0.18 Hmean=0.95 nproto=1545 top=0.00 uniqW=4088 296s
+[gpu1] SK_b0.99_t0.02 ep9 loss=4.882 Hind=0.17 Hmean=0.95 nproto=1561 top=0.00 uniqW=4075 333s
+[gpu0] DONE K16384_x2.5 knn=0.518 lin=0.612500011920929 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.975/0.973 gamma=None
+[gpu1] SK_b0.99_t0.02 ep10 loss=4.831 Hind=0.17 Hmean=0.95 nproto=1541 top=0.00 uniqW=4054 371s
+[gpu1] SK_b0.99_t0.02 ep11 loss=4.795 Hind=0.17 Hmean=0.94 nproto=1529 top=0.00 uniqW=4023 408s
+[gpu0] SK_b0.996_t0.02 ep1 loss=8.179 Hind=0.78 Hmean=0.95 nproto=459 top=0.05 uniqW=4096 38s
+[gpu1] SK_b0.99_t0.02 ep12 loss=4.754 Hind=0.16 Hmean=0.94 nproto=1525 top=0.00 uniqW=3989 445s
+[gpu0] SK_b0.996_t0.02 ep2 loss=7.372 Hind=0.48 Hmean=0.90 nproto=648 top=0.02 uniqW=4096 77s
+[gpu1] SK_b0.99_t0.02 ep13 loss=4.729 Hind=0.16 Hmean=0.94 nproto=1522 top=0.00 uniqW=3947 482s
+[gpu0] SK_b0.996_t0.02 ep3 loss=6.306 Hind=0.33 Hmean=0.94 nproto=1229 top=0.01 uniqW=4096 115s
+[gpu1] SK_b0.99_t0.02 ep14 loss=4.697 Hind=0.16 Hmean=0.94 nproto=1525 top=0.00 uniqW=3907 519s
+[gpu0] SK_b0.996_t0.02 ep4 loss=5.748 Hind=0.25 Hmean=0.96 nproto=1456 top=0.00 uniqW=4096 153s
+[gpu1] SK_b0.99_t0.02 ep15 loss=4.672 Hind=0.16 Hmean=0.94 nproto=1504 top=0.00 uniqW=3864 556s
+[gpu0] SK_b0.996_t0.02 ep5 loss=5.498 Hind=0.22 Hmean=0.95 nproto=1502 top=0.00 uniqW=4096 191s
+[gpu1] SK_b0.99_t0.02 ep16 loss=4.648 Hind=0.16 Hmean=0.94 nproto=1503 top=0.00 uniqW=3826 593s
+[gpu0] SK_b0.996_t0.02 ep6 loss=5.327 Hind=0.20 Hmean=0.95 nproto=1519 top=0.00 uniqW=4096 229s
+[gpu1] SK_b0.99_t0.02 ep17 loss=4.629 Hind=0.16 Hmean=0.94 nproto=1497 top=0.00 uniqW=3797 630s
+[gpu0] SK_b0.996_t0.02 ep7 loss=5.209 Hind=0.18 Hmean=0.95 nproto=1517 top=0.00 uniqW=4096 268s
+[gpu1] SK_b0.99_t0.02 ep18 loss=4.608 Hind=0.16 Hmean=0.94 nproto=1480 top=0.00 uniqW=3757 667s
+[gpu0] SK_b0.996_t0.02 ep8 loss=5.111 Hind=0.18 Hmean=0.95 nproto=1534 top=0.00 uniqW=4096 306s
+[gpu1] SK_b0.99_t0.02 ep19 loss=4.595 Hind=0.16 Hmean=0.94 nproto=1485 top=0.00 uniqW=3737 705s
+[gpu0] SK_b0.996_t0.02 ep9 loss=5.032 Hind=0.17 Hmean=0.95 nproto=1522 top=0.00 uniqW=4092 344s
+[gpu1] SK_b0.99_t0.02 ep20 loss=4.576 Hind=0.16 Hmean=0.94 nproto=1505 top=0.00 uniqW=3709 742s
+[gpu0] SK_b0.996_t0.02 ep10 loss=4.970 Hind=0.17 Hmean=0.95 nproto=1540 top=0.00 uniqW=4089 382s
+[gpu0] SK_b0.996_t0.02 ep11 loss=4.925 Hind=0.17 Hmean=0.94 nproto=1538 top=0.00 uniqW=4082 421s
+[gpu1] DONE SK_b0.99_t0.02 knn=0.583 lin=0.6617000102996826 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.979/0.978 gamma=None
+[gpu0] SK_b0.996_t0.02 ep12 loss=4.874 Hind=0.16 Hmean=0.94 nproto=1531 top=0.00 uniqW=4074 459s
+[gpu1] BS512_betaonly ep1 loss=6.555 Hind=0.57 Hmean=0.58 nproto=3 top=1.00 uniqW=4096 36s
+[gpu0] SK_b0.996_t0.02 ep13 loss=4.842 Hind=0.16 Hmean=0.94 nproto=1536 top=0.00 uniqW=4058 497s
+[gpu1] BS512_betaonly ep2 loss=5.392 Hind=0.83 Hmean=0.87 nproto=11 top=0.74 uniqW=4096 70s
+[gpu0] SK_b0.996_t0.02 ep14 loss=4.804 Hind=0.16 Hmean=0.94 nproto=1529 top=0.00 uniqW=4039 535s
+[gpu1] BS512_betaonly ep3 loss=5.875 Hind=0.26 Hmean=0.36 nproto=7 top=0.64 uniqW=4096 105s
+[gpu0] SK_b0.996_t0.02 ep15 loss=4.770 Hind=0.16 Hmean=0.94 nproto=1530 top=0.00 uniqW=4009 574s
+[gpu1] BS512_betaonly ep4 loss=1.542 Hind=0.14 Hmean=0.29 nproto=8 top=0.44 uniqW=4096 139s
+[gpu0] SK_b0.996_t0.02 ep16 loss=4.738 Hind=0.16 Hmean=0.94 nproto=1525 top=0.00 uniqW=3982 612s
+[gpu1] BS512_betaonly ep5 loss=2.192 Hind=0.22 Hmean=0.41 nproto=18 top=0.22 uniqW=4096 173s
+[gpu0] SK_b0.996_t0.02 ep17 loss=4.714 Hind=0.16 Hmean=0.94 nproto=1537 top=0.00 uniqW=3953 651s
+[gpu1] BS512_betaonly ep6 loss=2.270 Hind=0.15 Hmean=0.37 nproto=20 top=0.28 uniqW=4096 208s
+[gpu0] SK_b0.996_t0.02 ep18 loss=4.690 Hind=0.16 Hmean=0.94 nproto=1539 top=0.00 uniqW=3941 689s
+[gpu1] BS512_betaonly ep7 loss=1.559 Hind=0.09 Hmean=0.30 nproto=19 top=0.28 uniqW=4096 243s
+[gpu0] SK_b0.996_t0.02 ep19 loss=4.670 Hind=0.15 Hmean=0.94 nproto=1553 top=0.00 uniqW=3916 727s
+[gpu1] BS512_betaonly ep8 loss=1.309 Hind=0.08 Hmean=0.31 nproto=20 top=0.24 uniqW=4096 277s
+[gpu1] BS512_betaonly ep9 loss=1.285 Hind=0.07 Hmean=0.32 nproto=25 top=0.23 uniqW=4096 312s
+[gpu0] SK_b0.996_t0.02 ep20 loss=4.651 Hind=0.16 Hmean=0.94 nproto=1549 top=0.00 uniqW=3891 766s
+[gpu1] BS512_betaonly ep10 loss=1.320 Hind=0.09 Hmean=0.36 nproto=32 top=0.15 uniqW=4096 346s
+[gpu1] BS512_betaonly ep11 loss=1.275 Hind=0.07 Hmean=0.35 nproto=29 top=0.17 uniqW=4096 381s
+[gpu0] DONE SK_b0.996_t0.02 knn=0.572 lin=0.6541000008583069 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.976/0.975 gamma=None
+[gpu1] BS512_betaonly ep12 loss=1.268 Hind=0.07 Hmean=0.35 nproto=33 top=0.18 uniqW=4096 416s
+[gpu0] BS512_betaonly_seed1 ep1 loss=5.163 Hind=0.19 Hmean=0.19 nproto=1 top=1.00 uniqW=4096 37s
+[gpu1] BS512_betaonly ep13 loss=1.235 Hind=0.06 Hmean=0.37 nproto=35 top=0.14 uniqW=4096 451s
+[gpu0] BS512_betaonly_seed1 ep2 loss=2.387 Hind=0.73 Hmean=0.76 nproto=5 top=0.94 uniqW=4096 72s
+[gpu1] BS512_betaonly ep14 loss=1.229 Hind=0.06 Hmean=0.37 nproto=35 top=0.15 uniqW=4096 485s
+[gpu0] BS512_betaonly_seed1 ep3 loss=6.585 Hind=0.51 Hmean=0.60 nproto=8 top=0.34 uniqW=4096 108s
+[gpu1] BS512_betaonly ep15 loss=1.201 Hind=0.06 Hmean=0.38 nproto=35 top=0.14 uniqW=4090 520s
+[gpu0] BS512_betaonly_seed1 ep4 loss=2.703 Hind=0.16 Hmean=0.32 nproto=7 top=0.30 uniqW=4096 144s
+[gpu1] BS512_betaonly ep16 loss=1.261 Hind=0.07 Hmean=0.41 nproto=40 top=0.10 uniqW=4000 554s
+[gpu1] BS512_betaonly ep17 loss=1.280 Hind=0.06 Hmean=0.41 nproto=40 top=0.09 uniqW=3764 589s
+[gpu0] BS512_betaonly_seed1 ep5 loss=2.402 Hind=0.26 Hmean=0.45 nproto=18 top=0.23 uniqW=4096 180s
+[gpu1] BS512_betaonly ep18 loss=1.226 Hind=0.06 Hmean=0.41 nproto=37 top=0.08 uniqW=3532 623s
+[gpu0] BS512_betaonly_seed1 ep6 loss=2.050 Hind=0.12 Hmean=0.35 nproto=19 top=0.16 uniqW=4096 216s
+[gpu1] BS512_betaonly ep19 loss=1.212 Hind=0.06 Hmean=0.42 nproto=38 top=0.07 uniqW=2995 658s
+[gpu0] BS512_betaonly_seed1 ep7 loss=1.647 Hind=0.09 Hmean=0.33 nproto=17 top=0.15 uniqW=4096 252s
+[gpu1] BS512_betaonly ep20 loss=1.196 Hind=0.05 Hmean=0.42 nproto=42 top=0.06 uniqW=2078 692s
+[gpu0] BS512_betaonly_seed1 ep8 loss=1.431 Hind=0.09 Hmean=0.35 nproto=23 top=0.11 uniqW=4096 288s
+[gpu0] BS512_betaonly_seed1 ep9 loss=1.325 Hind=0.07 Hmean=0.29 nproto=22 top=0.25 uniqW=4096 324s
+[gpu0] BS512_betaonly_seed1 ep10 loss=1.131 Hind=0.06 Hmean=0.30 nproto=19 top=0.19 uniqW=4096 360s
+[gpu1] DONE BS512_betaonly knn=0.456 lin=0.5676999688148499 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.972/0.968 gamma=2.53837779687316
+[gpu0] BS512_betaonly_seed1 ep11 loss=1.171 Hind=0.06 Hmean=0.30 nproto=23 top=0.26 uniqW=4096 396s
+[gpu0] BS512_betaonly_seed1 ep12 loss=1.012 Hind=0.05 Hmean=0.28 nproto=17 top=0.25 uniqW=4096 432s
+[gpu1] BS512_none ep1 loss=7.662 Hind=0.94 Hmean=0.94 nproto=8 top=0.92 uniqW=4096 35s
+[gpu0] BS512_betaonly_seed1 ep13 loss=1.037 Hind=0.05 Hmean=0.29 nproto=18 top=0.18 uniqW=4096 468s
+[gpu1] BS512_none ep2 loss=8.062 Hind=0.98 Hmean=0.99 nproto=21 top=0.28 uniqW=4096 69s
+[gpu0] BS512_betaonly_seed1 ep14 loss=1.051 Hind=0.07 Hmean=0.32 nproto=17 top=0.21 uniqW=4096 504s
+[gpu1] BS512_none ep3 loss=8.138 Hind=0.94 Hmean=0.98 nproto=70 top=0.24 uniqW=4096 104s
+[gpu0] BS512_betaonly_seed1 ep15 loss=1.209 Hind=0.09 Hmean=0.36 nproto=29 top=0.18 uniqW=4096 540s
+[gpu1] BS512_none ep4 loss=7.031 Hind=0.63 Hmean=0.75 nproto=21 top=0.50 uniqW=4096 138s
+[gpu1] BS512_none ep5 loss=4.679 Hind=0.45 Hmean=0.61 nproto=26 top=0.35 uniqW=4096 173s
+[gpu0] BS512_betaonly_seed1 ep16 loss=1.306 Hind=0.07 Hmean=0.32 nproto=28 top=0.17 uniqW=4096 576s
+[gpu1] BS512_none ep6 loss=4.210 Hind=0.43 Hmean=0.65 nproto=68 top=0.17 uniqW=4096 207s
+[gpu0] BS512_betaonly_seed1 ep17 loss=1.150 Hind=0.07 Hmean=0.36 nproto=28 top=0.12 uniqW=4096 612s
+[gpu1] BS512_none ep7 loss=4.157 Hind=0.38 Hmean=0.65 nproto=86 top=0.07 uniqW=4096 242s
+[gpu0] BS512_betaonly_seed1 ep18 loss=1.229 Hind=0.07 Hmean=0.39 nproto=34 top=0.13 uniqW=4084 648s
+[gpu1] BS512_none ep8 loss=3.806 Hind=0.31 Hmean=0.63 nproto=101 top=0.08 uniqW=4096 276s
+[gpu0] BS512_betaonly_seed1 ep19 loss=1.205 Hind=0.06 Hmean=0.34 nproto=32 top=0.20 uniqW=3933 684s
+[gpu1] BS512_none ep9 loss=3.314 Hind=0.24 Hmean=0.60 nproto=103 top=0.08 uniqW=4096 311s
+[gpu0] BS512_betaonly_seed1 ep20 loss=1.104 Hind=0.05 Hmean=0.37 nproto=32 top=0.12 uniqW=3601 720s
+[gpu1] BS512_none ep10 loss=2.957 Hind=0.21 Hmean=0.60 nproto=131 top=0.05 uniqW=4096 345s
+[gpu1] BS512_none ep11 loss=2.825 Hind=0.19 Hmean=0.61 nproto=164 top=0.03 uniqW=4096 380s
+[gpu1] BS512_none ep12 loss=2.718 Hind=0.18 Hmean=0.62 nproto=206 top=0.03 uniqW=4096 415s
+[gpu0] DONE BS512_betaonly_seed1 knn=0.473 lin=0.5701000094413757 rho_init(bb/z)=0.746/0.687 rho_end(bb/z)=0.971/0.967 gamma=3.682498814813368
+[gpu1] BS512_none ep13 loss=2.614 Hind=0.16 Hmean=0.63 nproto=232 top=0.03 uniqW=4096 450s
+[gpu1] BS512_none ep14 loss=2.523 Hind=0.16 Hmean=0.64 nproto=250 top=0.03 uniqW=4096 484s
+[gpu1] BS512_none ep15 loss=2.470 Hind=0.15 Hmean=0.65 nproto=270 top=0.03 uniqW=4096 519s
+[gpu1] BS512_none ep16 loss=2.424 Hind=0.14 Hmean=0.65 nproto=287 top=0.03 uniqW=4051 553s
+[gpu1] BS512_none ep17 loss=2.362 Hind=0.13 Hmean=0.65 nproto=300 top=0.03 uniqW=3825 588s
+[gpu1] BS512_none ep18 loss=2.311 Hind=0.12 Hmean=0.66 nproto=306 top=0.02 uniqW=3111 622s
+[gpu1] BS512_none ep19 loss=2.264 Hind=0.12 Hmean=0.66 nproto=312 top=0.02 uniqW=2083 657s
+[gpu1] BS512_none ep20 loss=2.225 Hind=0.11 Hmean=0.66 nproto=324 top=0.02 uniqW=1363 691s
+[gpu1] DONE BS512_none knn=0.507 lin=0.5970999598503113 rho_init(bb/z)=0.755/0.709 rho_end(bb/z)=0.969/0.965 gamma=4.378159194030913
+worker return codes [0, 0]
+pixel rho: {'c10_0.4_default': 0.8879092590381704}
+name                       knn   lin  Hind  Hmean nproto   top rho0_bb rho0_z rhoE_bb rhoE_z  gamma
+BS512_betaonly           0.456 0.568  0.05   0.42     42  0.06   0.755  0.709   0.972  0.968   2.54
+BS512_betaonly_seed1     0.473 0.570  0.05   0.37     32  0.12   0.746  0.687   0.971  0.967   3.68
+BS512_none               0.507 0.597  0.11   0.66    324  0.02   0.755  0.709   0.969  0.965   4.38
+F_b0.95_x1.75_seed2      0.513 0.605  0.04   0.42     36  0.06   0.769  0.706   0.978  0.975   1.20
+F_b0.95_x2.5_seed1       0.537 0.637  0.05   0.56    110  0.02   0.746  0.687   0.978  0.976   1.45
+F_b0.95_x4.0_seed1       0.572 0.657  0.06   0.61    177  0.01   0.746  0.687   0.978  0.976   1.83
+F_b0.97_x1.75_seed1      0.525 0.618  0.05   0.50     71  0.03   0.746  0.687   0.978  0.974   1.56
+K1024_x1.25              0.487 0.583  0.06   0.52     42  0.06   0.755  0.709   0.973  0.969   2.05
+K1024_x4.0               0.512 0.609  0.08   0.74    195  0.03   0.755  0.709   0.974  0.972   2.59
+K16384_x2.5              0.518 0.613  0.11   0.66    685  0.01   0.755  0.709   0.975  0.973    nan
+K65536_x4.0              0.524 0.620  0.17   0.69   1315  0.01   0.755  0.709   0.976  0.973    nan
+KICK_b0.996_t0.04_x2.5   0.533 0.625  0.08   0.68    331  0.02   0.755  0.709   0.977  0.973   2.04
+KICK_b0.99_t0.04_x2.5    0.526 0.620  0.07   0.66    279  0.01   0.755  0.709   0.976  0.975   2.23
+KICK_b0.99_t0.04_x4.0    0.526 0.621  0.08   0.68    346  0.01   0.755  0.709   0.978  0.976   2.31
+KICK_b0.99_t0.06_x1.0    0.523 0.620  0.28   0.82    807  0.02   0.755  0.709   0.979  0.977   2.87
+PD_b0.996_x1.25_seed2    0.497 0.590  0.05   0.47     55  0.04   0.769  0.706   0.973  0.969   1.74
+PD_b0.996_x1.75_seed2    0.527 0.618  0.07   0.61    184  0.02   0.769  0.706   0.974  0.971   2.02
+PD_b0.999_x1.25_seed2    0.480 0.577  0.07   0.45     64  0.08   0.769  0.706   0.968  0.964   3.62
+PD_b0.999_x1.75_seed1    0.546 0.627  0.10   0.64    265  0.02   0.746  0.687   0.969  0.966   4.63
+PD_b0.99_x1.75_seed1     0.531 0.616  0.06   0.61    189  0.02   0.746  0.687   0.976  0.975   1.93
+SK_b0.996_t0.02          0.572 0.654  0.16   0.94   1549  0.00   0.755  0.709   0.976  0.975    nan
+SK_b0.99_t0.02           0.583 0.662  0.16   0.94   1505  0.00   0.755  0.709   0.979  0.978    nan
+T5_b0.996_x0.75_seed2    0.515 0.605  0.09   0.50     87  0.06   0.769  0.706   0.974  0.972   3.08
+T5_b0.996_x1.25_seed2    0.531 0.624  0.15   0.72    485  0.02   0.769  0.706   0.976  0.974   3.09
+T6_b0.996_x0.4_seed1     0.504 0.604  0.17   0.52    106  0.09   0.746  0.687   0.976  0.973   4.04
+T6_b0.996_x0.85_seed2    0.529 0.625  0.31   0.80    580  0.02   0.769  0.706   0.977  0.975   3.12
+T6_b0.99_x0.4_seed2      0.502 0.600  0.12   0.44     59  0.11   0.769  0.706   0.978  0.974   2.74
+W_t0.03_x3.0_seed2       0.514 0.607  0.03   0.51     78  0.03   0.769  0.706   0.975  0.972   1.51
+W_t0.03_x5.0_seed1       0.551 0.628  0.05   0.62    198  0.02   0.746  0.687   0.976  0.974   2.30
+W_t0.07_x0.25_seed2      0.562 0.649  0.16   0.48     67  0.07   0.769  0.706   0.982  0.979   1.75
+W_t0.07_x0.6_seed1       0.584 0.672  0.38   0.89   1061  0.01   0.746  0.687   0.983  0.981   2.47

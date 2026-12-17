@@ -1,0 +1,6 @@
+E7 sig_a=1.2: predicted warm-up ceiling rho_trained*tau_s = 0.0729; const boundary from E3
+ tau_final=0.05  const:.. Hind=0.43 rho_end=0.74   warm:.. Hind=0.45 rho_end=0.74
+ tau_final=0.06  const:.. Hind=0.58 rho_end=0.75   warm:.. Hind=0.52 rho_end=0.74
+ tau_final=0.07  const:UU Hind=0.97 rho_end=0.67   warm:.. Hind=0.70 rho_end=0.74
+ tau_final=0.08  const:UU Hind=1.00 rho_end=0.42   warm:UU Hind=0.98 rho_end=0.76
+ tau_final=0.09  const:UU Hind=1.00 rho_end=0.38   warm:UU Hind=1.00 rho_end=0.71

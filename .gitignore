@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# datasets, checkpoints and session outputs are downloaded or produced at run time
+data/
+*.npz
+*.pt
+*.ckpt

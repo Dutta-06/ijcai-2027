@@ -1,0 +1,1603 @@
+# DINO centring/sharpening as a feedback loop: go/no-go findings v0 (2026-12-02)
+Toy: toy.py / toy2.py (JAX, CPU). 2-layer GELU encoder, l2-normalised head, weight-normalised prototypes K=64,
+tau_s=0.1, EMA teacher, symmetric cross-view CE, Adam lr 1e-3. Data: 10 Gaussian clusters in R^32.
+Novelty check: no stability/Lyapunov analysis of DINO centring+sharpening found (closest: static Jensen reading 2605.11870).
+
+## Theory sketch
+- Sample-specific modes around the uniform state: gain r = rho * tau_s / tau_t, where rho is the cross-view/self-view
+  variance ratio (only augmentation-invariant signal is amplified). Uniform collapse is stable iff tau_t > rho_max * tau_s.
+  Centring does not act on these modes.
+- Common (batch-mean) mode: gain tau_s/tau_t > 1, unaffected by augmentation, hence unstable without centring
+  (dominant collapse). Centring = integral feedback on that mode only. Linear loop (common_mode.py):
+  stable iff 1-m > ~ a (1/tau_t - 1/tau_s) (modified by teacher EMA beta).
+
+## Results
+E3 (a-priori threshold, ZERO fitted parameters; rho_max computed from data + augmentation only):
+| aug sigma | rho_max | predicted tau* | observed boundary |
+| 0.4 | 0.871 | 0.087 | 0.09-0.10 |
+| 0.8 | 0.708 | 0.071 | 0.08-0.09 |
+| 1.2 | 0.544 | 0.054 | 0.05-0.06 |
+| 1.6 | 0.411 | 0.041 | ~0.04 (split) |
+| 2.4 | 0.244 | 0.024 | < 0.03 |
+Prediction slightly conservative at weak augmentation, as expected: input-space linear readout lower-bounds the
+invariance a nonlinear encoder can reach.
+
+E2 (dominant collapse, overlapping clusters): m=0.999 and m=1 (no centring) -> dominant collapse; m=0.9, 0.99 healthy.
+Same pattern as DINO App. D (0.999 collapses). The linear loop with a = lr = 1e-3 and beta = 0.99 gives m* = 0.991 (tau_t = 0.04),
+0.9955 (0.06). Without the teacher EMA (beta=0), m=0.99 degrades, in line with the loop's larger required 1-m* (0.985).
+a = lr is an identification, not derived yet.
+
+E4 (hysteresis/warm-up): constant tau_t=0.10 collapses, warm-up 0.04->0.10 survives (2/2 seeds); 0.11+ collapses either way.
+Real but narrow window, same order as DINO (const 0.08 collapses; warm-up to 0.07 is the default).
+
+## Verdict: GO
+Open issues: derive rho in feature space (encoder NTK), derive a from the optimiser, Lyapunov/global result for the
+clustered state and the hysteresis (bifurcation type), K-dependence, Sinkhorn vs EMA centring, real-scale check.
+
+# Update (theory round 1)
+Theory: THEORY_v0.md (Thm A, Thm B, B-NL global Lyapunov, Cor C window). Checks: verify_thm.py, cqlf.py.
+
+E5 (centring law, slow teachers, 20k steps): onset of degradation scales 2x when (1-beta) doubles, as predicted.
+  tau_t=0.06 brackets match the prediction at both beta; tau_t=0.04 looked ~2x off at 20k steps.
+E6 (rho in feature space): rho_enc_init < rho_input (fixed random features are a poorer class than the trainable net);
+  rho_trained >> rho_init (0.46 -> 0.73 at sig 1.2).
+E7 (warm-up ceiling, prediction tau_final < rho_trained * tau_s): respected in 3/3 augmentation strengths, tight in 2/3:
+  sig 0.8: ceiling 0.090, warm survives 0.09 (const fails), fails 0.10.
+  sig 1.2: ceiling 0.073, warm survives 0.07 (const fails), fails 0.08.
+  sig 1.6: ceiling 0.055, warm fails at 0.05 (bound respected, not tight).
+  Failed warm runs keep invariant features (rho_end 0.90 at sig 0.8) yet collapse at 0.10 > 0.090: Thm A at a trained state.
+E8 (state-dependent gain gamma = lambda_max(J_s^-1 J_t) at the trained state): 2.64 / 1.86 / 2.59 / 1.72 vs r = 2.5 / 1.67.
+  gamma-based 1-m* = 0.00164, 0.00086, 0.00319, 0.00143.
+E9 (long horizon, beta=0.999, tau_t=0.04, gamma-critical 1-m* = 0.00164):
+  1-m=0.004: healthy (H_mean 0.99).  1-m=0.002 (just above critical): H_mean 0.80 -> 0.94 by 60k, i.e. slow recovery.
+  1-m=0.001 (below critical): stuck at H_mean 0.59 (~12 of 64 prototypes in use), not full collapse.
+  => the tau_t=0.04 "2x gap" in E5 was a slow transient; the gamma-based boundary is right.
+  Below the boundary the nonlinear loop saturates in PARTIAL prototype collapse, not total collapse. This may connect to the
+  documented partial-prototype-collapse failure mode (2410.14060, 2510.20108). [to verify]
+
+## R: Real-scale check (Kaggle 2xT4, CIFAR-10, ResNet-18, K=4096, 20 epochs, 1 seed, 27 runs, ~3.5 h)
+Raw log: kaggle_full_stdout.txt.  Pixel rho: 0.888 (smin 0.4), 0.872 (smin 0.14).
+Network rho at init (backbone/z): 0.755/0.709 (smin 0.4), 0.695/0.652 (smin 0.14); at end of healthy runs ~0.975 / ~0.944.
+Healthy runs kNN 0.52-0.55; partial collapse 0.42-0.48; full collapse 0.33-0.41.
+
+RB (centering boundary, tau_t=0.04): prediction m* = 1-(1-beta)(gamma-1), gamma from the healthy m=0.9 run.
+  beta=0.99 : gamma 2.47 -> m* 0.985.  m=0.9 ok, 0.98 ok | 0.99 PARTIAL (19 protos, kNN .42), 0.995/0.998/0.999 DOMINANT.
+  beta=0.996: gamma 2.82 -> m* 0.993.  m=0.9/0.98/0.99 ok | 0.995 PARTIAL (66 protos, kNN .48), 0.998/0.999 DOMINANT.
+  12/12 match. The pre-registered sharp test passes: m=0.99 fails at beta=0.99 (kNN .42) and works at beta=0.996 (kNN .52).
+  Robust to the gamma spread (2.3-3.2 over the healthy runs). The failure mode just past the boundary is partial collapse
+  with slow drift upward (as in E9); further past it, dominant collapse.
+
+RA (constant tau_t, uniform-collapse threshold): CRITICAL SLOWING DOWN. The epoch at which Hind first drops below 0.9:
+  smin 0.4 : tau .04 -> 3, .06 -> 6, .08 -> 20 (barely), .09/.10/.12 never.
+  smin 0.14: tau .04 -> 3, .06 -> 8, .08/.09/.10/.12 never.
+  Extrapolating the escape rate to 0: tau*(0.4) ~ 0.086-0.093 (linear in tau or in 1/tau). That lies inside the pre-registered
+  [rho_init, rho_end]*tau_s = [0.0755, 0.0975]; pixel 0.0888 also fits.
+  tau*(0.14) ~ 0.072-0.086 (2 points, weak), inside [0.0695, 0.094]. Stronger cropping escapes later at every tau
+  (direction confirmed). The magnitude of the shift is not resolved by this grid.
+
+RW (warm-up 0.04->tau over 6 ep): .08 escapes at ep 9 (constant .08 took 20: warm-up helps); .09 slowly escaping
+  (Hind 0.97->0.93); .10 and .11 stuck uniform. Ceiling in (0.09, 0.10]; predicted rho_end*tau_s = 0.097. Consistent.
+  Caveat: the network is still near-uniform when warm-up ends (the base run only escapes at ep 3-6), so this is a weak test
+  of the "trained-rho" ceiling.
+
+Caveats: 1 seed. 20 epochs is too short to label runs near a threshold (they are slow, exactly as the theory says).
+The tau grid is coarse. The Kaggle dataset attach failed, so CIFAR was downloaded (~25 min of wasted GPU time).
+
+## R2: Follow-up run (Kaggle dino-feedback-followup, launched 2026-12-02 ~19:05 UTC). PRE-REGISTERED before any output.
+Configs: (S) RB sharp test, seeds 1 and 2: beta in {0.99, 0.996}, m=0.99, tau=0.04, smin 0.4, 20 ep.
+         (L) 40 epochs near uniform-collapse thresholds: const tau 0.085 and 0.09 (smin 0.4); 0.07 and 0.08 (smin 0.14);
+             warm-up 0.04 -> 0.09 (smin 0.4).
+Predictions:
+ S: both seeds, beta=0.99/m=0.99 FAILS (partial or dominant collapse, kNN clearly below the healthy ~0.52);
+    beta=0.996/m=0.99 healthy (kNN ~0.52, Hmean > 0.6). Theory margin: m* = 0.985 vs 0.993.
+ L, smin 0.4 (tau* estimated 0.086-0.093): escape epochs are ordered t(0.08)=20 < t(0.085) < t(0.09).
+    0.085 escapes (Hind < 0.9) within 40 ep if tau* is near 0.093, not if near 0.086; this run tells the two forms apart.
+ L, smin 0.14 (tau* estimated 0.072-0.086): tau 0.07 escapes within 40 ep, later than tau 0.06 (ep 8).
+    tau 0.08 is the discriminating run.
+ L, warm-up to 0.09: Hind keeps falling (0.93 at ep 20) and crosses 0.9 within 40 ep (ceiling predicted 0.097).
+ General: every near-threshold escape is slow and monotone (critical slowing), with no sudden collapse after escape.
+
+### R2 results (completed ~21:10 UTC; raw log kaggle_followup_stdout.txt). Every pre-registered prediction held.
+ S, sharp test over 3 seeds (seed 0 from R plus seeds 1 and 2):
+   beta=0.99,  m=0.99: kNN .422/.444/.431, prototypes 19/18/21, Hmean .35/.29/.31 -> FAILS (partial collapse) 3/3
+   beta=0.996, m=0.99: kNN .522/.539/.532, prototypes 326/386/366, Hmean .67/.69/.68 -> healthy 3/3
+   The groups don't overlap; the kNN gap (~0.1) is ~10x the seed spread.
+ L, escape epoch from the uniform state (first Hind < 0.9), combining R and R2:
+   smin 0.4 : tau .04:3  .06:6  .08:20  .085:31  .09:>40 (Hind 0.97 and falling)
+   smin 0.14: tau .04:3  .06:8  .07:15  .08:35
+   Monotone in tau with an apparent divergence (critical slowing down). Stronger cropping is slower at every tau.
+   tau=0.085 escaped, so the 1/tau-type fit is favored: tau*(0.4) ~ 0.094-0.099, tau*(0.14) ~ 0.087 (>0.08 for sure).
+   Both lie in the pre-registered [rho_init, rho_end]*tau_s intervals, near the top. Pixel rho*tau_s gives 0.0888/0.0872:
+   very good for smin 0.14, slightly low for 0.4.
+ Warm-up 0.04 -> 0.09: escapes at ep 28 (constant 0.09 has not escaped by 40); kNN .565 vs .474. Warm-up raises the
+   ceiling, as predicted.
+ All escapes are slow and monotone, with no re-collapse.
+ Infra note: /kaggle/input was empty in both runs (the dataset source isn't honored by save_notebook), so CIFAR was downloaded.
+
+## B1: Batch 1 (Kaggle dino-batch1). PRE-REGISTERED before launch, 2026-12-03.
+Setup as R (ResNet-18/CIFAR-10, K=4096, tau_s=0.1, smin 0.4). 36 runs, 450 epochs per GPU, ~11 GPU-h.
+Health criterion, fixed in advance (eval batch of 2048, final epoch):
+  healthy iff nproto >= 150 and Hind < 0.5; dominant iff top >= 0.9; otherwise partial (or uniform if Hind > 0.8).
+  R/R2 healthy runs: nproto 215-513; failed runs: 1-66, so the criterion separates them with a wide gap.
+
+PD, phase diagram over beta in {0.98, 0.99, 0.996, 0.999} (a 50x range of 1-beta) and x = (1-m)/(1-beta) in
+{0.75, 1.25, 1.75, 2.5, 4}. tau_t=0.04. 20 ep (30 for beta=0.999). Seed 1 repeats at x=1.25 and 2.5.
+  Theory: the boundary is x* = gamma - 1, independent of beta given gamma.
+  P1: x = 0.75 and 1.25 FAIL at every beta (12 runs). x = 2.5 and 4 are HEALTHY at every beta (12 runs).
+      (R/R2 gamma 2.4-3.2 -> x* in [1.4, 2.2].)
+  P2: x = 1.75 is scored against the per-beta x* = gamma - 1, with gamma measured on that beta's x=4 run.
+  P3: the failure mode is partial collapse near x*, with dominant collapse more likely at x = 0.75.
+  P4 (the figure): the outcomes collapse onto one vertical boundary in x across all four betas.
+SK, Sinkhorn-Knopp (3 iterations, DINOv2-style) replacing centring:
+  Theory: Theorem A does not involve the centring, so the uniform-collapse threshold is unchanged. With no slow
+  centring state there is no m-beta boundary.
+  P5: SK at beta=0.996, tau in {.04, .06, .08, .09, .10}, 40 ep. tau .04 and .06 escape (Hind < 0.9) within 15 ep.
+      tau .10 has not escaped by 40 ep. The escape epochs are within ~2x of centring's (3, 6, 20, 31, >40), with the
+      same threshold bracket (0.08-0.10).
+  P6: SK at tau=0.04 is healthy at every beta in {0.98, 0.99, 0.996, 0.999}, where centring at x <= 1.25 fails.
+uniqW (Govindarajan's weight-level unique prototypes, cosine distance < 0.025): EXPLORATORY, not scored. Question: does
+  the instability past x* also produce weight-level duplicates, or only usage-level collapse?
+
+### B1 results (run completed 2026-12-04; 36/36 runs finished, 0 FAILED; log in kaggle_b1_stdout.txt, parser parse_b1.py)
+Labels use the pre-registered criterion. H = healthy, P = partial, D = dominant. Cells show label(nproto); x = (1-m)/(1-beta).
+
+| beta  | x=0.75   | x=1.25       | x=1.75  | x=2.5        | x=4     | gamma (x=4 run) | gamma-1 |
+|-------|----------|--------------|---------|--------------|---------|-----------------|---------|
+| 0.98  | D(1)     | P(30), P(30) | P(92)   | H(199),H(251)| H(240)  | 1.59 | 0.59 |
+| 0.99  | P(6)     | P(35), P(46) | H(162)  | H(280),H(311)| H(353)  | 2.35 | 1.35 |
+| 0.996 | P(8)     | P(64), P(77) | H(160)  | H(324),H(389)| H(426)  | 2.66 | 1.66 |
+| 0.999 | P(3)     | P(89), P(65) | H(224)  | H(360),H(413)| H(501)  | 4.96 | 3.96 |
+
+Scores:
+- P1 HOLDS, 24/24. All 12 runs at x <= 1.25 fail, and all 12 runs at x >= 2.5 are healthy.
+- P2 FAILS, 2/4.
+  - beta 0.99 and 0.996: correct.
+  - beta 0.98: predicted healthy (x* 0.59), observed partial (92).
+  - beta 0.999: predicted fail (x* 3.96), observed healthy (224).
+  - The measured gamma rises monotonically with beta (1.6 -> 5.0), but the observed boundary does not move.
+  - Applied to all 28 PD runs, the gamma-based rule scores 21/28.
+  - The parameter-free B2/B3 boundary x* = tau_s/tau_t - 1 = 1.5 scores 27/28. Its only miss is beta 0.98 at x=1.75.
+  - R/R2 never separated the two rules: every R point sits on the same side of 1.5 and of gamma-1. B1 does separate
+    them, and it favours r-1 over gamma-1.
+  - So the "gamma in place of r" refinement (THEORY B3 [E]) does not generalize across beta. The gamma estimator is
+    probably confounded by teacher lag, which grows with beta. This is not pre-registered; it is a post-hoc reading.
+- P3 HOLDS (the dominant part is weak).
+  - Every failure near the boundary is partial: 9/9 (x = 1.25 at all betas, and x = 1.75 at beta 0.98), with top <= 0.07.
+  - At x = 0.75, 1/4 runs is dominant (beta 0.98, top 1.00). The other 3 are partial, with top 0.35-0.44, so the top
+    share rises steeply below the boundary.
+- P4 HOLDS in x, but beta 0.98 sits one grid step stricter.
+  - The boundary is at x in (1.25, 1.75] for beta in {0.99, 0.996, 0.999}, and at x in (1.75, 2.5] for beta 0.98.
+  - In raw m the outcomes are not separable. m = 0.9975 is healthy (beta 0.999) while m = 0.965 fails (beta 0.98).
+    Across the boundary, 1-m spans 27x. This rules out the "fixed m threshold" alternative and supports the m-beta
+    coupling.
+  - Near the boundary, x = 1.75 at beta 0.99 and 0.996 ends barely healthy (160-162, versus ~300 at x = 2.5) and is
+    still rising. That fits slow convergence near the boundary (B3's 1/(eps_m - kappa(r-1))).
+  - Caveat: beta 0.98 at x = 1.75 plateaus at 92 from epoch 12. With kappa = 0.02 the timescale separation is weakest.
+- P5 HOLDS, all four parts. SK escape epochs at beta 0.996 are tau .04 -> 3, .06 -> 6, .08 -> 20, .09 -> >40, .10 -> >40.
+  Centring gave 3, 6, 20, 31, >40.
+  - The escape epochs are identical at .04, .06 and .08.
+  - The SK threshold bracket is (0.08, 0.09], against centring's (0.09, 0.10]. Both are within the pre-registered 0.08-0.10.
+  - The uniform-collapse threshold and its critical slowing do not depend on which normalizer is used. That is what
+    Theorem A says.
+- P6 HOLDS, 4/4. SK at tau 0.04 is healthy at every beta (nproto 1565-1592, Hind <= 0.35). The same betas fail under
+  centring at x <= 1.25. SK escapes more slowly at higher beta (escape epoch 1, 2, 3, 6).
+- uniqW (EXPLORATORY, not scored). Weight-level unique prototypes, out of 4096:
+  - Centring, every non-dominant run: 227-907, so 78-94% of the weights are duplicates, healthy runs included. At x=4
+    uniqW rises with beta: 286, 402, 575, 907.
+  - Healthy centring runs: uniqW tracks nproto roughly, e.g. 242/286 and 495/907.
+  - Collapsed runs at x = 0.75: 3061-4096. Usage collapses, but the weights stay distinct and unused.
+  - SK: 3313-4081 when healthy.
+  - Reading: the m-beta instability is a usage-level phenomenon, and the two metrics dissociate in failure. Weight
+    duplication is a separate property of centring that is present at every x, and SK largely removes it. This is
+    consistent with Remark 4 and with Govindarajan 2024. Do not claim more without a pre-registered test.
+- kNN, for the record only (not matched for epochs, not a claim): SK 0.545-0.569 and centring 0.526-0.556 at 20 ep.
+
+## B2: Batch 2 (Kaggle dino-batch2). PRE-REGISTERED before launch, 2026-12-04.
+Script kaggle_dino_b2.py. 35 runs, 420/400 epochs on the two GPUs. tau_s = 0.1 and smin = 0.4 unless stated.
+Constant tau_t, no warm-up. A CPU dry run passed on fake data for the ViT, SK, CIFAR-100 and tau_s=0.2 paths.
+
+Health criterion, applied in this order:
+- dominant iff top >= 0.9;
+- otherwise uniform iff Hind > 0.8;
+- otherwise healthy iff nproto >= N0;
+- otherwise partial.
+N0 = 150 for ResNet-18/CIFAR-10. For the V and C blocks, N0 = 0.4 x nproto of that block's x=4 run, because a new
+backbone or dataset changes the healthy prototype count.
+Change from B1: Hind < 0.5 became "not uniform" (Hind <= 0.8). Healthy runs at tau_t >= 0.06 reach Hind up to 0.62
+(R: RA_s0.14_t0.06 had Hind 0.62 with 369 prototypes). Under the B1 rule, all of B1's labels are unchanged.
+
+T, the centring boundary moves with tau_t (ResNet-18/CIFAR-10). This is the main test.
+The rule is the parameter-free B2/B3 boundary x* = tau_s/tau_t - 1: 1.5 at tau .04 (B1), 1.0 at .05 and 0.667 at .06.
+  T1: tau_t = 0.06, beta in {0.99, 0.996}.
+      - x = 0.85 and 1.25 are HEALTHY. That is 5 runs, counting the seed-1 repeat at x = 0.85.
+      - x = 0.4 FAILS at both betas.
+      - x = 0.55 is predicted FAIL with LOW confidence: it is within 20% of x*, where convergence is slow.
+      - The decisive flip: x = 1.25 failed in 8/8 B1 runs at tau .04. Only tau_t changes, and the prediction is healthy.
+  T2: tau_t = 0.05, beta 0.996. x = 1.25 is healthy and x = 0.75 fails.
+  Competing rule, scored side by side: gamma-1, with gamma = 3.2 measured at tau .06 in R (RA_s0.4_t0.06). It gives
+  x* = 2.2 and predicts that every T1 run fails.
+  Smallest margin: x = 0.85 at beta 0.996, with linear time constant 1/(kappa(x - x*)) of about 7 epochs out of 20.
+  Exploratory (the beta 0.98 anomaly): beta 0.98 at tau .04 with x = 2.0, and x = 1.75 with seed 1. In B1, x = 1.75
+  ended partial at 92.
+
+S, tau_s scaling of the uniform-collapse threshold (Theorem A: tau_t > rho*tau_s).
+Setup: beta 0.996, m 0.9, 30 ep. tau_s in {0.05, 0.2} and ratio tau_t/tau_s in {0.6, 0.8, 1.0}.
+  S1: the threshold lives in the ratio. At both tau_s, ratios 0.6 and 0.8 escape (Hind < 0.9 at some epoch <= 30) and
+      ratio 1.0 does not escape. At tau_s = 0.1 the observed escape epochs were 6 (0.6), 20 (0.8) and > 40 (1.0).
+  Escape epochs are exploratory, since the gradient scale is 1/tau_s.
+
+V and C are replications on a new backbone (ViT-Tiny, patch 4, CIFAR-10) and a new dataset (ResNet-18, CIFAR-100).
+  VC1: phase-diagram slice at beta 0.996, tau .04. x = 0.75 and 1.25 FAIL; x = 2.5 and 4 are HEALTHY. x* = 1.5 does
+       not depend on architecture or dataset.
+  VC2: constant tau_t in {0.06, 0.08, 0.10} with m 0.9, 30 ep. tau .06 escapes and tau .10 does not; tau .08 is open.
+       The observed threshold bracket falls inside [rho_init_z, rho_end_z] x tau_s, measured in the same runs.
+  VC3: ViT with SK at tau .04 is healthy.
+uniqW and kNN are exploratory.
+
+### B2 results (run completed 2026-12-04; 35/35 runs finished, 0 FAILED; log in kaggle_b2_stdout.txt)
+The launch was delayed. The first save never started, a duplicate copy was cancelled, and the run went 13:12-20:10 UTC.
+Labels use the pre-registered B2 rule. H = healthy, P = partial, U = uniform.
+
+T, the boundary moves with tau_t (ResNet-18/CIFAR-10, final nproto):
+| tau_t (x*) | beta  | x=0.4  | x=0.55 | x=0.75 | x=0.85            | x=1.25 |
+|------------|-------|--------|--------|--------|-------------------|--------|
+| .06 (0.67) | 0.99  | P(20)  | P(72)  |        | H(780), H(756)    | H(808) |
+| .06 (0.67) | 0.996 | P(116) | H(191) |        | H(525), H(568)    | H(660) |
+| .05 (1.0)  | 0.996 |        |        | P(79)  |                   | H(458) |
+- T1 HOLDS. Core predictions are 8/8: x = 0.85 and 1.25 are healthy (6/6) and x = 0.4 fails (2/2).
+  - The decisive flip holds. At tau .06, x = 1.25 is healthy at both betas (660 and 808 prototypes). In B1 at tau .04
+    it failed 8/8.
+  - x = 0.55, the low-confidence call, is 1/2: it fails at beta .99 and is just healthy at beta .996 (191, still
+    rising).
+  - The competing gamma-1 rule predicted every T1 run fails, and gets 3/10. It is rejected.
+- T2 HOLDS, 2/2. At tau .05, x = 1.25 is healthy (458) and x = 0.75 is partial (79).
+- So the parameter-free boundary x* = tau_s/tau_t - 1 now holds at three temperatures. Across B1 and B2 on
+  ResNet/CIFAR-10 at beta >= 0.99 it scores 34/35 runs. Its only miss is the low-confidence x = 0.55 run.
+- Exploratory, beta 0.98 at tau .04: x = 2.0 is partial (132) and x = 1.75 with seed 1 is partial (115; seed 0 gave
+  92). At beta 0.98 the boundary sits at x in (2.0, 2.5], against the predicted 1.5. This is a reproducible deviation,
+  not noise.
+  - Post-hoc only: beta 0.98 runs have fewer prototypes even when healthy (199-251), so the absolute N0 = 150 is
+    stricter there. Under a relative N0 (0.4 x 240 = 96), x = 1.75 and 2.0 would count as healthy.
+  - Open question: is this the criterion, or a real fast-teacher (kappa = 0.02) effect outside the two-timescale regime?
+
+S, tau_s scaling. Escape epochs, with tau_s = 0.1 (from R2) for reference:
+| ratio tau_t/tau_s | tau_s 0.05 | tau_s 0.1 | tau_s 0.2 |
+|-------------------|------------|-----------|-----------|
+| 0.6               | 5          | 6         | 8         |
+| 0.8               | 17         | 20        | 25        |
+| 1.0               | none (30)  | > 40      | none (30) |
+- S1 HOLDS, 6/6. The threshold lives in the ratio, not in tau_t: tau_t ranges 0.03-0.2, a 6.7x range. Escape epochs
+  are also nearly invariant across a 4x range of tau_s.
+
+V (ViT-Tiny/CIFAR-10; N0 = 232) and C (ResNet-18/CIFAR-100; N0 = 190):
+- VC1 HOLDS, 8/8.
+  - ViT: x 0.75 P(7), x 1.25 P(87), x 2.5 H(483), x 4 H(580).
+  - CIFAR-100: x 0.75 P(7), x 1.25 P(70), x 2.5 H(381), x 4 H(475).
+  - The same x* = 1.5 holds on a new backbone and a new dataset.
+- VC2 HOLDS on its scored parts.
+  - tau .06 escapes (ViT epoch 4, C100 epoch 6) and tau .10 does not escape in either.
+  - tau .08 escapes late (ViT epoch 19, C100 epoch 21). ResNet/CIFAR-10 gave 20, and SK gave 20.
+  - The rho interval is only CONSISTENT. ViT gives [0.080, 0.097] and C100 gives [0.073, 0.097]. The observed bracket
+    (0.08, 0.10] overlaps each interval but is not inside it, so the grid is too coarse to resolve this.
+  - rho_end is 0.94-0.98 in every setting, so the predicted threshold barely varies (~0.095). Observed thresholds and
+    escape epochs are the same across 2 backbones, 2 datasets and 2 normalizers. Theorem A's rho is therefore weakly
+    tested by this spread. A stronger test needs settings where rho differs a lot.
+- VC3 HOLDS. ViT with SK at tau .04 is healthy (1573).
+- uniqW, exploratory:
+  - Weight duplication depends strongly on the temperatures. At tau_t .04 / tau_s .1, uniqW is 250-900. At tau_t .06
+    it is 1500-3000. At tau_s .05 it is 4096 (no duplicates, even in healthy runs). At tau_s .2 it is ~900.
+  - This again dissociates from the usage-level stability boundary.
+
+## B3: Batch 3 (Kaggle dino-batch3). PRE-REGISTERED before launch, 2026-12-05.
+Script kaggle_dino_b3.py: 23 runs, 370/385 epochs per GPU, ResNet-18/CIFAR-10, tau_s 0.1, constant tau_t.
+New in every run: a linear probe (logistic regression on frozen, standardized backbone features; all 50k/10k).
+Health rule as in B2 (D, then U if Hind > 0.8, then H if nproto >= N0, else P). N0 is given per block.
+Controller experiment dropped. Its payoff is unclear: DINO's default m = 0.9 sits far inside the safe region at
+every beta tested (x >= 25 at beta 0.996). The (tau_t, x) window figure (block W) took its slot.
+
+F, fast-teacher beta sweep. beta in {0.95, 0.97}, x in {1.25, 1.75, 2.5, 4}, tau .04, 20 ep. Purpose: resolve the
+beta = 0.98 deviation, where the boundary sat at x in (2.0, 2.5] instead of 1.5. Each run is scored under both N0
+rules: absolute (150) and relative (0.4 x nproto of the same beta's x=4 run).
+  F1 (theory, x* = 1.5): under the RELATIVE rule, x = 1.25 fails and x >= 1.75 is healthy, at both betas.
+  F2 (criterion artefact): healthy prototype counts fall as beta falls. x=4 gives fewer than 240 (beta 0.98's
+      value) at beta 0.97, and fewer again at 0.95. Under the ABSOLUTE rule the boundary then drifts upward.
+  The competing reading is a real fast-teacher effect. It predicts that the boundary moves above 1.75 under BOTH rules,
+  and further up at 0.95.
+
+A, augmentation strength and rho (Theorem A). beta 0.996, m 0.9, 35 ep.
+  strong: smin 0.08, colour jitter 0.8 with p=1, grayscale p=0.5. tau_t in {.05, .065, .08, .09}.
+  weak: smin 0.9, no colour jitter, no grayscale. tau_t in {.085, .095, .105}.
+  default (R/R2): the threshold lies in (0.09, 0.10).
+  A1: pixel rho and rho_init_z are ordered strong < default < weak.
+  A2: the thresholds follow the same order.
+      - strong: .05 escapes (Hind < 0.9 by ep 35) and .09 does not escape.
+      - weak: .085 escapes. .095 escapes (LOW confidence: likely near the threshold, so escape may be slow). .105 does
+        not escape. .105 is a sanity check: Theorem A requires tau_t < rho*tau_s <= tau_s.
+      - At tau .08 (strong) and .085 (weak), escape epochs are ordered strong slowest, then default (20 at .08),
+        then weak.
+  A3: each observed bracket overlaps [rho_init_z, rho_end_z] x tau_s measured in its own runs.
+
+W, the (tau_t, x) stability window (Corollary C: tau_s/(1+x) < tau_t < rho*tau_s). beta 0.99.
+N0 = 0.4 x the reference run at the same tau_t.
+  tau .03 (x* 2.33, 20 ep): x = 1.75 FAILS, x = 3.0 HEALTHY, x = 5 is the healthy reference.
+  tau .07 (x* 0.43, 30 ep): x = 0.25 FAILS, x = 0.6 HEALTHY, x = 4 is the healthy reference.
+  Combined with B1/B2 this puts boundary points at tau .03, .04, .05, .06 and .07. Prediction: all fall on
+  x* = tau_s/tau_t - 1.
+
+L, persistence over 100 epochs. beta 0.996, tau .04, x = 1.25 (below x*) and x = 2.5 (above).
+  L1: x = 1.25 stays partial at epoch 100. Its nproto is < 150 and < 0.5 x that of the x = 2.5 run. Both kNN and the
+      linear probe are lower for x = 1.25.
+  If x = 1.25 instead reaches health by epoch 100, failure below x* is slow convergence rather than a persistent state.
+  That would be a major caveat for the paper and would be reported as such.
+Exploratory: linear probe on all runs, uniqW.
+
+### B3 results (relaunched as dino-batch3b, 15:03-~20:40 UTC 2026-12-05; 23/23 runs finished, 0 FAILED; log kaggle_b3_stdout.txt)
+The first save (dino-batch3) sat queued for 4 h with 0 GPU time used and was stopped by the user. The relaunch started at once.
+Labels use the pre-registered B2/B3 rule. Cells show label(nproto), kNN / linear probe.
+
+F, fast teacher (tau .04, x* = 1.5). Relative N0: beta .95 -> 0.4 x 121 = 48; beta .97 -> 0.4 x 160 = 64.
+| beta | x=1.25            | x=1.75            | x=2.5              | x=4                |
+|------|-------------------|-------------------|--------------------|--------------------|
+| 0.97 | P(25) .478/.576   | H(73) .519/.614   | H(128) .546/.634   | H(160) .552/.636   |
+| 0.95 | P(7) .421/.524    | P(33) .511/.609   | H(103) .537/.634   | H(121) .554/.642   |
+- F1: 7/8. Holds at beta .97 (4/4). At beta .95, x = 1.75 fails under the relative rule too (33 < 48).
+- F2 HOLDS. Healthy counts fall with beta: x=4 gives 240 (.98), 160 (.97), 121 (.95); x=2.5 gives 199/251, 128, 103.
+- Reading:
+  - Rescored post hoc under the relative rule (N0 96), beta .98 x=1.75 is 1/2 (92, 115) and x=2.0 is healthy (132).
+    So most of the beta .98 "deviation" came from the absolute N0.
+  - beta .95 has a REAL upward shift: the boundary is in (1.75, 2.5] under both rules.
+  - Scope: x* = r - 1 holds for beta >= 0.97 (kappa <= 0.03). DINO practice is beta >= 0.99.
+  - Theory note: in the continuous-time linear model, a slow student makes the exact boundary MORE lenient (B3 [N]). A
+    stricter boundary therefore needs an effect outside the model. Candidate (post hoc): discrete-time updates with
+    large per-step rates. See W below.
+
+A, augmentation vs rho (beta .996, m .9, 35 ep). Escape epoch = first epoch with Hind < 0.9.
+| aug     | pixel rho | rho_init_z | rho_end_z (healthy) | tau: escape epoch                                   | threshold bracket |
+|---------|-----------|------------|---------------------|-----------------------------------------------------|-------------------|
+| strong  | 0.911     | 0.394      | 0.909               | .05: 12, .065: 34, .08: none, .09: none             | (0.065, 0.08]     |
+| default | 0.888     | 0.709      | 0.975               | .08: 20, .085: 31, .09: >40 (R/R2)                  | (0.085, 0.09]     |
+| weak    | 0.999     | 0.974      | 0.998               | .085: 14, .095: none, .105: none                    | (0.085, 0.095]    |
+- A1: 1/2. rho_init_z is ordered strong < default < weak (0.394 < 0.709 < 0.974). Pixel rho is NOT: strong 0.911 > default 0.888.
+  Pixel rho is the wrong proxy; the network-feature rho carries the effect.
+- A2: 5/6. Strong .05 escapes, .09 does not, weak .085 escapes, .105 does not, and the escape order at .08/.085 is
+  strong (none) > default (20/31) > weak (14). The miss is the LOW-confidence call: weak .095 did not escape
+  (nproto flat ~200, Hind .97).
+- A3: 1/2.
+  - Strong: the bracket (0.065, 0.08] lies inside [0.039, 0.091]. Holds.
+  - Weak: the bracket (0.085, 0.095] is below [0.097, 0.100]. Fails. Either the threshold is lower than the trained-rho
+    prediction, or .095 is too close to threshold to escape in 35 ep (post hoc; A4 predicts a diverging escape time).
+- Main reading: Theorem A's rho is now tested over a large spread. Strong augmentation cuts rho_init_z from 0.71 to 0.39
+  and moves the threshold down from ~0.09 to (0.065, 0.08]. This is the predicted direction, with a large effect. On
+  the weak side the threshold moves at most slightly and in an unresolved direction (escape is faster at .085: 14 vs 31).
+
+W, the (tau_t, x) window (beta .99; N0 = 0.4 x reference).
+| tau_t (x*)  | fail side          | healthy side        | reference      | observed boundary | on x*? |
+|-------------|--------------------|---------------------|----------------|-------------------|--------|
+| .03 (2.33)  | x1.75 P(17)        | x3.0 P(55) (N0 67)  | x5 H(167)      | (3.0, 5]          | NO     |
+| .07 (0.43)  | x0.25 P(60)        | x0.6 H(978)         | x4 H(1016)     | (0.25, 0.6]       | yes    |
+- W: 3/4 runs. tau .07 holds 2/2. At tau .03, x = 3.0 fails (flat at 55 from ep 5, so not slow convergence:
+  1/(kappa(x-x*)) is under 1 epoch).
+- Boundary points across B1-B3 at beta .99/.996: tau .03 (3,5] vs 2.33 X; .04 (1.25,1.75] vs 1.5 ok; .05 (0.75,1.25] vs 1.0 ok;
+  .06 (0.4,0.85] vs 0.67 ok; .07 (0.25,0.6] vs 0.43 ok. 4/5 temperatures on the line.
+- Post hoc: both misses (beta .95 and tau .03) are high per-step-gain regimes (a fast teacher, or a cold teacher with
+  gain 1/tau_t). Both shift the boundary to the STRICTER side. Hypothesis for batch 4: a discrete-time (Jury)
+  version of B2 predicts both. Alternative: at low tau_t and low beta, nproto keeps rising with x well past the
+  boundary, so a binary label is fuzzy (tau .03: 17, 55, 167 at x = 1.75, 3, 5).
+
+L, 100 epochs (beta .996, tau .04).
+| x    | nproto (ep 20 -> 100) | kNN   | linear probe |
+|------|-----------------------|-------|--------------|
+| 1.25 | 61 -> 61 (flat)       | .638  | .706         |
+| 2.5  | 333 -> 342            | .659  | .714         |
+- L1 HOLDS, all parts. x = 1.25 stays partial (61 < 150 and < 0.5 x 342), with no drift at all from ep ~20 to 100.
+  kNN and linear probe are both lower. Partial collapse below x* is a persistent state, not slow convergence.
+- Caveat for the paper: the downstream cost is SMALL (-2.1 kNN, -0.8 linear probe at 100 ep). Usage-level partial
+  collapse wastes prototypes but barely hurts the representation. Severe accuracy loss needs dominant collapse, at
+  smaller x. Frame the practical stakes honestly.
+
+Exploratory:
+- The linear probe tracks kNN: healthy 20-30 ep runs give .61-.65, uniform/collapsed ones .41-.53.
+- uniqW is 4096 (no weight duplication) in every A run (tau_t >= .05), and 168-2475 in the F/W/L runs. This matches B2:
+  weight duplication is a low-tau_t property.
+
+## B4: Batch 4 (Kaggle dino-batch4a and dino-batch4b, run in parallel). PRE-REGISTERED before launch, 2026-12-05.
+Script kaggle_dino_b4.py (PART A/B). 62 runs, about 330 epochs per GPU on 4 GPUs. ResNet-18/CIFAR-10, tau_s 0.1, smin 0.4,
+default augmentation, constant tau_t, batch 256, K 4096, unless stated. A CPU dry run passed for the kick, K 65536,
+batch 512 and SK tau .02 paths.
+
+Before launch, on paper: the discrete-time hypothesis for the B3 misses is REJECTED. In the exact discrete 3-state map
+(disc_check.py), discretisation moves x* only from 1.5 to 1.58 at beta .95 and from 2.33 to 2.36 at tau .03. The
+observed shifts are at least (1.75, 2.5] and (3, 5]. The misses come from outside the linear model (nonlinearity,
+or what the health criterion measures).
+Dropped: the weight-decay test (Corollary A1). The prototype and feature heads are normalised, so weight decay acts
+mainly as an effective learning-rate change, not as leakage. A1 makes no clean prediction for this architecture.
+
+Health rule as B3 (D, then U if Hind > 0.8, then H if nproto >= N0, else P). PRIMARY N0 is relative: 0.4 x the seed-0
+reference run at the same (beta, tau_t, K, batch). The reference is the largest healthy x in B1-B4:
+- tau .04: 353 / 426 / 501 at beta .99 / .996 / .999.
+- tau .05: 458. tau .06: 808 / 660 at beta .99 / .996. tau .07: 1016. tau .03: 167.
+- beta .95: 121. beta .97: 160.
+- K: the same-K x=4 run. Batch 512: BS512_none.
+SECONDARY: absolute N0 = 150, reported for ResNet-18/CIFAR-10.
+
+S, seeds on boundary-adjacent cells (3 seeds per cell with B1-B3):
+- S1: the 3-seed majority label matches the side of x* = tau_s/tau_t - 1 in every cell:
+  - tau .04 (beta .99/.996/.999): x 1.25 P, x 1.75 H. LOW confidence at beta .996, where seed 0 = 160 < N0 170.
+  - tau .05: x .75 P, x 1.25 H.
+  - tau .06 (beta .99/.996): x .4 P, x .85 H.
+  - tau .07: x .25 P, x .6 H.
+- S2 (replication of the B3 misses; no theory prediction for the location):
+  - beta .95 x 1.75 and tau .03 x 3.0 each fail in at least 2/3 seeds.
+  - beta .95 x 2.0 and tau .03 x 4.0 narrow the brackets. They are exploratory.
+
+KICK, centre perturbation c <- c + 0.4*tau_t*d at epoch 10. d is a random +-1 pattern on the 256 most-used
+prototypes. Record d.c and d.v (v = batch-mean teacher logit) per step.
+Prediction from the reduced common block (quasi-steady student u = r(v - c), r = tau_s/tau_t):
+  y_c(t)/delta is a damped oscillation with rate sigma = kappa(x - x*)/2 and frequency
+  omega = kappa*sqrt(4x - (x - x*)^2)/2 (kick_pred.py).
+| run (kappa, tau_t, x) | sigma/kappa | omega/kappa | first zero (steps) | min y_c/delta |
+|-----------------------|-------------|-------------|--------------------|---------------|
+| .01, .04, 2.0         | 0.25        | 1.39        | 48                 | -1.11         |
+| .01, .04, 2.5         | 0.50        | 1.50        | 42                 | -0.86         |
+| .01, .04, 3.0         | 0.75        | 1.56        | 38                 | -0.70         |
+| .01, .04, 4.0         | 1.25        | 1.56        | 32                 | -0.52         |
+| .01, .04, 6.0         | 2.25        | 0.97        | 25                 | -0.35         |
+| .01, .06, 1.0         | 0.17        | 0.99        | 88                 | -0.89         |
+| .01, .06, 2.0         | 0.67        | 1.25        | 59                 | -0.49         |
+| .004, .04, 2.5        | 0.50        | 1.50        | 107                | -0.85         |
+| .004, .04, 4.0        | 1.25        | 1.56        | 82                 | -0.51         |
+Fit (fixed in advance): baseline = mean of the 200 pre-kick steps. Fit y(t) = e^{-sigma t}(A cos wt + B sin wt) to the
+5-step bins over the whole post-kick window, by grid search on (sigma, omega) with least squares for A and B.
+- K1 (signature): every kick run undershoots (min y_c <= -0.25 delta), within 300 steps at kappa .01 and 600 at .004.
+  A centre relaxing toward a fixed teacher would decay monotonically with no undershoot.
+- K2 (rate law, beta .99, tau .04, 5 runs): fitted sigma rises with x. A linear fit sigma vs x crosses zero at
+  x0 in [1.0, 2.0] (x* 1.5), with slope/kappa in [0.33, 0.75] (0.5).
+- K3 (the zero moves with tau_t): at tau .06, the line through x = 1 and 2 crosses zero at x0 in [0.3, 1.0] (x* .67).
+- K4 (kappa scaling): at beta .996, sigma/kappa at x 2.5 and 4 is within a factor 1.5 of the beta .99 value at the same x.
+- K5 (secondary): fitted omega/kappa is within a factor 1.5 of the table, for x <= 4.
+
+K, prototype count (beta .996, tau .04, K in {1024, 16384, 65536}, x in {1.25, 2.5, 4}):
+- KK: x* does not depend on K. At each K, x 1.25 fails and x 2.5 and 4 are healthy (9/9).
+
+B, batch-size EMA scaling (batch 512, lr x sqrt2, base beta .996 / m .99 / x 2.5 at batch 256):
+  Theory: x is a per-step ratio. Scaling beta -> beta^2 alone halves x (x' = 1.25 < 1.5). Scaling m -> m^2 too keeps it
+  (x' = 2.49).
+- BS1: BS512_betaonly fails in both seeds.
+- BS2: BS512_both is healthy in both seeds. BS512_none is healthy (x unchanged per step).
+- Practical reading: when batch-scaling DINO's teacher EMA, the centring momentum must be scaled with it.
+
+SK at low tau_t (Corollary C: Sinkhorn removes the lower edge):
+- SKL: SK at tau_t .02 and .03, beta .99 and .996, is healthy in 4/4 (not uniform; nproto >= 150). Centring at tau .03
+  needs x > 3.
+uniqW, kNN and the linear probe are exploratory.
+
+### B4 results (dino-batch4a and dino-batch4b, 20:58-~01:50 UTC; 62/62 runs finished, 0 FAILED; logs kaggle_b4a/b_stdout.txt)
+Primary rule: relative N0. Absolute N0 = 150 is given where it differs.
+
+S1, seeds (seed 0 from B1-B3, seeds 1-2 new). Cells show nproto per seed and the majority label.
+| tau_t (x*) | beta     | below x*                       | above x*                                    |
+|------------|----------|--------------------------------|---------------------------------------------|
+| .04 (1.5)  | .99      | x1.25: 35, 46, 53 -> P         | x1.75: 162, 189, 171 -> H (N0 141)          |
+| .04 (1.5)  | .996     | x1.25: 64, 77, 55 -> P         | x1.75: 160, 209, 184 -> H (N0 170; seed 0 P)|
+| .04 (1.5)  | .999     | x1.25: 89, 65, 64 -> P         | x1.75: 224, 265, 208 -> H (N0 200)          |
+| .05 (1.0)  | .996     | x0.75: 79, 91, 87 -> P         | x1.25: 458, 510, 485 -> H (N0 183)          |
+| .06 (0.67) | .99      | x0.4: 20, 37, 59 -> P          | x0.85: 780, 756, 826 -> H (N0 323)          |
+| .06 (0.67) | .996     | x0.4: 116, 106, 118 -> P       | x0.85: 525, 568, 580 -> H (N0 264)          |
+| .07 (0.43) | .99      | x0.25: 60, 70, 67 -> P         | x0.6: 978, 1061, 1044 -> H (N0 406)         |
+- S1 HOLDS: 16/16 cells by majority. By run, 47/48 under the relative rule and 48/48 under the absolute rule.
+- The ~2x nproto gap between neighbouring cells is far larger than the seed spread.
+
+S2, replicating the B3 misses:
+- beta .95: x1.75 gives 33, 35, 36, so P in 3/3 (N0 48). The deviation is REAL.
+  - New points: x2.0 H(66); x2.5 gives 103, 110, 110 (H); x4 seed 1 gives 177.
+  - Boundary in (1.75, 2.0], against a predicted 1.5.
+- beta .97: x1.25 seed 1 P(25); x1.75 seed 1 H(71). On the line again.
+- tau .03: x3.0 gives 55, 74, 78 against N0 67, so H in 2/3. The B3 miss DOES NOT replicate (it was seed 0).
+  - x4.0 is H(139) and x5 seed 1 is H(198).
+  - With seeds, the tau .03 boundary is in (1.75, 3.0], which contains 2.33.
+  - Under the absolute rule every tau .03 run below x5 fails, because counts are low at cold tau_t. This is a further
+    reason for the relative rule.
+- S2 scores 1/2 as written (beta .95 replicates; tau .03 does not). Both outcomes favour the theory: the line now holds at
+  all five temperatures (.03-.07), and the only deviation is the fast teacher (beta .95, kappa .05).
+
+KK, prototype count: 9/9 HOLDS. N0 = 78 / 326 / 526 at K 1024 / 16384 / 65536.
+- K1024: x1.25 P(42), x2.5 H(157), x4 H(195).
+- K16384: x1.25 P(86), x2.5 H(685), x4 H(816).
+- K65536: x1.25 P(112), x2.5 H(1150), x4 H(1315).
+- x* does not depend on K over a 64x range. Healthy nproto scales with K; the eval batch of 2048 caps it.
+
+BS, batch-size EMA scaling: HOLDS, 5/5 runs.
+| run (batch 512)       | x per step | nproto     | kNN        | linear     |
+|-----------------------|------------|------------|------------|------------|
+| beta^2 only (2 seeds) | 1.25       | P(42), P(32) | .456, .473 | .568, .570 |
+| beta^2 and m^2        | 2.49       | H(321), H(364) | .490, .525 | .594, .613 |
+| neither               | 2.5        | H(324)     | .507       | .597       |
+- Scaling only the teacher EMA collapses the head (8-10x fewer prototypes), as predicted, at a cost of 3-5 points kNN
+  and 3-4 points linear probe.
+- Practical rule: scale the centring momentum with the teacher momentum (m -> m^k when beta -> beta^k).
+
+SKL, Sinkhorn at low tau_t: 4/4 HOLDS. tau .02: 1505, 1549; tau .03: 1570, 1568. Hind .16-.25.
+- SK removes the lower edge of the window, as Corollary C says.
+- kNN .559-.583 and linear .641-.662 are the best in B4. This is not matched for other settings and is not a claim.
+
+KICK, centre perturbation: FAILS quantitatively. The qualitative signature holds.
+| run (kappa, tau, x) | min y_c (step)     | pred min (step) | fitted sigma/kappa (pred) | final offset |
+|---------------------|--------------------|-----------------|---------------------------|--------------|
+| .01, .04, 2.0       | -0.24 (222)        | -1.11 (~150)    | 0.82 (0.25)               | -0.08        |
+| .01, .04, 2.5       | -0.35 (192)        | -0.86           | 0.78 (0.50)               | -0.02        |
+| .01, .04, 3.0       | -0.18 (162)        | -0.70           | 1.09 (0.75)               | 0.01         |
+| .01, .04, 4.0       | -0.18 (167)        | -0.52           | 1.19 (1.25)               | +0.11        |
+| .01, .04, 6.0       | -0.14 (152)        | -0.35           | 1.01 (2.25)               | -0.01        |
+| .01, .06, 1.0       | -1.15 (352)        | -0.89           | 0.38 (0.17)               | -0.28        |
+| .01, .06, 2.0       | -0.43 (217)        | -0.49           | 0.55 (0.67)               | -0.12        |
+| .004, .04, 2.5      | -0.38 (382)        | -0.85           | 0.65 (0.50)               | +0.19        |
+| .004, .04, 4.0      | -0.38 (302)        | -0.51           | 0.70 (1.25)               | -0.17        |
+- K1: 5/9 as written. Every run undershoots (9/9), so the teacher does push back. But the undershoot is shallower than
+  predicted (about 1/3 of the predicted depth at tau .04) and reaches -0.25 delta in only 5/9 runs.
+- K2 FAILS: sigma/kappa is roughly flat in x (0.8-1.2), not linear with a zero at 1.5.
+- K3 FAILS: the tau .06 zero extrapolates to a negative x.
+- K4: 1/2.
+- K5 FAILS: most fits are overdamped.
+- Post-hoc 3-state fits (free gain g and student speed a) give scattered g = 1.15-3.95 with poor R2 in several runs.
+- The fast phase is exactly the centre's own EMA (c -> v at rate x*kappa, checked by eye), so it is uninformative.
+- Several traces settle at a NONZERO offset (up to +-0.2 delta). The kick moves the trained network to a nearby
+  equilibrium: there are neutral directions (prototype re-assignment) that the reduced model does not have.
+- Reading: Theorem B linearises around the near-uniform state, where onset is decided (failures are fixed by
+  ep ~5). The kick probed the trained, clustered state, where the softmax is saturated and only ~300 prototypes are
+  active. This is THEORY "not done" item 1. The pre-registration overreached the theorem's regime. For the paper:
+  - claim the onset boundary and the escape-rate law (A4);
+  - do NOT claim the reduced model describes local relaxation at the trained state;
+  - report the kick result as a limitation, with the qualitative undershoot.
+
+## B5: Batch 5 (Kaggle dino-batch5a and dino-batch5b). PRE-REGISTERED before launch, 2026-12-06.
+Script kaggle_dino_b5.py (PART A/B): 16 runs, about 240 epoch-equivalents per GPU on 4 GPUs. A CPU dry run passed for
+the recipe, multi-crop, ViT-Tiny/8 and Tiny-ImageNet paths, plus the Tiny-ImageNet parser on a fake Stanford layout.
+Infra: Kaggle dataset attach is still ignored (probe-data-5). The Stanford Tiny-ImageNet mirror runs at ~5 MB/s, and
+Hugging Face parquet is the fallback. The CIFAR download takes ~10 min per session.
+Health rule as B4: relative N0 = 0.4 x a reference run in the same block (given below). Absolute 150 is reported too.
+
+R, the standard DINO recipe (CIFAR-10, ResNet-18, 100 ep). 2 global crops (32 px, scale .4-1) plus 6 local crops
+(16 px, scale .05-.4). beta cosine .996 -> 1. tau_t linear .04 -> .07 over 30 ep. lr warm-up 2 ep, then cosine.
+wd cosine .04 -> .4. Only the centring momentum m varies: m in {0.9, 0.99, 0.996, 0.999}, so x0 = 25, 2.5, 1.0, 0.25
+at the start (x*(0) = 1.5). Reference: R_m0.9.
+Along the schedule, x(t) = x0 / ((1 + cos(pi t/T))/2) rises, and x*(t) = tau_s/tau_t(t) - 1 falls to 0.43 by ep 30.
+So m .996 becomes stable by ~ep 10 and m .999 by ~ep 45.
+- R1: m .9 and .99 are healthy. m .999 fails (DINO App. D reports collapse at m .999).
+- R2 (the m-beta condition under the real recipe; the HYSTERESIS test): m .996 (x0 1.0) fails at onset and STAYS
+  partial at ep 100 (nproto < 0.4 x R_m0.9), although the loop becomes stable after ~ep 10. LOW confidence: B3 L1
+  showed persistence at constant settings, but recovery once the condition is met is untested.
+  If m .996 recovers, onset failure is transient under schedules. Report that as a scope caveat.
+- R3: kNN and linear probe are ordered m .9 ~ .99 > .996 > .999.
+- Default recipe (m .9): x(t) >= 25 >> x*(t) <= 1.5 and tau_t <= .07 < rho*tau_s (~.09) at all times, so it is inside
+  the window throughout. Computed, not tested.
+
+T, Tiny-ImageNet (100k images, 64 px, 200 classes), ViT-Tiny/8 (64 tokens), K 4096, constant tau_t, smin .4, beta .996.
+- T1 (phase diagram, tau .04, x* 1.5, 15 ep): x .75 and 1.25 fail, x 2.5 and 4 are healthy. x 1.25 and 2.5 have 2 seeds.
+  Reference: T_PD_x4.0.
+- T2 (tau_t shift, tau .06, x* .67, 15 ep): x .4 fails; x .85 and 2.5 are healthy. Reference: T_t0.06_x2.5.
+- T3 (uniform threshold, m .9, 20 ep): tau .06 escapes (Hind < .9), tau .10 does not, tau .08 is open. The bracket
+  overlaps [rho_init_z, rho_end_z] x tau_s measured in the same runs.
+kNN (k=20 on 20k train) and the linear probe (all 100k) are exploratory.
+
+## BASELINES (post hoc analyses of the logs from R to B5a; not pre-registered; script baselines.py, output baselines_out.txt)
+(1) Rules for the uniform-collapse threshold, scored on 48 constant-tau_t runs with m .9. Outcome = escape (Hind < .9
+within the run's budget). Settings: ResNet/ViT, CIFAR-10/100, Tiny-ImageNet, smin .4/.14, strong/weak augmentation,
+tau_s .05/.1/.2, centring and SK.
+| rule                                   | correct | misses come from                                     |
+|----------------------------------------|---------|------------------------------------------------------|
+| DINO heuristic: tau_t <= 0.06          | 35/48   | ignores tau_s (S block) and the setting               |
+| naive ratio: tau_t < tau_s (rho = 1)   | 40/48   | near-threshold runs; strong augmentation              |
+| Theorem A, rho_init_z x tau_s          | 35/48   | predicts thresholds too low                           |
+| Theorem A, rho_end_z x tau_s           | 40/48   | the same 8 runs as the naive rule                     |
+| Theorem A as an interval               | 28/29 outside the interval; 19/48 runs fall inside it (undecided) |
+- HONEST READING. A point prediction from Theorem A is NOT better than the naive ratio rule. rho_end_z is 0.91-0.98
+  everywhere, so rho_end x tau_s is about tau_s. The useful content of Theorem A over folklore:
+  - the threshold is a RATIO tau_t/tau_s, not a fixed temperature. The DINO "0.06" heuristic fails on the tau_s sweep;
+  - it sits slightly below 1 and is lowered by augmentation that decorrelates views (strong augmentation:
+    (0.065, 0.08] vs 0.10);
+  - the ratio rule is Theorem A's upper bound (rho <= 1).
+  No point estimate tested predicts the strong-augmentation threshold. A run stuck at uniform keeps a low rho (A_strong
+  .08/.09 end with rho_z .66/.21), so the relevant rho is state-dependent. Paper: present Theorem A as explaining the
+  ratio law and the direction of the augmentation effect, with an interval prediction. Do not claim point accuracy
+  over tau_t < tau_s.
+
+(2) Our zero-training m-beta formula (healthy iff x > x*) against early-training diagnostics. 131 centring runs from
+R to B4 with the final label under the relative-N0 rule. The diagnostics are a single-feature threshold classifier on
+epoch-k statistics. The threshold is fit IN-SAMPLE (optimistic for the baseline); leave-one-out (LOO) is also given.
+| subset                          | formula (0 ep) | best diagnostic, ep 1 / 2 / 3 / 5 (LOO)    | best at ep 10 (LOO) |
+|---------------------------------|----------------|--------------------------------------------|---------------------|
+| all (n=131)                     | 0.95           | 0.86 / 0.83 / 0.85 / 0.89                  | 0.94 (nproto)       |
+| in scope, beta >= .97 (n=121)   | 0.98           | 0.88 / 0.83 / 0.86 / 0.86                  | 0.93 (nproto)       |
+| near boundary, in scope (n=61)  | 0.95           | 0.77 / 0.79 / 0.80 / 0.87                  | 0.89 (Hmean)        |
+- The parameter-free formula, with no training, beats every single early diagnostic (nproto, usage entropy Hmean,
+  sample entropy Hind, top share, nproto/reference) up to epoch 10, i.e. half the run. That includes in-sample-fitted
+  thresholds. The gap is largest near the boundary (0.95 vs <= 0.80 through epoch 3).
+- Caveats: only single features were tested (a multi-feature classifier would do better); final labels are at ep 20-30,
+  so epoch 10 is already half-way; the m-beta formula covers only this instability.
+- Paper use: "the formula gives the verdict before training starts, more accurately than monitoring the first half of
+  training".
+
+### B5 results (dino-batch5a 07:10-~11:15; part B stalled in the queue three times (5b, 5b2, 5b3 cancelled), and ran as
+dino-batch5b4 12:25-~16:40 UTC; 16/16 runs finished, 0 FAILED; logs kaggle_b5a/b_stdout.txt)
+Infra: CIFAR download 842 s / 1267 s per session. Tiny-ImageNet from Stanford in ~21 s, prepared in ~50 s.
+
+R, the standard DINO recipe (CIFAR-10, ResNet-18, 100 ep). N0 = 0.4 x R_m0.9 = 400.
+| m     | x0   | predicted stable from | nproto ep1 -> 100      | top at ep1 | kNN  | linear | label (rel / abs)   |
+|-------|------|-----------------------|------------------------|------------|------|--------|---------------------|
+| 0.9   | 25   | start                 | 334 -> 1001            | .13        | .812 | .856   | H / H               |
+| 0.99  | 2.5  | start                 | 28 -> 1024             | .29        | .813 | .853   | H / H               |
+| 0.996 | 1.0  | ep 9.5                | 1 -> 906               | 1.00       | .782 | .828   | H / H               |
+| 0.999 | 0.25 | ep 44.7               | 1 (ep 1-24) -> 382     | 1.00       | .698 | .763   | P (382 < 400) / H   |
+- R1 HOLDS under the primary rule, narrowly. m .9 and .99 are healthy; m .999 is partial at 382 vs 400 (healthy under
+  the absolute rule). Its accuracy cost is large: -11 kNN, -9 linear.
+- R2 (persistence; the hysteresis test) FAILS. m .996 collapsed at onset (dominant, top 1.00 at ep 1-2) and then
+  RECOVERED to 906 prototypes.
+- POST HOC, but timed against the stability crossover computed in the pre-registration (x(t) > x*(t) under the
+  beta and tau_t schedules):
+  - m .996: predicted stable from ep 9.5. Usage grows steadily from ep ~10-13 (13 -> 47 between ep 9 and 13);
+    top < .9 from ep 3.
+  - m .999: predicted stable from ep 44.7. Dominant collapse (1 prototype, top 1.00) through ep ~24; top falls to
+    ~.3-.45 from ep 28; sustained growth from ep ~44-48 (11 at ep 44 -> 70 at ep 60 -> 382).
+  - The recovery tracks the predicted crossover within a few epochs, in both runs, 35 epochs apart.
+- Combined with B3 L1 (partial collapse is flat for 100 ep while x < x* holds throughout), the reading is:
+  - NO hysteresis at this scale. The collapsed state is held by the instability itself, and training recovers once the
+    condition holds.
+  - The lost epochs still cost accuracy at ep 100: -3 kNN (m .996), -11 kNN (m .999).
+  - So the condition acts instantaneously along a schedule. This is a dynamic confirmation of the boundary, stronger
+    than a static one.
+- R3 HOLDS: kNN .812 ~ .813 > .782 > .698; linear .856 ~ .853 > .828 > .763.
+- Our recipe gives 81% kNN and 86% linear at 100 ep, so the implementation is sane for 100 ep.
+
+T, Tiny-ImageNet with ViT-Tiny/8.
+- T1: 6/6 HOLDS (N0 = 0.4 x 613 = 245). x .75 P(10); x 1.25 P(94), P(88); x 2.5 H(493), H(478); x 4 H(613).
+- T2: 3/3 HOLDS (N0 = 0.4 x 882 = 353). x .4 P(85); x .85 H(753); x 2.5 H(882).
+- T3 HOLDS. tau .06 escapes at ep 2 and .08 at ep 12; .10 does not escape (Hind 1.00). The bracket (.08, .10] overlaps
+  [.079, .096].
+- kNN/linear are low (.03-.07 / .12-.21; 200 classes, 15-20 ep ViT-Tiny) but ordered healthy > partial > collapsed.
+
+Baselines re-run with B5 (Tiny phase-diagram runs added to part 2; T_RA_t0.1 added to part 1):
+- (1) Point rules: naive 41/49, rho_end 41/49, DINO 0.06 heuristic 36/49. Interval rule 29/30 outside, with 19
+  undecided. Unchanged conclusion.
+- (2) 140 runs. Formula: 0.96 (all), 0.98 (in scope, n=130), 0.95 (near boundary, n=64).
+  - Best single early diagnostic (LOO): <= 0.86 through epoch 5 in scope, 0.92 at epoch 10.
+  - Near the boundary: <= 0.78 through epoch 3, 0.88 at epochs 5-10.
+
+## B6: Batch 6 (Kaggle dino-batch6a and dino-batch6b). PRE-REGISTERED before launch, 2026-12-06.
+Script kaggle_dino_b6.py (PART A/B): 7 runs, all using the standard recipe of B5 (CIFAR-10, ResNet-18, 100 ep,
+multi-crop, beta cosine -> 1, tau_t .04 -> .07 over 30 ep, cosine lr/wd). New: gradient accumulation ("micro") with
+one optimizer, EMA and centre step per full batch. A CPU dry run passed, including the micro-batch path.
+
+RT, the recovery-timing law. From B5: under the schedules, a run with x0 < x*(0) collapses at onset and recovers when
+x(t) first exceeds x*(t). Predicted crossover epochs t_c:
+- m .996: 9.5. m .997: 15.6. m .998: 23.5. m .999: 44.7.
+Operational onset, fixed now: the first epoch from which nproto >= 20 at every later epoch. B5 seed 0 (post hoc):
+m .996 onset 10 (t_c 9.5); m .999 onset 48 (t_c 44.7).
+- RT1: for R_m0.997, R_m0.998 (new m), R_m0.996_seed1 and R_m0.999_seed1, the onset lies in [t_c - 2, t_c + 6].
+- RT2: every one of these runs collapses at onset (top >= .9 or nproto < 20 at ep 1-3) and ends healthy or nearly so,
+  with nproto >= 0.3 x the m .9 reference.
+- RT3: final kNN decreases with t_c (later recovery costs more):
+  .9_seed1 >= .996_seed1 > .997 > .998 > .999_seed1. Ties within 0.01 count as consistent.
+- R_m0.9_seed1 is the healthy reference: no collapse, nproto >= 400 at ep 100.
+
+KB, a 32x batch scale-up at DINO's default m. Base: batch 64, beta .996, m .9 (x0 = 25, safe). Scale to batch 2048
+(kappa 32; micro-batches of 512; lr x sqrt(8) relative to our batch-256 lr).
+- Busbridge et al.'s EMA rule scales the teacher (beta -> .996^32 = .8796) and leaves the centre at .9, as in their
+  DINO setup. Then x0 = 0.83 < x*(0) = 1.5. Predicted: collapse at onset and recovery near t_c = 13.5.
+- Our rule also scales the centre (m -> .9^32 = .034). Then x0 = 8.0: healthy throughout.
+- KB1: KB32_emarule collapses at onset (top >= .9 or nproto < 20 at ep 1-3). Its recovery onset lies in [11.5, 19.5].
+- KB2: KB32_ours never collapses (nproto >= 20 from ep 3 on).
+- KB3: at ep 100, KB32_ours has higher kNN and linear-probe accuracy than KB32_emarule.
+
+## B7: Batch 7 (Kaggle dino-batch7, one session). PRE-REGISTERED before launch, 2026-12-06.
+Context: B6a showed that the 32x scale-up under Busbridge et al.'s EMA rule (teacher scaled, centre fixed at .9)
+collapsed PERMANENTLY (kNN .301). With the centre scaled too it was healthy (kNN .834). Collapse was predicted;
+permanence was not.
+Script kaggle_dino_b7.py: 5 runs, standard recipe (as B5/B6), 100 ep. Base (batch 64, beta .996, m .9) is scaled by
+kappa to batch 64*kappa, with micro-batches of 512 and lr x sqrt(batch/256). New infra: CIFAR-10 from the HF parquet
+mirror, verified (shape and 5000/1000 per class), with a fallback to the slow torchvision download. CPU dry run passed.
+| run                          | kappa | beta0  | kappa0 = 1-beta0 | x0   | prediction                                   |
+|------------------------------|-------|--------|------------------|------|----------------------------------------------|
+| KB8_emarule_m0.9             | 8     | .9684  | .032 (scope edge)| 3.17 | HEALTHY: no collapse at onset, kNN >= .78     |
+| KB16_emarule_m0.9            | 16    | .9379  | .062 (outside)   | 1.61 | COLLAPSE at onset, LOW confidence (see below) |
+| KB24_emarule_m0.9            | 24    | .9083  | .092 (outside)   | 1.09 | COLLAPSE at onset                            |
+| KB32_emarule_m0.9_seed1      | 32    | .8796  | .120 (outside)   | 0.83 | COLLAPSE at onset; replicates seed 0         |
+| KB32_ours_m0.9pow32_seed1    | 32    | .8796  | .120             | 8.02 | HEALTHY; kNN >= KB32_emarule_seed1 + .20      |
+- Collapse at onset means top >= .9 or nproto < 20 at some epoch in 1-3. Healthy means nproto >= 20 from ep 3 on and
+  final nproto >= 400.
+- KB16 margin: the in-scope theory gives x* = 1.5 < 1.61, so marginally stable. But at kappa .05 (B3/B4, beta .95)
+  the observed boundary had already moved up to (1.75, 2.0], and kappa0 = .062 is beyond that. Prediction: collapse,
+  LOW confidence.
+- KB1': the existing rule's breaking point lies in (8, 24] at default DINO settings. The in-scope formula alone would
+  put it near kappa ~17.
+- KB-perm (exploratory, no confidence claimed): the kappa 24/32 emarule runs do NOT recover by ep 100 (final kNN < .5),
+  as seed 0 did not. Hypothesis: feature collapse (rho_end_z << .9) prevents recovery after the loop becomes stable.
+  Record rho_end_z.
+
+### B6 results (dino-batch6a and 6b, 17:10-~21:40 UTC; 7/7 runs finished, 0 FAILED; logs kaggle_b6a/b_stdout.txt)
+Infra: the CIFAR download took 2766 s / 2725 s (~46 min per session). This motivated the HF mirror in B7.
+
+RT, the recovery-timing law (recipe, 100 ep). Onset = first epoch from which nproto >= 20 for good.
+Window = [t_c - 2, t_c + 6].
+| run              | t_c  | onset | in window? | left dominance (top < .9) | final nproto | kNN  | linear |
+|------------------|------|-------|------------|---------------------------|--------------|------|--------|
+| R_m0.9_seed1     | -    | 1     | -          | never dominant            | 1058         | .818 | .854   |
+| R_m0.996_seed1   | 9.5  | 9     | yes        | early                     | 959          | .807 | .841   |
+| R_m0.997         | 15.6 | 19    | yes        | ep 8                      | 677          | .725 | .787   |
+| R_m0.998         | 23.5 | 31    | NO (+7.5)  | ep 13                     | 499          | .753 | .801   |
+| R_m0.999_seed1   | 44.7 | 46    | yes        | ~ep 25                    | 345          | .711 | .766   |
+| (B5) R_m0.996    | 9.5  | 10    | (post hoc) | ep 3                      | 906          | .782 | .828   |
+| (B5) R_m0.999    | 44.7 | 48    | (post hoc) | ~ep 28                    | 382          | .698 | .763   |
+- RT1: 3/4. The miss, m .998, reached 17 prototypes at ep 23 (t_c 23.5), dipped to 10-14 for ep 26-30, then grew from
+  ep 31. A near-onset at the crossover, but a miss under the fixed definition.
+- Over all 6 recovering runs, the onset lag behind t_c is +0.5, -0.5, +3.4, +7.5, +3.3, +1.3 epochs, over t_c from
+  9.5 to 44.7. The onset is never earlier than t_c - 0.5. The timing law holds in rank and to within a few epochs.
+- RT2 HOLDS, 4/4: every run collapses at onset (top 1.00, 1-2 prototypes), and all end >= 0.3 x 1058.
+- RT3 FAILS on one pair: kNN m .997 (.725) < .998 (.753), beyond the 0.01 tie. Otherwise monotone: .818 > .807 > ... > .711.
+  Single seeds, so the .997/.998 inversion may be noise.
+- New observation, not predicted: leaving DOMINANT collapse (top < .9) happens well BEFORE t_c in every run
+  (ep 3-28). Probably the tau_t warm-up softening the targets. Prototype USAGE growth is what tracks the m-beta
+  crossover. The two collapse coordinates come apart.
+- Seed replication: m .996 kNN .807 vs .782; m .999 .711 vs .698; onsets 9 vs 10 and 46 vs 48.
+
+KB, the 32x scale-up at default m (batch 64 -> 2048):
+| run                    | x0   | onset collapse | recovery           | final nproto (top) | rho_end_z | kNN  | linear |
+|------------------------|------|----------------|--------------------|--------------------|-----------|------|--------|
+| KB32_emarule_m0.9      | 0.83 | yes (1, 1.00)  | NEVER (t_c 13.5)   | 2 (.81)            | .366      | .301 | .298   |
+| KB32_ours_m0.9pow32    | 8.02 | no             | -                  | 906 (.02)          | .981      | .834 | .859   |
+- KB1: collapse at onset HOLDS; the predicted recovery near ep 13.5 FAILS (permanent dominant collapse).
+- KB2 HOLDS. KB3 HOLDS, by a wide margin: +53 kNN, +56 linear.
+- Reading: the existing EMA rule (teacher scaled, centre fixed, as in Busbridge et al.'s DINO setup) destroys DINO at
+  a 32x scale-up from default settings. Scaling the centre too (m -> m^kappa) gives a healthy run that beats the
+  batch-256 recipe (.834 vs .812).
+- The theory predicted the collapse, not its permanence. kappa0 = .12 is far outside the scope (<= .03), and the
+  features collapsed (rho_end_z .37 vs ~.98). Hypothesis: recovery needs intact features. In the m .996-.999 runs,
+  kappa0 = .004 and features were preserved.
+- B7 tests the breaking point and replicates this pair.
+
+## B8 (PLANNED, deferred until after the Kaggle quota reset on 2026-12-12; not yet pre-registered)
+ImageNet-100 (HF clane9/imagenet-100: ungated, 126,689 train / 5,000 val, short side 160, 8.4 GB parquet). A Kaggle
+probe measured ~47 MB/s download and ~1.5 s per 1000 images to decode and resize, so ~5 min of data prep per session.
+Model: ViT-S, patch 12 at 96 px (64 tokens), K 4096, 12 ep (~5,900 steps). Estimated ~11-12 min/epoch on a T4 and
+~2.3 h per run.
+Runs:
+- tau .04, beta .996: x in {0.75, 1.25, 2.5, 4}, plus seed 1 at 1.25 and 2.5.
+- tau .06: x in {0.4, 0.85, 2.5}.
+That is 9 runs, ~22 GPU-h, ~11 session-hours over 2 parallel sessions.
+Also pending: dino-batch7 (queued since 21:36 UTC 2026-12-06; pre-registered above).
+
+### B7 results (dino-batch7: queued 21:36 UTC 2026-12-06, ran overnight, COMPLETE by 2026-12-07; 5/5 runs finished;
+log kaggle_b7_stdout.txt)
+Infra: CIFAR-10 came from the HF mirror, verified, in 15 s (vs ~46 min before). Two runs ended early because the loss
+went non-finite (NaN). The worker stops a run on a non-finite loss, then evaluates the model as it is.
+| run                        | kappa | x0   | ep 1-6 nproto (top)                    | ran to | final nproto (top) | rho_end_z | kNN  | linear |
+|----------------------------|-------|------|----------------------------------------|--------|--------------------|-----------|------|--------|
+| KB8_emarule_m0.9           | 8     | 3.17 | 20(.34) 29 54 99 157 165               | 100    | 860 (.02)          | .978      | .858 | .879   |
+| KB16_emarule_m0.9          | 16    | 1.61 | 2(.62) 2(.63) 3(.48) 4 5 4             | 100    | 678 (.03)          | .974      | .810 | .842   |
+| KB24_emarule_m0.9          | 24    | 1.09 | 3(.96) 1(1.0) 1 1 1                    | 5, NaN | 1 (1.00)           | .497      | .283 | .273   |
+| KB32_emarule_m0.9_seed1    | 32    | 0.83 | 1(1.0) 1 1 1 1 3(.91)                  | 6, NaN | 3 (.91)            | .332      | .301 | .224   |
+| KB32_ours_m0.9pow32_seed1  | 32    | 8.02 | 8(.45) 5(.45) 26(.49) 16(.46) 32 26    | 100    | 855 (.02)          | .982      | .836 | .863   |
+- KB8 HEALTHY: holds (kNN .858 >= .78; the best kNN of any run).
+- KB16 COLLAPSE AT ONSET (LOW confidence): holds. 2-13 prototypes in use for ep 1-12 (partial, top .4-.6), then
+  recovery from ep 13 to 678 prototypes, kNN .810.
+  - The in-scope formula (x* = 1.5 < 1.61) said marginally stable. The fast-teacher shift seen at beta .95 predicted
+    the collapse.
+- KB24 and KB32_emarule_seed1: COLLAPSE AT ONSET holds. Both are in dominant collapse (1 prototype, top 1.00) and
+  hit NaN at ep 6-7.
+- KB32_ours_seed1: final healthy (855 >= 400), and kNN .836 vs .301 (+.53 >= .20) holds. BUT the pre-registered
+  "nproto >= 20 from ep 3 on" FAILS by the letter: ep 4 had 16 prototypes.
+  - Flaw in the definition: healthy runs also have few used prototypes in ep 1-4 while still near uniform
+    (top <= .5). R_m0.99 had 9 at ep 3, and KB32_ours seed 0 had 9-10 at ep 1-2.
+  - The top share separates the two cleanly: collapsed runs have top >= .96, healthy runs top <= .5.
+  - Post hoc: use top >= .9 for "dominant collapse" in future scoring.
+- KB1' (breaking point in (8, 24]): holds, and narrower than stated. The existing rule is fine at 8x and collapses at
+  onset at 16x. The in-scope formula alone would put the break near ~17x; the observed break is in (8, 16], consistent
+  with the fast-teacher correction (kappa0 at 16x is .062).
+- KB-perm: holds by the letter (final kNN .283 / .301 < .5), but both runs went NaN at ep 6-7, so whether they would
+  recover was not observed. Seed 0 of 32x (B6) ran 100 ep and stayed at 2 prototypes.
+- Practical summary (existing EMA rule, centre fixed at .9, DINO recipe, CIFAR-10):
+  - 8x: fine (kNN .858).
+  - 16x: 12 epochs of partial collapse, then recovery (.810).
+  - 24x and 32x: catastrophic in 3/3 runs (stuck in dominant collapse, or NaN; kNN .28-.30).
+  - Our rule at 32x: healthy in 2/2 seeds (.834, .836).
+
+## B8: Batch 8, ImageNet-100 (Kaggle dino-batch8a and dino-batch8b). PRE-REGISTERED before launch, 2026-12-07.
+(Launched this week rather than after the 12-12 reset, at the user's request. Sized to fit the remaining 12.8 h of quota.)
+Data: HF clane9/imagenet-100 (100 ImageNet classes; 126,689 train / 5,000 val). Short side resized to 96, centre crop
+96x96, built in each session from 18 parquet shards with 4 processes. The build asserts the shapes and 50 val images
+per class.
+Model: ViT-S/12 at 96 px (64 tokens + CLS; hidden 384, 6 heads, 12 layers). K 4096, batch 256 (micro 128, equivalent
+for LayerNorm), lr 5e-4, constant tau_t, beta .996, smin .4, default augmentation, 10 ep (4,940 steps).
+Session guard: a run is skipped if the elapsed session time plus the longest finished run would exceed 5.6 h.
+Runs, in priority order: the first four start immediately, the last four run second on the same GPUs.
+- First: x4.0 (tau .04), x1.25 (tau .04), x2.5 (tau .04), x0.85 (tau .06).
+- Second: x0.75 (tau .04), x0.4 (tau .06), x1.25 seed 1 (tau .04), x2.5 (tau .06).
+CPU dry run passed: ViT-S/96 path, ImageNet-100 loader, micro-batches, session guard, shard decoder (mocked parquet).
+It also caught and fixed a start-up bug: the worker had loaded CIFAR unconditionally.
+Health rule as B2-B5 at the final epoch: D if top >= .9, else U if Hind > .8, else H if nproto >= N0, else P.
+N0 = 0.4 x the reference run at the same tau_t (I_PD_x4.0 at .04; I_t0.06_x2.5 at .06).
+- I1 (tau .04, x* 1.5): x .75 and 1.25 (both seeds) are not healthy; x 2.5 and 4 are healthy.
+- I2 (tau .06, x* .67): x .4 is not healthy; x .85 and 2.5 are healthy.
+- I3 (exploratory): kNN and linear probe are ordered healthy > partial within each tau_t.
+If the guard skips runs, those cells are reported as missing, not scored.
+
+### B8 results (ImageNet-100, ViT-S/12 at 96 px, 10 ep). Part A: dino-batch8a, 14:52-~17:20 UTC 2026-12-07. Part B
+stalled in the queue twice (8b, 8b2 cancelled) and ran as dino-batch8b3, ~21:01-~00:10 UTC. 8/8 runs finished,
+0 FAILED, 0 SKIPPED. Logs kaggle_b8a/b_stdout.txt.
+Infra: ImageNet-100 was built in 164-171 s per session. Epochs took ~415 s (part A) and ~470 s (part B).
+The linear probe on all 126k features ran out of GPU memory (confirmed in part B by LINPROBE_ERR: CUDA OOM, 14.5 GiB
+in use). Part A has no probe. Part B used the fallback (50k-image subset), so its probe numbers are not comparable
+with earlier batches.
+| tau_t (x*)  | x          | nproto (top)       | label (N0)     | kNN          | linear (50k subset) |
+|-------------|------------|--------------------|----------------|--------------|---------------------|
+| .04 (1.5)   | 0.75       | 16 (.27)           | P (243)        | .045         | -                   |
+| .04         | 1.25       | 90 (.07); s1 86    | P, P           | .057; .056   | -; .119             |
+| .04         | 2.5        | 479 (.01)          | H              | .064         | .139                |
+| .04         | 4.0 (ref)  | 608 (.01)          | H              | .067         | -                   |
+| .06 (0.67)  | 0.4        | 84 (.10)           | P (303)        | .057         | -                   |
+| .06         | 0.85       | 619 (.01)          | H              | .064         | .138                |
+| .06         | 2.5 (ref)  | 758 (.02)          | H              | .066         | .141                |
+- I1 HOLDS, 5/5. I2 HOLDS, 3/3. The boundary x* = tau_s/tau_t - 1 holds on ImageNet-100 with a ViT-S at both
+  temperatures.
+- The gaps are wide: 5-7x in nproto between neighbouring cells. Seeds agree (x 1.25: 90 vs 86).
+- I3 HOLDS where measured. kNN is healthy .064-.067 > partial .045-.057 within each tau_t. The linear probe gives
+  .139 (H) > .119 (P) at tau .04. Absolute accuracies are low: 10 ep, 100 classes, 96 px.
+- Baselines re-run with B8 added (148 m-beta runs):
+  - Formula: 0.96 (all), 0.98 (in scope, n=138), 0.96 (near boundary, n=67).
+  - Best single early diagnostic (LOO): <= 0.86 through ep 5 in scope, 0.92 at ep 10.
+  - Near the boundary: <= 0.76 through ep 3, 0.88 at ep 5, 0.85 at ep 10.
+
+## B9: DINOv2-style recipe on a modern ViT (Kaggle dino-batch9, one session). PRE-REGISTERED before launch, 2026-12-08.
+Why: DINOv2/v3 replaced softmax-centring with Sinkhorn-Knopp and use modern ViTs (registers, RoPE, SwiGLU). The m-beta
+condition is about centring. Two questions:
+(a) Does the modern recipe avoid the m-beta failure entirely, as the theory says (no centring EMA, so no m-beta loop)?
+(b) Do the m-beta failure (with centring) and Theorem A (with SK) still hold on a modern backbone?
+Setup: ImageNet-100 at 96 px. Modern ViT-S/12 written by hand: 4 registers, 2D axial RoPE (base 100), SwiGLU, mask
+token. K 4096, beta .996, 10 ep, batch 256 (micro 128), constant tau_t, 2 global crops.
+- "SK" runs use the DINOv2-style objective: Sinkhorn-Knopp teacher (3 iterations) on the CLS head, plus an iBOT
+  masked-patch loss on an untied patch head (half the images get 10-50% of patches masked; SK teacher targets; same-view
+  loss on masked tokens), plus KoLeo 0.1 on student CLS features.
+- "C" runs use plain DINO centring on the same backbone, without iBOT.
+CPU dry run passed for both paths (it caught and fixed an in-place autograd bug in KoLeo). Session guard: 5.0 h. The
+linear probe uses a 50k subset (as in B8b) to avoid the OOM.
+Runs, in priority order per GPU:
+- GPU0: M_SK_t0.04, M_C_x1.25, M_C_x4.0.
+- GPU1: M_SK_t0.10, M_SK_t0.07.
+Health rule as B8 (final epoch).
+- D1 (a): M_SK_t0.04 is healthy (not uniform, not dominant, nproto >= 243 = B8's N0 at the same tau_t), although
+  centring at x 1.25 with the same beta and tau_t fails (B8, and D3 here). M_SK_t0.07 (DINOv2's tau_t) is healthy.
+- D2 (Theorem A under the DINOv2-style recipe): M_SK_t0.10 never escapes the uniform state (Hind >= .9 at every epoch).
+  tau_t .10 >= rho*tau_s, since rho < 1 (rho_end_z ~.95 on ImageNet-100).
+- D3 (b): with centring on the modern backbone, M_C_x1.25 is partial (nproto < 0.4 x M_C_x4.0) and M_C_x4.0 is healthy.
+  If the guard skips M_C_x4.0, M_C_x1.25 is scored against B8's N0 of 243 (a different backbone, flagged).
+- D4 (exploratory): kNN/linear for M_SK_t0.04 and t0.07 vs M_C_x4.0.
+
+## B10: DINOv2/v3 transfer (Kaggle, one session). PRE-REGISTERED 2026-12-08; to launch after the quota reset on 2026-12-12.
+Script kaggle_dino_b10.py: 6 runs, ResNet-18/CIFAR-10, Sinkhorn-Knopp teacher normalisation (3 iterations; no centring
+EMA, so m plays no role). CIFAR comes from the verified HF mirror. Est. ~3 h per GPU, ~3 session-hours.
+Theory: SK is per-batch ("infinitely fast") centring, eps_m -> 1. The m-beta loop condition is then 1 > kappa(r-1),
+which holds for any practical beta (needs kappa < 0.67 at tau_t .04). Corollary C has no lower edge.
+- SKF, fast teacher, tau .04, 20 ep, seeds 0/1: beta .95 and .90.
+  - Prediction F-SK: all 4 healthy (not uniform; not dominant; nproto >= 150).
+  - Contrast: with centring at beta .95, x = 1.75 failed 3/3 (B3/B4). beta .90 was never run with centring.
+- KB32_emarule_SK, seeds 0/1: the B7 recipe scaled 32x (batch 64 -> 2048, beta .996^32 = .8796, micro 512,
+  lr x sqrt(8)), with SK in place of centring. This is the existing EMA scaling rule (teacher scaled; nothing else to
+  scale).
+  - Prediction K-SK: both healthy throughout (top < .9 at every epoch; final nproto >= 400) with kNN >= .75.
+  - Contrast: centring under the same rule was catastrophic in 3/3 runs at 24-32x (kNN .28-.30); our m^kappa fix gave
+    .834/.836.
+- Reading if both hold: the large-batch failure is specific to the centring EMA, so DINOv2/v3-style SK training is safe
+  under the existing EMA rule. That pins the B6/B7 failure on the m-beta loop.
+Not included (optional, later): iBOT with centring on the patch head (a second m-beta loop).
+
+## STABILITY CHECKER (built 2026-12-08; stability_checker.py, validated by validate_checker.py -> validate_checker_out.txt)
+Paper type decided: an analysis paper, framed around the capability "predict and prevent collapse before training".
+The checker is the delivered artefact. Given (m, beta, tau_t, tau_s, normaliser, schedules, batch scale-up, scaling
+rule) it reports:
+(1) the centring-loop verdict (core, parameter-free: x > x*),
+(2) the temperature-ratio band (Theorem A),
+(3) the crossover epoch under schedules,
+(4) fixes: largest safe m, m -> m^kappa, raise tau_t, or SK.
+Empirical bands are flagged in the output: near-boundary 1.2x*, fast teacher 1-beta > .03 requires 1.35x*, ratio bands
+.6/.85. They were calibrated post hoc on the same runs, so they are guidance and are not scored.
+Validation on all logged runs (post hoc for the bands; the core verdict was pre-registered):
+- 148 m-beta runs: core verdict 135/138 in scope.
+  - STABLE: 70/71 healthy (miss: W_t0.03_x3.0 seed 0; seeds 1-2 healthy).
+  - NEAR: 9/11 healthy (uncertain, as flagged).
+  - AT RISK (fast teacher): 3/6 healthy (uncertain, as flagged).
+  - UNSTABLE: 0/60 healthy (60/60 correct).
+- Recipe schedules: predicted crossover 9.4 / 15.6 / 23.5 / 44.7 ep vs observed onsets 9-10 / 19 / 31 / 46-48.
+- Batch scale-up from (64, .996, .9):
+  - Under the EMA rule: 8x STABLE (healthy), 16x AT RISK (partial 12 ep), 24x and 32x UNSTABLE (catastrophic).
+  - Under our rule at 32x: STABLE (healthy x2).
+  - 5/5 consistent.
+- The safe-m table (constant schedules, tau_s .1, with the 1.2 margin) is printed by --table.
+
+### B10 attempt 1 (Colab T4, user-started runtime, 2026-12-08 ~08:56-~10:2x UTC): LOST, the runtime disappeared.
+The run launched in its own kernel session on a runtime the user started in the Colab UI (the API refused to create
+GPU runtimes: FAILED_PRECONDITION for L4 x4 and A100 x1, even with no other runtimes). By 10:30 the runtime no longer
+existed (list_runtimes empty). Everything on it, logs and results, was lost.
+Likely cause: Colab reclaims a UI runtime whose notebook looks idle. Our code ran in a separate session, not in a
+notebook cell.
+Partial observation, copied into this session at 09:49 (NOT SCORED; seed 0 of KB32_emarule_SK, 60 of 100 epochs):
+- nproto at ep 1/2/3/5/10/20/30/40/50/60 = 53/109/150/225/490/1076/1260/1333/1388/1399.
+- Max top share .17 (ep 1). No dominant collapse.
+- Contrast, centring under the same EMA rule at 32x: top 1.00 at ep 1-2 in 2/2 seeds.
+Lesson: a UI runtime needs a cell kept running in the user's notebook, and logs must be copied back here
+periodically. Or run on Kaggle.
+
+### B9 results (dino-batch9b, Kaggle, 08:19-~12:40 UTC 2026-12-08; 4/5 runs: M_C_x4.0 was SKIPPED by the session guard
+(elapsed 3.41 h + est 1.92 h > 5.0 h), as designed; 0 FAILED; log kaggle_b9_stdout.txt)
+ImageNet-100 at 96 px, modern ViT-S/12 (registers, RoPE, SwiGLU), 10 ep, beta .996.
+| run                         | recipe                | min Hind | max top | final nproto | kNN  | linear (50k) | label |
+|-----------------------------|-----------------------|----------|---------|--------------|------|--------------|-------|
+| M_SK_t0.04                  | SK + iBOT + KoLeo     | .41      | .02     | 1534         | .080 | .152         | H     |
+| M_SK_t0.07 (DINOv2 tau_t)   | SK + iBOT + KoLeo     | .79      | .10     | 842          | .078 | .140         | H (escaped ep ~5) |
+| M_SK_t0.10                  | SK + iBOT + KoLeo     | 1.00     | .19     | 351          | .020 | .032         | U (never escaped) |
+| M_C_x1.25                   | centring, x 1.25      | .08      | .21     | 105          | .062 | .129         | P     |
+- D1 HOLDS, 2/2. The DINOv2-style recipe is healthy at tau .04, where centring at x 1.25 (same beta, tau and backbone)
+  is partial. At tau .07 it is healthy too. Its Hind falls slowly (below .9 from ep ~5; .79 final), consistent with
+  tau_t/tau_s = .7 sitting in the slow-escape band.
+- D2 HOLDS. At tau .10 the run never leaves the uniform state (Hind 1.00 every epoch). Theorem A holds under the
+  DINOv2-style recipe with no centring.
+- D3 holds, with a flag. M_C_x1.25 is partial (105 prototypes, top .21 at ep 1). Its own reference (M_C_x4.0) was
+  skipped, so it is scored against B8's N0 of 243 (torchvision ViT-S at the same settings; different backbone,
+  flagged). 105 is far below 243 and the run's Hind is .08, so the verdict does not hinge on the reference.
+- D4 (exploratory): the DINOv2-style recipe gives the best ImageNet-100 accuracies so far: kNN .080 / .078, against
+  .062 partial with centring here and .064-.067 for healthy centring in B8.
+- Reading: on a modern backbone with the modern recipe, the m-beta failure is absent (SK) and the temperature
+  threshold remains. That is the paper's DINOv2/v3 claim, now tested once at ImageNet-100 / ViT-S scale (1 seed).
+- Stability checker on B9 configs: 4/4 consistent.
+  - SK at tau .04: "no centring loop", escapes quickly. Observed: healthy, fast.
+  - SK at .07: slow-escape band. Observed: escaped from ep ~5.
+  - SK at .10: "may never escape". Observed: never escaped.
+  - Centring at x 1.25: "UNSTABLE at onset". Observed: partial.
+  - Out-of-sample for the core verdict and SK logic. The ratio bands were calibrated on CIFAR, so this is their first
+    test on ImageNet-100.
+
+### B10 results, partial (Colab T4, user-started runtime with a keep-alive cell; 11:45 UTC to some time between 13:50 and
+~14:15, when the runtime disappeared again). 3 of 6 runs complete. Saved progressively in colab_b10_progress.txt.
+| run                        | epochs | max top (ep) | final nproto | min Hind | kNN  | linear | label |
+|----------------------------|--------|--------------|--------------|----------|------|--------|-------|
+| KB32_emarule_SK (seed 0)   | 100    | .17 (ep 1)   | 1415         | .54      | .832 | .863   | H     |
+| SKF_b0.95_t0.04 (seed 0)   | 20     | .03 (ep 1)   | 1528         | .34      | .592 | .668   | H     |
+| SKF_b0.9_t0.04 (seed 0)    | 20     | .02 (ep 1)   | 1540         | .34      | .615 | .683   | H     |
+| KB32_emarule_SK_seed1      | 3 (lost) | .17        | 124 at ep 3  | -        | -    | -      | incomplete |
+| SKF_*_seed1 (x2)           | never started | -     | -            | -        | -    | -      | missing |
+- K-SK, seed 0 HOLDS: healthy at every epoch (top <= .17), final 1415 >= 400, kNN .832 >= .75. Seed 1 is incomplete
+  (first 3 epochs mirror seed 0).
+- F-SK: 2/2 completed runs HOLD (beta .95 and .90 healthy). The seed-1 runs are missing.
+- Contrast (same rule, same 32x, centring): catastrophic in 3/3 (kNN .28-.30). Centring with our m^kappa fix: .834/.836.
+  SK under the existing rule (.832) matches our fix. The large-batch failure is specific to the centring EMA.
+- Contrast (beta .95, centring): x = 1.75 failed 3/3; healthy centring runs at beta .95 reached kNN ~.55. SK at
+  beta .95 / .90 reached .592 / .615.
+- Stability checker: all three SK configs are "STABLE (no centring loop)", with tau ratio .4 escaping quickly.
+  Consistent 3/3.
+- Remaining to complete pre-registered B10: seed 1 of the 3 configs (~2 h on a T4).
+
+## THRESHOLD SENSITIVITY (post hoc; sensitivity.py, sensitivity_out.txt). 148 m-beta runs, re-labelled under a grid of
+health criteria.
+- Relative cutoff f (healthy iff nproto >= f x reference). In-scope accuracy for f = .2 / .3 / .4 / .5 / .6 is
+  .986 / 1.000 / .978 / .899 / .877. Near-boundary accuracy: .970 / 1.000 / .955 / .791 / .746.
+  - Robust for f <= .4.
+  - Stricter cutoffs mislabel healthy near-boundary runs: they converge slowly (rate ~ x - x*), so at the end of a
+    short run they have fewer prototypes. This is the predicted slowdown, not a failure of the boundary.
+- The dominance threshold (top < .5/.7/.9) and the uniform threshold (Hind <= .6/.7/.8/.9) have NO effect (.978 at
+  every combination).
+- An absolute cutoff is worse: .78-.92 for N0 = 50-300. Healthy prototype counts vary 5-10x across settings, which
+  justifies the relative rule.
+- Bootstrap 95% CI of the formula's accuracy at f = .4: all .959 [.926, .986]; in scope .978 [.949, 1.000];
+  near boundary .955 [.896, 1.000].
+- The 3 in-scope misses are all near the boundary (x/x* = 1.17-1.29) and sit just under the cutoff: 92 vs 96,
+  160 vs 170, 55 vs 67.
+
+### B10 completion (seed-1 runs, Colab T4, 18:38-20:44 UTC 2026-12-08; 3/3 finished; progress saved in
+colab_b10_seed1_progress.txt). B10 is now complete: 6/6 runs, 2 seeds per config.
+| config (Sinkhorn-Knopp)                   | seed | max top (all epochs) | final nproto | kNN  | linear | label |
+|-------------------------------------------|------|----------------------|--------------|------|--------|-------|
+| KB32_emarule_SK (32x, existing EMA rule)  | 0    | .17                  | 1415         | .832 | .863   | H     |
+| KB32_emarule_SK                           | 1    | .17                  | 1406         | .837 | .860   | H     |
+| SKF beta .95                              | 0    | .03                  | 1528         | .592 | .668   | H     |
+| SKF beta .95                              | 1    | .02                  | 1550         | .606 | .674   | H     |
+| SKF beta .90                              | 0    | .02                  | 1540         | .615 | .683   | H     |
+| SKF beta .90                              | 1    | .01                  | 1524         | .616 | .685   | H     |
+- K-SK HOLDS, 2/2: healthy at every epoch (top <= .17), final nproto >= 400, kNN .832/.837 >= .75.
+- F-SK HOLDS, 4/4: all fast-teacher SK runs are healthy.
+- Contrasts:
+  - Centring under the same 32x EMA rule was catastrophic in 3/3 (kNN .28-.30). Centring with our m^kappa fix gave
+    .834/.836. SK under the existing rule (.832/.837) matches the fix.
+  - Centring at beta .95 failed 3/3 at x = 1.75. SK at beta .95/.90 trains normally, with kNN .59-.62 vs ~.55 for
+    healthy centring at beta .95.
+- Stability checker: 6/6 consistent ("no centring loop"; tau ratio .4 escapes quickly).
+- Reading: the large-batch and fast-teacher failures are specific to the centring EMA. DINOv2/v3-style SK training is
+  safe under the existing EMA scaling rule and with fast teachers, as the theory says (SK is instantaneous centring).
+
+## B11: Gram anchoring (DINOv3) as sampled-data feedback, real network (Kaggle dino-gram-b11, one session).
+PRE-REGISTERED before launch, 2026-12-08 (~21:30 UTC). Tests THEORY Extension G (G1-G3) outside the toy.
+Script kaggle_gram_b11.py; dry-run tested on CPU (dryrun11/).
+
+Setup.
+- Model and training: ModernViT-Tiny/4 on CIFAR-10 (d 192, depth 12, 3 heads, 4 registers, 2D RoPE, SwiGLU).
+  - Sinkhorn-Knopp DINO on the CLS token: K 4096, tau_t .04, tau_s .1, beta .996 constant (kappa .004).
+  - AdamW, lr 5e-4 constant after a 390-step warm-up, wd .04; batch 256; two global views.
+  - No multi-crop, iBOT or KoLeo: this isolates the anchoring loop and saves compute.
+- Induced dense degradation (the DINOv3 symptom: patch features drift toward the CLS token), on from step 600:
+  a * mean(1 - cos(patch, stopgrad(CLS))).
+- Gram loss: w * MSE between the Gram matrices of the L2-normalised output patch tokens of the student and of the
+  reference, on both views. The reference is a frozen copy of the EMA-teacher backbone (as in DINOv3), or of the
+  student (G3 test only). It is refreshed every T steps; T = 0 means frozen.
+- State: s = mean off-diagonal patch cosine on 256 fixed clean test images. v is the same quantity for the EMA
+  teacher, r for the reference. Measured every 25 steps.
+- Branching: all runs of a seed branch from one shared step-600 checkpoint, with identical batch and augmentation
+  streams after the branch (common random numbers). The anchored window is 2400 steps (to step 3000).
+  "rise" = s(end) - s(start of window).
+- In-session calibration (the probes are excluded from all tests; all branch from the seed-0 checkpoint):
+  - R1 (degradation strength a*): unanchored probes, 200 steps, a in {.01, .03, .1, .3, 1, 3}. a* is the
+    log-interpolated value at which the probe rise equals 0.08 (1 - s0).
+  - R2 (Gram weights w_hi, w_lo): 300-step probes at a* (unanchored, and frozen reference with w in
+    {.003, .03, .3, 3}).
+    - Estimate lambda(w) by least squares on d(s_U - s_F)/dt = lambda (s_F - r).
+    - Fit log lambda vs log w. w_hi gives lambda = .008/step; w_lo = w_hi/10.
+
+Runs (priority order per GPU; the session guard drops the tail).
+- GPU0: U (unanchored; checkpoint at window step 900), F_hi (frozen, w_hi), R_T300 (EMA refresh every 300),
+  F_mid (frozen, w_hi, from U's step-900 state, 1500 steps), C0 (no degradation, no anchor), R_T300_s1.
+- GPU1: R_T50, R_T800, R_T50_stu (student snapshot every 50), F_lo (frozen, w_lo), U_s1, F_hi_s1.
+
+Expected magnitudes, not tests. From the reduced model at lambda = .008 with a saturating drift and initial
+teacher-lag gaps of -.03 to +.06, as a fraction of U's rise:
+
+| condition | F    | T800    | T300   | T50    | student, T50 | F_lo   |
+|-----------|------|---------|--------|--------|--------------|--------|
+| fraction  | <.16 | .06-.28 | .23-.4 | .35-.5 | .89          | .4-.57 |
+
+Predictions:
+- P1 (G1, a frozen anchor holds): rise(F_hi) <= .25 x rise(U). Weak anchoring is partial: rise(F_lo) is between
+  .15 and .8 of rise(U), and exceeds rise(F_hi) by >= .1 x rise(U).
+- P2 (G2, ratchet ordering): rise F_hi < R_T800 < R_T300 < R_T50 < U.
+  - Allowed: at most one adjacent swap, and only if the swapped pair differs by < .02 in s.
+  - Qualitative: r(t) steps up at each refresh and s follows.
+- P3 (G2, quantitative). Reduced model:
+  s' = f(s) - lambda(r)(s - r);  v' = kappa(s - v), kappa = .004;  r <- v every T.
+  - Initial s, v, r measured. f(s) comes from U's trajectory (slope vs s, smoothed).
+  - lambda(r) comes from F_hi and F_mid with the same least-squares estimator against U: linear in r, constant
+    outside the measured range.
+  - It must predict the rise of R_T50, R_T300 and R_T800 within a factor 1.5 for >= 2 of the 3.
+  - Also reported: the constant-lambda version, and f as a function of time instead of s.
+- P4 (G3, the reference must lag): rise(R_T50_stu) >= 1.5 x rise(R_T50) and >= .6 x rise(U).
+- P5 (control): |rise(C0)| <= .25 x rise(U). The induced term, not natural training drift, drives s.
+- P6 (replicate, seed 1): rise F_hi_s1 < R_T300_s1 < U_s1.
+- Health: Sinkhorn-Knopp keeps every run non-collapsed (teacher top < .9).
+- Failure handling: if calibration cannot reach the target (rule fallbacks are logged), score P1-P6 anyway and
+  report the realised lambda. A hard failure of P2-P4 at the realised lambda counts against Extension G.
+- Launch log. dino-gram-b11 was cancelled in the queue. dino-gram-b11b (21:12-21:19 UTC) crashed after the warm-up:
+  loading the CUDA generator state from a checkpoint needs `.cpu()`, a path the CPU dry run could not exercise.
+  The warm-ups themselves worked:
+  - 0.47-0.50 s/step;
+  - after 600 steps s = .747/.773 (seeds 0/1), with the teacher at v = .783/.802 (teacher above the student, gap
+    about -.03).
+  - Fixed and relaunched as dino-gram-b11c at 21:19 UTC. Design and predictions unchanged. ~0.09 h of quota lost.
+
+### B11 results (dino-gram-b11c: queued 21:19, ran 22:24-00:47 UTC 2026-12-09, 2.37 h; 11/12 runs finished,
+F_hi_s1 SKIPPED by the session guard; log kaggle_b11_stdout.txt, scored by gram_b11_analyze.py).
+VERDICT: INCONCLUSIVE, effectively a NULL. The pre-registered scoring fails P1a, P1b, P2, P4 and P5. P3 could
+not be computed: every lambda estimate against U was negative or invalid. P6 is untestable.
+Health is fine everywhere: teacher top .00, about 1580 prototypes in use, kNN .51-.52.
+
+| run          | w     | T   | ref     | rise   | last-quarter mean s |
+|--------------|-------|-----|---------|--------|---------------------|
+| U            | 0     | -   | -       | +.035  | .774                |
+| F_hi         | .214  | 0   | EMA     | +.027  | .774                |
+| R_T800       | .214  | 800 | EMA     | +.019  | .766                |
+| R_T300       | .214  | 300 | EMA     | +.018  | .765                |
+| R_T50        | .214  | 50  | EMA     | +.021  | .767                |
+| R_T50_stu    | .214  | 50  | student | +.030  | .774                |
+| F_lo         | .021  | 0   | EMA     | +.025  | .770                |
+| F_mid        | .214  | 0   | EMA@900 | -.012  | .768 (end)          |
+| C0 (no deg.) | 0     | -   | -       | -.183  | .569                |
+| U_s1         | 0     | -   | -       | +.031  |                     |
+| R_T300_s1    | .214  | 300 | EMA     | +.015  |                     |
+
+Calibration: a* = .0085 (R1 "below-grid"); w_hi = .214 and w_lo = .021 (R2 fit).
+
+Why it is a null, not a test.
+1. The design premise failed: there was no sustained degradation drift to anchor against.
+   - Ordinary training DEcorrelates patches strongly: C0 falls from .747 to .564.
+   - The induced pull's response is steep and saturates within ~200 steps (probe rises: a = .01 +.024, .03 +.108,
+     .1 +.183, 1 +.241).
+   - R1 targeted the 200-step rise, which is the fast initial relaxation, not a drift. So it chose a tiny a (.0085).
+   - At that a, the pull and natural decorrelation balance: s relaxes to an equilibrium near .775 and stays there.
+     The degradation becomes a fixed point, not DINOv3's slow ratchet.
+2. All conditions therefore end within about .01 of each other (last-quarter means .765-.774). The 25-step
+   measurement jitter is .007, so the orderings in P2, P4 and P6 are within noise.
+3. The frozen reference sat ABOVE the student. The EMA teacher lags a falling s (v0 = .783 vs s0 = .747). So the
+   frozen anchor pulls s up, not down, and the lambda-vs-U estimator has the wrong sign by construction.
+4. Post hoc, constant lambda = .008: the reduced model predicts rises of +.033 to +.045 against measured
+   +.018 to +.030. Both are within ~2 noise units of zero difference: uninformative.
+
+What the batch does show.
+- Calibration probes (R2): a frozen Gram reference acts as a proportional pull toward the reference, with a gain
+  that rises monotonically and sublinearly with the weight.
+  - lambda(w) = .0004, .0030, .0137, .032/step at w = .003, .03, .3, 3: slope .64 in log-log.
+  - At w = 3 the student reached r (.7827 vs .7831) within 300 steps.
+  - The "proportional controller" reading in G1 is supported, with a sublinear w-dependence (an Adam effect;
+    worth one line).
+- The student-snapshot reference (R_T50_stu) ended level with U (.774). That is consistent with G3, but at this
+  effect size it is not evidence.
+
+Not counted against Extension G. The pre-registered rule says a hard failure at the realised lambda counts. Here
+the realised drift was about zero, so G2/G3 made no distinguishable predictions. This is a design failure, not a
+falsification.
+
+Redesign, if the test is repeated after the 2026-12-12 reset:
+- induce the degradation only after s has plateaued (a C0 trajectory that is flat);
+- calibrate a on the full-window net rise relative to C0;
+- or use a degradation that grows with time (ramped a), which makes a genuine drift.
+
+Per the user's fallback ("if it doesnt work out, we'll settle for sinkhorn"): the DINOv2/v3 contribution rests on
+the Sinkhorn-Knopp results (B9, B10). Gram anchoring stays as toy-validated theory (Extension G).
+- DECISION 2026-12-09: Gram anchoring dropped as a claim; DINOv2/v3 coverage = Sinkhorn-Knopp (B9, B10).
+
+## B12: B9 seed replicates plus the healthy-centring contrast (Colab T4, one GPU, sequential). PRE-REGISTERED
+2026-12-09, before launch. Script colab_dino_b12.py: the B9 code unchanged, with Colab paths, the configs below,
+and Pool(2) data prep for 12 GB RAM.
+Setup as in B9: ImageNet-100 at 96 px, ModernViT-S/12, K 4096, beta .996, 10 ep, constant tau_t.
+Runs, shortest first:
+- M_C_x4.0 (seeds 0 and 1)
+- M_C_x1.25_seed1
+- M_SK_t0.10_seed1, M_SK_t0.04_seed1, M_SK_t0.07_seed1
+
+Predictions (same labels and thresholds as B9):
+- Q1: Sinkhorn-Knopp seed 1 reproduces seed 0. tau .04 and .07 are healthy (H). tau .10 is uniform (U, Hind > .8).
+- Q2: centring at x = 4.0 (well inside the window, x* = 1.5 at tau ratio .4) is healthy in both seeds.
+- Q3: centring at x = 1.25 (< x*) is not healthy in seed 1, as in seed 0 (which was P).
+- DECISION 2026-12-09 (user): target venue is IJCAI 2027. Remaining plan:
+  - B12: B9 seeds, running on Colab.
+  - B13: seeds for A3 (CIFAR KB break point) and A4 (the single-seed ImageNet-100 cells).
+  - B14: bigger model. ViT-B on ImageNet-100 at 96 px, 16x batch, the existing EMA rule vs our m^kappa rule,
+    2 seeds each; optionally one Sinkhorn-Knopp run at tau .04.
+- DECISION 2026-12-09 (user): dropped the ICLR 2027 / OpenReview concurrent-work sweep (concurrent work does not count against novelty).
+- B12 launch log (Colab, API-created T4 runtimes). Every attempt was LOST to the runtime disappearing; no B12 run has
+  completed.
+  - Attempt 1 (18:52 UTC): runtime deleted at the user's request to try G4.
+  - Attempt 2 (19:02): runtime vanished between 19:18 and 19:41 (nohup background job).
+  - Attempt 3 (19:44): main kernel kept busy by a keep-alive loop. Alive at 21:12 with M_C_x4.0 at ep 8/10; gone
+    (NOT_FOUND) by 21:33.
+  - Partial observation, NOT scored (M_C_x4.0 seed 0, epochs 1-8): healthy throughout (top <= .06; nproto 118 ->
+    495). For contrast, B9 M_C_x1.25 seed 0 at ep 6 had nproto 90 and top .08.
+  - G4, L4 and A100 creation failed (no capacity) at every try, 18:5x-21:12 UTC.
+- B12 run 1 of 6 DONE (user's Colab runtime, 07:26-09:05 UTC 2026-12-10): M_C_x4.0, seed 0.
+  - Final: nproto 504, max top .06 (ep 1), min Hind .12, kNN .067, linear .143.
+  - Label H against B8's N0 of 243. It is also the missing own-backbone reference for B9's M_C_x1.25:
+    0.4 x 504 = 202 > 105, so M_C_x1.25 stays P.
+  - Q2 seed 0 HOLDS.
+  - Caveat for the paper: at 10 epochs on ImageNet-100, accuracy barely separates healthy from partial centring
+    (kNN .067 vs .062; linear .143 vs .129). The m-beta verdict rests on prototype usage (504 vs 105), not accuracy.
+    Longer runs, or the catastrophic batch-scaling contrast, are needed for an accuracy-level demonstration at this
+    scale.
+- B12 attempt 4 (user's UI runtime): runtime gone (NOT_FOUND, list_runtimes empty) between 09:13 and 09:34 UTC 2026-12-10, after ~1h50m, during run 2 (M_C_x1.25_seed1). Run 1 (M_C_x4.0) is saved in colab_b12_results.jsonl. Remaining 5 runs not done.
+- B12 attempt 5 (user's UI runtime, relaunched 09:45 UTC): runtime gone (NOT_FOUND, list_runtimes empty) between 10:30 and 10:51 UTC 2026-12-10, during M_C_x1.25_seed1 (ep 4 seen: nproto 57, top .13, tracking seed 0's partial path). Not scored.
+- B12 run 2 DONE (12:42 UTC): M_C_x1.25_seed1: final nproto 95, max top .18, kNN .060, linear .132 -> P (95 < 0.4 x 504 = 202). Q3 HOLDS (replicates seed 0: 105, P).
+- B12 attempt 6: runtime gone between 12:46 and 13:07 UTC 2026-12-10, during M_C_x4.0_seed1 (ep1 seen). Done so far: M_C_x4.0 (s0), M_C_x1.25_seed1. Remaining 4: M_C_x4.0_seed1, M_SK_t0.10_seed1, M_SK_t0.04_seed1, M_SK_t0.07_seed1.
+- B12 attempt 7: runtime gone between 13:57 and 14:18 UTC 2026-12-10, during M_C_x4.0_seed1 (ep 4 seen: nproto 462, top .02, tracking seed 0). Remaining 4 runs unchanged.
+- B12 run 3 DONE (18:02 UTC): M_C_x4.0_seed1: final nproto 520, max top .11, kNN .069, linear .145 -> H (520 >= 202). Q2 HOLDS 2/2 (seed 0: 504 H). Centring on ModernViT/IN100: x=4.0 healthy 2/2 (504, 520), x=1.25 partial 2/2 (105, 95).
+- B12 run 4 DONE (19:56 UTC): M_SK_t0.10_seed1: Hind >= .996 every epoch (never escaped uniform), kNN .019, linear .035 -> U. Q1 (tau .10 part) HOLDS 2/2 (seed 0: Hind 1.00, kNN .020).
+- B12 run 5 DONE (~22:00 UTC): M_SK_t0.04_seed1: nproto 1551, max top .02, min Hind .41, kNN .080, linear .157 -> H. Q1 (tau .04) HOLDS 2/2 (seed 0: 1534, kNN .080, lin .152). Best ImageNet-100 accuracy of the batch, as in B9.
+
+### B12 results: COMPLETE (Colab T4, user runtime; 6/6 runs over five launches on 2026-12-10, the last at 16:26-23:58 UTC;
+logs colab_b12_progress.txt, records colab_b12_results.jsonl). Every pre-registered prediction HOLDS, 6/6.
+ImageNet-100 at 96 px, ModernViT-S/12, beta .996, 10 ep. Seed 0 of each B9 config is listed for comparison.
+| config                    | seed | max top | min Hind | final nproto | kNN  | linear (50k) | label | B9 seed 0                 |
+|---------------------------|------|---------|----------|--------------|------|--------------|-------|---------------------------|
+| centring x 4.0            | 0    | .06     | .12      | 504          | .067 | .143         | H     | (skipped in B9; run here) |
+| centring x 4.0            | 1    | .11     | .12      | 520          | .069 | .145         | H     |                           |
+| centring x 1.25           | 1    | .18     | .08      | 95           | .060 | .132         | P     | 105, .062 / .129, P       |
+| SK + iBOT + KoLeo tau .10 | 1    | .24     | .996     | 248          | .019 | .035         | U     | 351, .020 / .032, U       |
+| SK + iBOT + KoLeo tau .04 | 1    | .02     | .41      | 1551         | .080 | .157         | H     | 1534, .080 / .152, H      |
+| SK + iBOT + KoLeo tau .07 | 1    | .10     | .79      | 793          | .075 | .142         | H     | 842, .078 / .140, H       |
+- Q1 HOLDS, 3/3 seed-1 SK runs:
+  - tau .04 is healthy.
+  - tau .07 is healthy and escaped the uniform state on the same schedule as seed 0: Hind below .9 from ep 5,
+    .79 final.
+  - tau .10 stays uniform (Hind >= .996 at every epoch).
+- Q2 HOLDS, 2/2: centring at x = 4.0 is healthy in both seeds (504, 520 prototypes). This is also the B9
+  same-backbone reference: 0.4 x 504 = 202.
+- Q3 HOLDS: centring at x = 1.25 is P in seed 1 (95 < 202), as in seed 0 (105).
+- Seed agreement is tight. Epoch-by-epoch, the seed-1 runs track seed 0 within a few percent (e.g. tau .07:
+  Hind .96/.96 at ep 2, 380 vs 387 prototypes at ep 6).
+- Reading: on the modern ViT with the DINOv2-style recipe, both claims replicate across seeds. The m-beta boundary
+  (x = 4.0 healthy, x = 1.25 partial) holds for centring. With SK, the loop is gone but the temperature threshold
+  (.10 uniform) remains.
+- Same caveat as before: at 10 epochs, accuracy separates collapsed from healthy runs (.02 vs .07-.08) but only weakly
+  separates partial from healthy centring (.060-.062 vs .067-.069). The m-beta verdict rests on prototype usage.
+
+## B13: seed replicates of B8 (ImageNet-100) and the B7 batch-scaling break point (Colab T4, one GPU, sequential).
+PRE-REGISTERED 2026-12-11, before launch. Script colab_dino_b13.py: the B9/B12 worker unchanged; configs as in B8
+(ImageNet-100, torchvision ViT-S/12 at 96 px, K 4096, beta .996, 10 ep) and B7 (CIFAR-10, ResNet-18, 100-ep DINO recipe:
+tau 0.04 -> 0.07 over 30 ep, cosine beta, 6 local crops, base batch 64 scaled by kappa, beta = .996^kappa,
+lr x sqrt(bs/256), micro 512).
+Runs, in order:
+- seed 1 of I_PD_x4.0, I_PD_x0.75, I_PD_x2.5, I_t0.06_x2.5, I_t0.06_x0.4, I_t0.06_x0.85;
+- KB16_emarule_m0.9_seed1, KB16_ours_m0.9pow16 (seed 0; ours at 16x has never been run), KB8_emarule_m0.9_seed1.
+
+Predictions:
+- J1 (ImageNet-100, the B8 labels replicate in seed 1). Label rule as in B8: H needs nproto >= 0.4 x the reference
+  run's nproto, with the reference being the seed-1 run at the largest x for that tau_t.
+  - tau .04 (x* 1.5): x .75 P; x 2.5 H; x 4.0 H (reference).
+  - tau .06 (x* .67): x .4 P; x .85 H; x 2.5 H (reference).
+- J2 (break point, seed 1): KB16 under the existing EMA rule collapses at onset (max top >= .4 within ep 1-5), as seed 0
+  did (top .62/.63/.48 at ep 1-3). KB8 under the existing rule does not (max top < .4 in ep 1-5), and ends healthy with
+  kNN >= .75.
+- J3 (our rule at 16x): KB16 with m = .9^16 (x ~ 13 >> x*) does not collapse at onset (max top < .4 in ep 1-5), and
+  ends healthy with kNN >= .75.
+- B13 run 1 DONE (~08:25 UTC): I_PD_x4.0_seed1: nproto 575, max top .11, kNN .064, linear .136 -> H (tau .04 reference; N0 = 0.4 x 575 = 230). Seed 0: 608, kNN .067.
+- B13: user runtime gone between 09:20 and 09:46 UTC 2026-12-11, during I_PD_x0.75_seed1 (ep 7 seen: nproto 4-11 at ep 1-7, top .28-.68; clearly P, not scored). Done: I_PD_x4.0_seed1. Remaining 8 runs.
+- B13 attempt log: runtime lost between 12:40 and 13:03 UTC Dec 11 during I_PD_x0.75_seed1 (last seen ep5, nproto 5, top .57). Not scored; rerun on relaunch. Remaining: all 8 configs of the 11:55 launch.
+- B13 relaunched 13:37 UTC Dec 11 with the same 8 configs (x0.75 seed1 rerun first).
+- B13 result: I_PD_x0.75_seed1 = P (final nproto 5 < 92 = 0.4*230; max top .68 < .9; Hind .05). kNN .037 / lin .094 (vs x4.0 seed1 .064/.136). J1 (tau .04, x .75 -> P) HOLDS. Seed 0 (B8): 16, P.
+- B13 result: I_PD_x2.5_seed1 = H (nproto 467 >= 92; max top .15). kNN .064 / lin .135. J1 (tau .04, x 2.5 -> H) HOLDS. Seed 0 (B8): 479, H. tau .04 cells of J1 complete: 3/3.
+
+## TPU-P1 (pre-registered 2026-12-11 ~17:25 UTC, before launch): TorchTPU parity test on Kaggle TPU v5e-8
+Goal: decide whether TPU runs can stand in for T4 runs (B14 onward), and at which training matmul precision.
+Code: dino/tpu_worker.py (port of the B13 worker) + dino/kaggle_tpu_p1.py (session launcher; built by build_tpu.py).
+CPU-verified equal to the GPU worker (dino/tpu_tests.py, all pass): crop/flip resampler vs affine_grid+grid_sample
+<= 1.2e-5; AdamWT vs torch.optim.AdamW 1e-7 over 40 steps with changing lr/wd; vendored torchvision ViT and the whole Net
+give bit-identical initial weights to the GPU worker for seeds 0 and 1; log-domain float32 Sinkhorn vs float64 1e-6.
+Session: install TorchTPU (venv), probe ops/precision, test one-process-per-chip mechanisms (TPU_VISIBLE_DEVICES, libtpu
+bounds vars, torchrun), benchmark strict vs defer-and-fuse eager at medium/high precision for ViT-S and ViT-B (40 steps),
+pick the faster mode per precision (ViT-S), then the parity runs, one per chip.
+Parity runs: ImageNet-100, torchvision ViT-S/12 96 px, tau_t .04, tau_s .1, beta .996, 10 ep, BS 256 (2 x 128 micro),
+centring, x = 2.5 and 0.75, seeds 0 and 1, training precision medium (1-pass bf16, fp32 accumulation) and high (3-pass);
+all evaluation forwards at highest precision (the GPU runs trained in fp16 autocast and evaluated in fp32).
+GPU references (T4): x2.5 s0 479 H kNN .064 lin .139; x2.5 s1 467 H .064 .135; x0.75 s0 16 P .045; x0.75 s1 5 P .037 .094.
+Pass rule, per precision (all 4 runs): label (D top>=.9; U Hind>.8; H nproto>=92; else P) equals the GPU label; and for the
+x2.5 (H) cells nproto in [284, 662] (0.6-1.4 x the GPU mean 473) and kNN >= .050.
+Decision: TPU science runs use medium if it passes; else high if it passes; else TPU results are not used.
+Expectation stated up front: same initial weights per seed, but different augmentation RNG streams and numerics, so per-epoch
+trajectories will not match; the test is at the level of labels and end metrics. Kaggle TPU quota: 20 h, 0 used, resets
+2026-12-12 00:00 UTC.
+- TPU-P1 AMENDMENT (2026-12-11 ~17:50 UTC, before launch; user: "whatever you feel is best" on the TPU recipe questions):
+  * one independent run per chip (no DDP/FSDP: runs are small and batch size is an experimental variable; DDP at BS 256 would
+    need a cross-chip all-reduce of the centring statistics to stay equivalent; DDP reserved for batches with fewer runs than chips).
+  * execution modes benchmarked (ViT-S, 40 steps): strict eager, defer-and-fuse, torch.compile(backend="tpu", dynamic=False) on the
+    training forwards, compile + defer-and-fuse; fastest working mode per arm. No .item() inside a step (loss/NaN read per epoch).
+  * evaluation: fixed chunk shapes; a partial last chunk is padded (outputs discarded), never dropped.
+  * precision ARMS replace the medium/high pair. Round a (8 chips): 'medium' (fp32 model, 1-pass bf16 matmuls, fp32 outputs) and
+    'bf16' (backbone under bf16 autocast; DINO head = projection MLP + prototype logits kept fp32, because logits are divided by
+    tau_t .04, which multiplies rounding error ~25x, and bf16 rounds ~8x more coarsely than the GPU runs' fp16). Round b: 'high'
+    (3-pass) only if neither round-a arm passes and time allows.
+  * same pass rule per arm (all 4 cells: GPU label; H cells nproto in [284, 662] and kNN >= .050).
+  * decision: among passing arms, the one with the shorter median epoch time (epochs 2-10) is used for TPU science runs; none
+    passing -> TPU results are not used. After parity, if time allows: ViT-B timing (informational, for B14 planning).
+- TPU-P1 launched 17:54 UTC Dec 11 on Kaggle TPU v5e-8 (kernel dino-tpu-p1 v1; script md5 840968de...). Local CPU rehearsals of the full session flow passed (both arms, eager + torch.compile; compile == eager numerically; bf16 arm differs from medium as expected).
+- B13 result: I_t0.06_x2.5_seed1 = H (tau .06 reference: nproto 779; seed 0 758; H cut-off for tau .06 cells = 0.4*779 = 312). kNN .064 / lin .136. Reference cell as pre-registered.
+- TPU-P1: first launch (kernel dino-tpu-p1) sat QUEUED 17:54-18:44 UTC and was cancelled by the user; relaunched unchanged (same script, md5 840968de...) as kernel dino-tpu-p1b at 18:44 UTC.
+- B13 result: I_t0.06_x0.4_seed1 = P (nproto 95 < 312; max top .34; Hind .24). kNN .055 / lin .126 (vs tau .06 reference .064/.136). J1 (tau .06 x .4 -> P) HOLDS. Seed 0 (B8): 84, P.
+- TPU-P1 moved to Colab at the user's request (21:00 UTC Dec 11): v6e-1 unavailable ('service unavailable'), got a v5e-1 TPU runtime (1 chip, 24 vCPU, 47 GB). Script md5 bda30112... (single-chip path: both arms run sequentially; CPU-rehearsed). TorchTPU 0.3.0 + torch 2.15.0+cpu + libtpu 0.0.54 installed in a venv; device detected (n=1). Kaggle kernel dino-tpu-p1b still queued.
+- Kaggle kernel dino-tpu-p1b stopped by the user (~21:10 UTC); TPU-P1 runs only on the Colab v5e-1.
+- B13 result: I_t0.06_x0.85_seed1 = H (nproto 677 >= 312; max top .24). kNN .063 / lin .136. J1 (tau .06 x .85 -> H) HOLDS. Seed 0 (B8): 619, H.
+  => J1 COMPLETE: all 6 ImageNet-100 cells replicate their B8 seed-0 labels on seed 1 (tau .04: x .75 P, x 2.5 H, x 4.0 H; tau .06: x .4 P, x .85 H, x 2.5 H).
+- B13 KB16_emarule_m0.9_seed1 (in progress): epoch 1 max top .80 (>= .4) -> onset collapse as J2 predicts (final label pending, ~65 s/epoch, 100 ep).
+- TPU-P1 (Colab v5e-1): bench -> defer-and-fuse fastest for both arms (191/199 ms/step; compile 253/229). First parity run TPU_medium x2.5 s0: nproto 466 (GPU 479), top .01, kNN .062 (.064), lin .136 (.139), gamma 3.03 (3.04), final loss 2.950 (2.966); H label matches; 18.6 min/run vs ~85 min on T4.
+- TPU-P1: the API-created Colab v5e-1 runtime disappeared between 21:28 and 21:54 UTC (NOT_FOUND), during parity run 2 (medium x2.5 s1). Run 1 result kept only as its DONE line (tpu_p1_colab/progress.txt). Needs a relaunch.
+- B13 result: KB16_emarule_m0.9_seed1: onset collapse (max top ep1-5 .80 >= .4), then recovered; final nproto 692, kNN .831, lin .854.
+- B13 result: KB8_emarule_m0.9_seed1: no onset collapse (max top ep1-5 .35 < .4); kNN .859 >= .75, lin .881. => J2 HOLDS (break point between 8x and 16x replicates on seed 1).
+- B13 result: KB16_ours_m0.9pow16 (our m^kappa rule at 16x, first test): no onset collapse (max top ep1-5 .34 < .4); kNN .849 >= .75, lin .875; final nproto 920 (vs 692 for the EMA rule at 16x). => J3 HOLDS.
+- B13 COMPLETE (finished overnight Dec 11-12, all 9 runs on one Colab T4 session after the 11:55 relaunch... final relaunch 13:37 UTC): J1 6/6, J2 holds, J3 holds.
+- TPU-P1 medium arm (Colab v5e-1, defer mode): 4/4 labels match GPU: x2.5 s0 H 466 (GPU 479), x2.5 s1 H 449 (467), x0.75 s0 P 13 (16), x0.75 s1 P 22 (5); kNN .062/.062/.042/.047 vs GPU .064/.064/.045/.037; H-cell nproto within [284,662], kNN >= .05 -> medium arm PASSES the pre-registered rule. ~17 min/run vs ~85 min on T4. bf16 arm running.
+
+## B15 (pre-registered 2026-12-12 ~09:05 UTC, before launch): Kaggle 2xT4 — J3 second seed + SK temperature threshold
+Script dino/kaggle_dino_b15.py (batch-13 worker unchanged; Kaggle paths; configs below). GPU0: KB16_ours seed 1 then SK .085 seed 1;
+GPU1: SK .085 seed 0. ~4 h.
+- J3b (our m^kappa rule at 16x, CIFAR-10 r18 100-ep recipe, seed 1): no onset collapse (max top < .4 in epochs 1-5) and final
+  kNN >= .75. (Seed 0, B13: max top .34, kNN .849.)
+- S1 (Sinkhorn-Knopp + iBOT + KoLeo, modern ViT-S/12, ImageNet-100 96 px, 10 ep, tau_s .1, tau_t .085, seeds 0 and 1):
+  Theorem A: the uniform state is escaped iff tau_t < rho_max * tau_s. Measured rho_init,z = .773-.777 (B9/B12, same model and
+  data) -> threshold tau_t* ~ .0775. Observed so far: .07 escapes (both seeds, Hind < .9 from ep 5), .10 stays uniform (both
+  seeds). PREDICTION for .085 (> .0775): stays uniform in both seeds = label U (Hind > .8 at every epoch, incl. ep 10).
+  Disconfirming: either seed escapes (Hind < .8 at any epoch). Note: rho grows when features learn (A3), which could in
+  principle let a run escape late; if it happens it is reported as a miss of the threshold prediction.
+- B15 launched 09:17 UTC Dec 12 on Kaggle (kernel dino-b15 v1, NvidiaTeslaT4 x2).
+- TPU-P1 RESULT (Colab v5e-1, session 07:00-09:33 UTC Dec 12; summary in dino/tpu_p1_colab/): BOTH ARMS PASS the pre-registered rule.
+  medium: 4/4 labels (H 466, H 449, P 13, P 22; GPU H 479, H 467, P 16, P 5), H-cell kNN .062/.062 (GPU .064/.064);
+  bf16: 4/4 labels (H 457, H 458, P 10, P 15), H-cell kNN .064/.062. DECISION (faster median epoch, ViT-S): medium (94 s vs 105 s).
+  TPU science runs use the medium arm, defer-and-fuse mode. ~16-18 min per 10-epoch ImageNet-100 ViT-S run (T4: ~85 min).
+  Runs are bit-reproducible across sessions (x2.5 s0 identical in the lost and the relaunched session).
+  ViT-B/12 timing: medium 462 ms/step (228 s/epoch), bf16 358 ms/step (177 s/epoch) -> bf16 is 22% faster on ViT-B (not
+  pre-registered as a decision input; parity was established on ViT-S).
+  Note: torch.tpu.precision('highest') raised (expects a PrecisionConfig enum); the worker fell back to the global precision
+  switch for evaluation (works: relerr 1e-7 at highest). Fix for later sessions: pass torch.tpu.PrecisionConfig.HIGHEST.
+
+## B14 (pre-registered 2026-12-12 ~10:20 UTC, before launch; user: "go ahead with batch 14 on tpu, 30 epochs"): ViT-B batch scaling
+Hardware/code: Colab v5e-1 TPU, TorchTPU worker validated in TPU-P1 (medium arm, defer-and-fuse), plus one change: a device sync
+after every micro-batch (SYNC_MICRO=1) so the 32 accumulated micro-batches of a 4096 batch are not traced as one giant graph
+(numerics unchanged: gradients accumulate in .grad exactly as before).
+Setup: ImageNet-100 96 px, torchvision ViT-B/12 (86M), DINO head K 4096, tau_t .04 (constant), tau_s .1, centring, smin .4,
+30 epochs, batch 4096 = 16x the base 256 (32 micro-batches of 128), LR 5e-4 x sqrt(16) = 2e-3 with 2-epoch warm-up,
+base (1x) setting beta .996, m .99 (x = 2.5, healthy at 1x for ViT-S on both seeds).
+Arms at 16x (seeds 0 and 1 each; order: ours s0, EMA s0, ours s1, EMA s1):
+- EMA rule (beta -> beta^16 = .93788, m fixed .99): x = .01/.06212 = 0.16 << x* = 1.5.
+- ours (beta -> beta^16 and m -> m^16 = .85146): x = .14854/.06212 = 2.39 > x*.
+Predictions (J4), per seed:
+- P1 onset: EMA rule collapses at onset (max top >= .4 in epochs 1-5); ours does not (max top < .4 in epochs 1-5).
+- P2 final label (cut-off 92 prototypes = the ViT-S tau .04 cut-off; no 1x ViT-B reference exists): EMA rule not H; ours H.
+- P3 final kNN: ours > EMA rule.
+J4 holds if P1 and P2 hold in both seeds; P3 is reported alongside. ~2.1 h per run, ~8.5 h total.
+- B14 launched 10:20 UTC Dec 12 on the Colab v5e-1 (worker = TPU-P1 worker + SYNC_MICRO; configs /content/b14/configs.json; order ours s0, EMA s0, ours s1, EMA s1).
+- B14 interim (10:52 UTC): epoch time 223 s (as benchmarked). ours_s0 epoch-1 top = .47, i.e. ABOVE the pre-registered P1 bound (< .4 in ep 1-5) for our rule; below .4 from ep 2 on (.36,.36,.25,.23). Recorded as a P1 miss for ours_s0 pending final scoring; no threshold change.
+- B15: first launch (dino-b15, 09:17) sat queued ~2.7 h, cancelled by the user; relaunched unchanged (md5 955ab642...) as dino-b15b at 12:01 UTC.
+- B14 run 1 DONE: B14_vitb16x_ours_s0 (ViT-B, 16x, our rule, x=2.39): final nproto 202 (cut-off 92) -> H; P2 (ours H) HOLDS for s0. Onset max top .47 (ep1) -> P1-ours MISS (pre-registered < .4), below .4 from ep2. kNN .040 / lin .075 (low: ~900 steps of ViT-B at bs 4096; slow recovery, nproto 8->28 by ep8, >92 from ep20).
+- B14 run 2 onset: B14_vitb16x_ema_s0 (x=0.16): top .97/.98/1.00 in ep1-3, nproto 1-2, Hind ~0 -> dominant collapse at onset; P1-EMA (>= .4) HOLDS by a wide margin. Contrast with ours (.47 peak, then recovery) is large.
+- DECISION 2026-12-12 (user): B14 ViT-B is reported as a stability result (onset collapse vs none, final label); accuracies reported plainly, not claimed as a performance result.
+
+## B14b pre-registration (2026-12-12 ~12:45 UTC, before launch): ViT-B 1x small-batch reference
+Purpose: separate the large-batch cost (16x fewer optimizer steps at equal epochs) from any effect of the scaling rule.
+Config B14_vitb1x_s0: as B14 but bs 256 (2 micro-batches of 128), m .99, beta .996 (x = 2.5, the base setting both
+16x rules start from), lr_mult 1.0, 30 epochs (same epochs => same compute as each B14 run), tau_t .04, seed 0. Same
+TPU, precision (medium) and mode (defer, SYNC_MICRO=1). Queued after the four B14 runs.
+- R1: final label H (cut-off 92).
+- R2: final kNN > B14_vitb16x_ours_s0 (.040), i.e. there is a large-batch cost at equal epochs. Its size is reported,
+  not predicted. (If R2 fails, the low 16x accuracy is not a large-batch cost and needs another explanation.)
+- B15: second launch (dino-b15b, 12:01) sat queued ~1.3 h, cancelled by the user; relaunched unchanged as dino-b15c at 13:22 UTC.
+- B14 run 2 DONE: B14_vitb16x_ema_s0 (existing rule, x=0.16): dominant collapse from ep1 to ep30 (nproto 1, top 1.00 every
+  epoch from ep3) -> label D. P1-EMA HOLDS; P2-EMA (not H) HOLDS. kNN .027 / lin .055 (chance .01).
+  Seed-0 pair: ours H (202 protos, kNN .040, lin .075, rho_end_z .897, gamma_dims 1452) vs EMA D (1 proto, kNN .027,
+  lin .055, rho_end_z .351, gamma_dims 83). P3 (kNN ours > EMA) HOLDS, but the kNN gap is small (+1.3 pts) because
+  both are low at ~900 steps; the representation measures separate them far more (rho_z .90 vs .35).
+- B14 run 3 onset: B14_vitb16x_ours_s1: top .44/.58/.78/.30/.31 in ep1-5 -> P1-ours MISSES again, more clearly than s0
+  (peak .78; partial, not dominant: < .9), falling below .4 from ep4. Pattern so far at ViT-B 16x: our rule shows a
+  transient onset partial collapse (ep1-3) and recovers; the existing rule locks into dominant collapse and never
+  leaves. The pre-registered "< .4 at onset" threshold for our rule does not hold at ViT-B.
+- DECISION 2026-12-12 (user): claim narrowed to 'our rule prevents persistent/dominant collapse; brief partial onset dips can occur at large scale (CIFAR 32x s1, ViT-B 16x)'. Pre-registered P1-ours misses reported as misses. Warm-up ablation deferred until ours_s1's final label.
+
+## CHECKER vs SIMPLE RULES (post hoc, not pre-registered; 2026-12-12; simple_rules.py -> simple_rules_out.txt)
+Same 148 logged m-beta runs as validate_checker.py (logs R..B8; B9-B14 not included). Outcome = final healthy label.
+| rule                                        | all (148) | in scope (138) | near boundary (67) | tau_t != .04 (42) |
+|---------------------------------------------|-----------|----------------|--------------------|-------------------|
+| majority class                              | .55       | .55            | .57                | .57               |
+| DINO default centre momentum (m <= .9)      | .51       | .47            | .57                | .43               |
+| "centre faster than teacher" (x > 1)        | .70       | .70            | .39                | .69               |
+| best fitted threshold on m (LOO)            | .76       | .78            | .40                | .86               |
+| best fitted threshold on beta (LOO)         | .55       | .55            | .52                | .57               |
+| best fitted threshold on x, no temps (LOO)  | .84       | .86            | .73                | .81               |
+| checker core verdict x > x* (no fitting)    | .96       | .98            | .96                | .98               |
+- The parameter-free verdict beats every simple rule, including thresholds fitted to these very runs. The gap is
+  largest near the boundary (.96 vs <= .73) and on the tau_t != .04 runs, where x* moves with the temperature
+  (.98 vs .81 for a fitted x threshold): the temperature term in x* is doing real work.
+- Caveat: the fitted x threshold lands on 1.5, which IS x* at tau_t .04 (most runs), so on tau .04 data "fit a
+  threshold on x" partly rediscovers the formula. Not a held-out test set: the formula has no fitted parameters, but
+  these runs informed the checker's empirical bands. Batches 12-14 are the out-of-sample confirmation.
+- B14 run 3 interim (15:19): ours_s1 stuck in PARTIAL collapse ep4-18 (nproto 7-13, top .19-.48, Hind .54-.77, loss ~6 vs s0 ~4); s0 had 72 protos by ep18. P2-ours (final H) at risk for s1.
+- B14 run 3 interim (15:53): ours_s1 ep19-27 nproto 8-30, Hind rising .59 -> .79-.83, loss rising 6.2 -> 7.2-7.4: drifting toward high-entropy (near-uniform) teacher outputs rather than recovering. Final label likely P or U (U if Hind > .8 at ep30).
+
+## B14c pre-registration (2026-12-12 ~16:10 UTC, before launch): ViT-B 16x from DINO's DEFAULT centre momentum
+Motivation: B14 started from m .99 (x 2.5, near the boundary); our rule at 16x then has only x/x* 1.59 and the checker
+(consulted only after launch, my mistake) calls it "STABLE (near boundary: seed-dependent)" - consistent with ours_s0 H,
+ours_s1 stuck partial. B14c tests the setting people actually use: DINO's default m .9, beta .996 (x 25), scaled 16x.
+Same model/data/recipe as B14 (ViT-B/12, IN-100 96px, bs 4096, lr_mult 4, 30 ep, tau_t .04, seed 0, TPU medium/defer).
+Queued after B14b in the same worker session.
+| run                         | m       | beta      | x     | x/x* | checker verdict (run before launch)             |
+|-----------------------------|---------|-----------|-------|------|-------------------------------------------------|
+| B14c_vitb16x_dinodef_ours_s0| .185302 | .93788462 | 13.12 | 8.74 | STABLE                                          |
+| B14c_vitb16x_dinodef_ema_s0 | .9      | .93788462 | 1.61  | 1.07 | AT RISK (fast teacher: boundary stricter than x*)|
+Predictions (from the checker's verdicts):
+- C1: ours final label H (cut-off 92), and no dominant collapse (top < .9 every epoch).
+- C2: EMA rule NOT cleanly healthy: either final label not H, or a collapse episode (top >= .4 in some epoch 1-10).
+  Weaker than B14's EMA prediction by design (AT RISK, cf. CIFAR KB16 under the EMA rule: partial 12 ep, recovered).
+- C3: final kNN ours >= EMA. (Reported; low-confidence.)
+- B14 run 3 DONE: B14_vitb16x_ours_s1: final nproto 29 (cut-off 92), top .34, Hind .78 (< .8) -> label P. P2-ours MISSES for
+  s1 (and P1-ours missed on both seeds). Never dominant (max top .78 < .9) but never recovered; late epochs drifted toward
+  high entropy (Hind .73-.83, loss ~7). kNN .022 / lin .042 - BELOW ema_s0 (.027/.055): on seed 1 our rule's stuck-partial
+  run is no better than the existing rule's dominant collapse on accuracy. rho_end_z .71 (vs ours_s0 .90, ema_s0 .35).
+  Checker (consulted after launch): "STABLE (near boundary: slow convergence, seed-dependent)" - consistent with s0 H / s1 P,
+  but NOT a pre-registered prediction. B14 J4 tally so far: P1 EMA holds (s0, s1 onset), P1 ours misses (s0, s1); P2 EMA
+  holds (s0), P2 ours holds s0 / misses s1; P3 holds s0 (small gap); s1 pending ema_s1.
+- B14 run 4 onset: ema_s1 top 1.00 ep1-3, nproto 1 -> dominant collapse at onset (P1-EMA holds).
+
+### B15 results (dino-b15c, Kaggle 2xT4; queued twice (b15, b15b cancelled by the user), ran ~13:30-17:35 UTC Dec 12;
+3/3 runs finished, 0 FAILED; log kaggle_b15_stdout.txt; results.jsonl not downloadable (kaggleusercontent host blocked),
+scored from the log)
+| run                        | max top ep1-5 | min Hind | final nproto (top) | kNN  | linear | rho_end_z |
+|----------------------------|---------------|----------|--------------------|------|--------|-----------|
+| KB16_ours_m0.9pow16_seed1  | .29           | .30      | 848 (.02)          | .853 | .878   | .979      |
+| M_SK_t0.085 (seed 0)       | .15           | .98      | 49 (.18), 10 ep    | .050 | .079   | .922      |
+| M_SK_t0.085_seed1          | .25           | .98      | 41 (.36), 10 ep    | .045 | .087   | .922      |
+- J3b HOLDS: our rule at 16x (CIFAR, ResNet-18) seed 1: no onset collapse (peak .29 < .4), kNN .853 >= .75. With seed 0
+  (peak .34, kNN .849): 2/2 seeds clean at 16x on CIFAR. (Existing rule at 16x: onset collapse on both seeds, kNN .810/.831.)
+- S1 HOLDS: SK at tau_t .085 stays uniform on both seeds (Hind >= .98 every epoch, never escapes), as Theorem A predicts
+  (threshold rho_z x tau_s ~ .0775 < .085). With B9/B12 (.07 healthy, .10 uniform, 2 seeds each) the SK escape threshold
+  lies in (.07, .085], consistent with the predicted ~.0775.
+- Note: in the stuck-uniform SK runs nproto falls (257 -> 41-49) and top rises (.05 -> .18-.36) while Hind stays ~.98:
+  argmax-based usage is noisy when outputs are near-uniform; Hind is the reliable coordinate here.
+- B14 run 4 DONE: B14_vitb16x_ema_s1: dominant collapse every epoch (1 proto, top 1.00) -> label D. kNN .037 / lin .070,
+  rho_end_z .52, gamma_dims 6.
+- B14 FINAL J4 TALLY (ViT-B, IN-100, 16x, base m .99 / x 2.5):
+  - P1 onset: EMA >= .4 HOLDS 2/2 (top 1.00 from ep1 on both). Ours < .4 MISSES 2/2 (peaks .47, .78; never >= .9).
+  - P2 final: EMA not H HOLDS 2/2 (D, D). Ours H 1/2 (s0 H 202; s1 P 29).
+  - P3 kNN ours > EMA: s0 HOLDS (.040 vs .027); s1 MISSES (.022 vs .037; linear .042 vs .070).
+  - Reading: the existing rule fails identically on both seeds (dominant collapse of the head from ep1). Our rule never
+    enters dominant collapse but at this thin margin (x/x* 1.59, beta .938, outside the beta >= .97 scope) it is
+    seed-dependent. kNN/linear on BACKBONE features do not separate head collapse well at ~900 steps: ema_s1's backbone
+    keeps rho_end_bb .92 although its head uses 1 prototype. Head-level measures (nproto, rho_end_z, gamma_dims) separate
+    the rules; accuracy does not, on seed 1.
+- B14b started automatically after ema_s1 (~18:05 UTC). 1x reference: 236 s/epoch; ep4 nproto 388, top .03 (healthy track).
+
+## B16 pre-registration (2026-12-12 ~19:15 UTC, before launch): 30-epoch ImageNet-100 runs (ViT-S), Colab v5e-1 TPU
+Answers "10 epochs is short". Same configs as the 10-epoch cells, only epochs 10 -> 30; same TPU settings as the
+parity-validated runs (medium precision, defer mode). Queued to start automatically after the B14b/B14c worker
+(~00:10 UTC Dec 13); shortest first.
+| run                 | config                                                          | 10-ep reference (seed 0)           |
+|---------------------|-----------------------------------------------------------------|------------------------------------|
+| B16_I_x2.5_30ep     | centring, vits96, tau_t .04, m .99, beta .996 (x 2.5 > x* 1.5)  | H 479 (GPU), 466 (TPU); kNN .064/.062 |
+| B16_I_x0.75_30ep    | centring, vits96, tau_t .04, m .997, beta .996 (x .75 < x* 1.5) | P 16 (GPU), 13 (TPU); kNN .037/.042  |
+| B16_SK_t0.04_30ep   | SK + iBOT + KoLeo, vits96m, tau_t .04, m .9, beta .996          | H 1534 (GPU); kNN .080              |
+Predictions:
+- L1: x2.5 ends H, and its kNN exceeds its 10-epoch value (.064).
+- L2: x0.75 does NOT end H. With constant beta and tau_t, x stays at .75 < x* for the whole run, so the theory gives no
+  stability crossover: longer training should not rescue it.
+- L3: SK tau .04 ends H, and its kNN exceeds its 10-epoch value (.080).
+- L4 (reported): kNN gap x2.5 - x0.75 at 30 ep is at least the 10-ep gap (.027).
+Caveat: SK+iBOT has not been parity-tested on the TPU (parity covered centring only); L3 is reported with that flag.
+- B14b DONE: B14_vitb1x_s0 (ViT-B 1x reference, bs 256, 30 ep): H, nproto 471, max top .18, kNN .086 / lin .186,
+  rho_end_z .97. R1 HOLDS (H). R2 HOLDS (.086 > .040).
+  Large-batch cost at equal epochs (30 ep, ~14,800 vs ~900 optimizer steps): kNN .086 (1x) vs .040 (16x ours_s0) vs
+  .027/.037 (16x EMA rule); linear .186 vs .075 vs .055/.070. The 16x runs lose ~half their kNN and ~60% of linear
+  accuracy to the step deficit regardless of rule; the rule decides collapse vs no collapse, not this gap.
+- B14c started right after (~20:08). ours ep1: top .18, nproto 29, Hind .91 (no onset dip so far).
+- B14c run 1 DONE: B14c_vitb16x_dinodef_ours_s0 (ViT-B 16x from DINO's default m .9; ours m .185, x 13.1, checker
+  STABLE): H, nproto 310 (cut-off 92), max top .18 over all 30 epochs (no onset dip), kNN .044 / lin .081 (best of
+  all 16x ViT-B runs), rho_end_z .87. C1 HOLDS (H, top < .9 every epoch; in fact < .2).
+- B14c run 2 onset: B14c_vitb16x_dinodef_ema_s0 (existing rule, m .9, x 1.61, checker AT RISK): top .80 at ep1, 1.00 at
+  ep2 (1 proto) -> collapse at onset. C2's onset clause (top >= .4 in some ep 1-10) is already met -> C2 HOLDS.
+  Note: x 1.61 is ABOVE the in-scope x* 1.5, yet it collapses at onset - as the checker's fast-teacher band ("boundary
+  stricter than x*") said, and as CIFAR KB16 under the EMA rule did (collapsed at onset, recovered later).
+- 2026-12-12 23:10 UTC: the Colab v5e-1 runtime is GONE (list_runtimes empty, NOT_FOUND). Lost: B14c_vitb16x_dinodef_ema_s0
+  after ep2 (only ep1-2 saved locally: top .80, 1.00 -> onset collapse; C2 holds on that evidence; C3 (final kNN) NOT
+  available), and B16 (never started). All runtime-side files (venv, data, worker, logs) are lost; everything scored
+  above was saved locally first.
+- 2026-12-13 ~13:08 UTC: new Colab v5e-1 runtime (user-opened). Re-setup from colab_tpu_setup.py (md5 53886720...): same
+  stack (torch 2.15.0+cpu, torch_tpu 0.3.0, libtpu 0.0.54), ImageNet-100 re-prepared (140 s), worker = tpu_worker.py +
+  SYNC_MICRO patch (tpu_worker_sm.py; numerically identical, only adds syncs). One worker, queue in order:
+  B14c_vitb16x_dinodef_ema_s0_r2 (RERUN of the lost run, same config/seed; scored against C2/C3 as pre-registered; its
+  ep1-2 should reproduce top .80/1.00 if runs are bit-reproducible across sessions), then B16 x2.5, x0.75, SK (as
+  pre-registered). Log /content/run2/run2.log, results /content/run2/results_w0.jsonl.
+- Rerun check: B14c ema_s0_r2 ep1-2 reproduce the lost run EXACTLY (loss 5.465/5.974, Hind .89/.62, top .80/1.00): TPU runs are bit-reproducible across sessions/runtimes. ep3-7: nproto 1, top 1.00 (dominant collapse persists).
+- B14c run 2 DONE (rerun): B14c_vitb16x_dinodef_ema_s0_r2 (existing rule, DINO default m .9 scaled 16x, x 1.61, checker
+  AT RISK): dominant collapse from ep2 to ep30 (1 proto, top 1.00; never recovered) -> label D. kNN .018 / lin .033,
+  rho_end_bb .59, rho_end_z .35.
+  B14c SCORE: C1 HOLDS (ours H 310, max top .18). C2 HOLDS (EMA collapsed at onset and ended D). C3 HOLDS (kNN ours .044
+  vs EMA .018; linear .081 vs .033; rho_end_z .87 vs .35; rho_end_bb .88 vs .59). 3/3.
+  Reading: at DINO's own default settings scaled 16x on ViT-B, the existing rule destroys training (dominant collapse for
+  29 of 30 epochs, backbone rank also degrades) while our rule trains cleanly from epoch 1 and keeps ~2.4x the kNN.
+  The existing rule's x 1.61 is above the plain x* 1.5: the plain formula alone called it marginally stable; the
+  checker's fast-teacher band called AT RISK before launch - correct.
+- B16 started ~15:06 (run2 worker): B16_I_x2.5_30ep ~103 s/epoch (ep1 nproto 66, ep2 221).
+
+## B14d pre-registration (2026-12-13 ~15:20 UTC, before launch): seed-1 replicate of B14c (ViT-B 16x, DINO default m .9)
+Same configs as B14c except seed 1. Queued on the Colab v5e-1 after B16 (run3 worker, starts when the run2 worker exits).
+Order: ours first, then EMA. Same TPU settings (medium, defer, SYNC_MICRO=1).
+| run                          | m       | beta      | x     | checker (unchanged) |
+|------------------------------|---------|-----------|-------|---------------------|
+| B14d_vitb16x_dinodef_ours_s1 | .185302 | .93788462 | 13.12 | STABLE              |
+| B14d_vitb16x_dinodef_ema_s1  | .9      | .93788462 | 1.61  | AT RISK             |
+Predictions (same as C1-C3, seed 1): D1 ours H and top < .9 every epoch; D2 EMA not H, or top >= .4 in some ep 1-10;
+D3 kNN ours >= EMA.
+- 2026-12-13 ~15:36 UTC: runtime REPLACED again (fresh machine, uptime 4 min at 15:40). Lost: B16_I_x2.5_30ep in progress (only ep1-2 seen: nproto 66, 221). EMA rerun was already saved. Re-setup + relaunch: B16 (3 runs) then B14d (seed-1 pair), one worker queue.
+- 15:46 UTC: re-setup on the replacement machine (same setup script, md5 53886720...); queue /content/run3 (log run3.log, results results_w0.jsonl): B16 x2.5, x0.75, SK, then B14d ours_s1, ema_s1. Starts automatically when setup prints SETUP DONE.
+- run3 worker started ~15:48; B16_I_x2.5_30ep ep1-2 identical to the lost run2 attempt (bit-reproducible again).
+- DECISION 2026-12-13 (user): the global stability result (Lyapunov function) goes under Future Work, not Limitations. The theory section still states plainly that the m-beta condition is a local (linearised) stability result around the balanced state.
+
+## B17 pre-registration (2026-12-13 ~16:35 UTC, before launch): optimiser robustness, ViT-S 16x DINO-default, Kaggle 2xT4
+Question: is the 16x result an artefact of AdamW + sqrt LR scaling? 2x2 design, ViT-S/12 (vits96), ImageNet-100 96 px,
+bs 4096 (32 micro-batches of 128), lr 5e-4 x 4 = 2e-3 (same for both optimisers), 2-epoch warm-up then constant,
+30 epochs (~900 steps), tau_t .04, beta .996^16 = .93788, seed 0. Script kaggle_dino_b17.py (from the B15 worker).
+LAMB = timm-style (bias-corrected Adam moments, eps 1e-6, decay added to the update, layer-wise trust ratio on decayed
+params only); CPU check vs timm.optim.Lamb: max |diff| 6e-8 after 50 steps.
+| run                     | rule     | m       | x     | opt   | checker |
+|-------------------------|----------|---------|-------|-------|---------|
+| B17_vits16x_ours_adamw  | ours     | .185302 | 13.12 | AdamW | STABLE  |
+| B17_vits16x_ours_lamb   | ours     | .185302 | 13.12 | LAMB  | STABLE  |
+| B17_vits16x_ema_adamw   | existing | .9      | 1.61  | AdamW | AT RISK |
+| B17_vits16x_ema_lamb    | existing | .9      | 1.61  | LAMB  | AT RISK |
+Predictions (the m-beta loop is set by the EMA rates, not the optimiser):
+- O1: both "ours" runs end H (cut-off 92) with top < .9 every epoch.
+- O2: both EMA-rule runs are not cleanly healthy: final label not H, or top >= .4 in some epoch 1-10.
+- O3: within each optimiser, kNN ours >= EMA rule.
+- Reported, not predicted: whether LAMB changes kNN/linear vs AdamW for our rule (large-batch accuracy cost).
+- B16 run 1 DONE: B16_I_x2.5_30ep: H (447 protos, top .01), kNN .090 / lin .187 (10-ep: kNN .062 TPU / .064 GPU, lin ~.135). L1 HOLDS (H and kNN .090 > .064). x0.75 started: ep1-4 nproto 6-8, top .23-.74 (partial track, as at 10 ep).
+- B17: first launch (dino-b17, 16:19) sat queued ~45 min, cancelled by the user; relaunched unchanged (md5 1aeeb26c...) as dino-b17b at 17:05 UTC.
+- B16 run 2 DONE: B16_I_x0.75_30ep: P (42 protos < 92; plateau at 42 from ep25), kNN .061 / lin .133 (10-ep: 13-16
+  protos, kNN .037-.042). L2 HOLDS (not H after 3x longer training: partial collapse persists, as the theory says with
+  x fixed below x*). L4 HOLDS narrowly: kNN gap x2.5 - x0.75 = .090 - .061 = .029 (>= .027; linear gap .187 - .133 = .054).
+  Note: usage grows slowly (8 -> 42) but saturates far below healthy (447).
+- B16 run 3 started: SK+iBOT+KoLeo on the TPU, ~170 s/epoch; ep2 826 protos (healthy track).
+- B16 run 3 DONE: B16_SK_t0.04_30ep (SK + iBOT + KoLeo, modern ViT-S, TPU): H (1519 protos >= 243, top <= .02 all run),
+  kNN .101 / lin .205 (10-ep GPU: 1534 protos, kNN .080, lin .152). L3 HOLDS (flag: first SK+iBOT run on the TPU, no SK
+  parity test; its 30-ep usage matches the 10-ep GPU run closely, 1519 vs 1534).
+- B16 COMPLETE, 4/4 predictions hold: L1 (x2.5 H, kNN .090 > .064), L2 (x0.75 still P at 30 ep: 42 protos),
+  L3 (SK H, kNN .101 > .080), L4 (gap .029 >= .027). Healthy runs keep improving with 3x training; the partial run
+  stays partial; the SK/DINOv2-style recipe is the best of all (kNN .101, lin .205).
+- B14d started ~19:05: ours_s1 ep1 top .24, ep2 .16, 45 protos (no collapse so far).
+- B14d run 1 DONE: B14d_vitb16x_dinodef_ours_s1: H (361 protos), max top .24 (ep1) and <= .16 from ep2, kNN .046 /
+  lin .086, rho_end_z .89 (s0: H 310, max top .18, kNN .044 / lin .081, rho_z .87). D1 HOLDS. Two seeds agree closely.
+- B14d run 2 onset: B14d_vitb16x_dinodef_ema_s1: top 1.00, 1 proto from ep1 (ep1-3) -> collapse at onset; D2 HOLDS.
+- B14d run 2 DONE: B14d_vitb16x_dinodef_ema_s1: dominant collapse in all 30 epochs (1 proto, top 1.00) -> D. kNN .016 /
+  lin .024, rho_end_bb .55, rho_end_z .26. D2 HOLDS; D3 HOLDS (kNN ours .046 vs .016; linear .086 vs .024). B14d 3/3.
+- TWO-SEED SUMMARY, ViT-B 16x from DINO's default m .9 (B14c seed 0 + B14d seed 1; all pre-registered, 6/6 hold):
+  | rule (x)          | seed | label | worst top | protos | kNN  | linear | rho_end_z | rho_end_bb |
+  | ours (13.1)       | 0    | H     | .18       | 310    | .044 | .081   | .87       | .88        |
+  | ours (13.1)       | 1    | H     | .24       | 361    | .046 | .086   | .89       | .90        |
+  | existing (1.61)   | 0    | D     | 1.00      | 1      | .018 | .033   | .35       | .59        |
+  | existing (1.61)   | 1    | D     | 1.00      | 1      | .016 | .024   | .26       | .55        |
+  Checker before launch: ours STABLE, existing AT RISK (x 1.61 > plain x* 1.5, fast-teacher band). Both seeds of the
+  existing rule collapse at onset and never recover; both seeds of ours train cleanly. kNN ratio ~2.6-2.9x.
+- TPU queue run3 finished ~22:58 UTC Dec 13 (TPU idle).
+
+### B17 results (dino-b17b, Kaggle 2xT4, ran ~17:15 Dec 13 - ~02:30 Dec 14; 4/4 runs finished, 0 FAILED; log
+kaggle_b17_stdout.txt; scored from the log)
+| run (ViT-S, 16x, DINO default) | opt   | label | max top (ep1-30) | epochs top>=.9 | final protos (top) | kNN  | linear | rho_end_z | rho_end_bb |
+|--------------------------------|-------|-------|------------------|----------------|--------------------|------|--------|-----------|------------|
+| ours (x 13.1)                  | AdamW | H     | .15              | 0              | 324 (.02)          | .051 | .098   | .93       | .93        |
+| ours (x 13.1)                  | LAMB  | H     | .35 (ep1)        | 0              | 255 (.03)          | .064 | .126   | .95       | .95        |
+| existing (x 1.61)              | AdamW | D     | 1.00             | 26             | 1 (1.00)           | .021 | .038   | .40       | .61        |
+| existing (x 1.61)              | LAMB  | P     | .67              | 0              | 19 (.29)           | .025 | .046   | .92       | .93        |
+- O1 HOLDS: both "ours" runs H, top < .9 every epoch (AdamW peak .15; LAMB peak .35 at ep1 only).
+- O2 HOLDS: both existing-rule runs not H, and both have top >= .4 within ep1-10 (AdamW: dominant collapse in 26/30
+  epochs; LAMB: partial collapse, top .29-.67, 2-26 protos, never recovers to H).
+- O3 HOLDS: kNN ours > existing within each optimiser (AdamW .051 vs .021; LAMB .064 vs .025; linear .098 vs .038,
+  .126 vs .046).
+- Reported (not predicted): LAMB improves our rule's accuracy at 16x (kNN .051 -> .064, +25%; linear .098 -> .126, +29%),
+  i.e. it recovers part of the large-batch cost. LAMB also SOFTENS the existing rule's failure (dominant -> partial
+  collapse; backbone rank kept, rho_bb .93) but does not rescue it (19 protos, kNN .025).
+- Also: the DINO-default 16x result now replicates on a second model size (ViT-S, GPU) besides ViT-B (TPU, 2 seeds).
+
+## CHECKER HELD-OUT SCORE, batches 12-17 (post hoc; heldout_checker.py -> heldout_checker_out.txt; 2026-12-14)
+34 runs not used to build or tune the checker (constants unchanged since 2026-12-08). Outcome = final label H vs not.
+| checker category | healthy | not healthy |
+|------------------|---------|-------------|
+| STABLE           | 17      | 0           |
+| NEAR (uncertain) | 2       | 3           |
+| AT RISK          | 1       | 4           |
+| UNSTABLE         | 0       | 7           |
+- STABLE + UNSTABLE (the confident verdicts): 24/24 correct out of sample.
+- All decisive incl. NEAR-as-healthy: 26/29. Misses: ViT-B 16x thin-margin ours s1 (NEAR -> P; flagged seed-dependent)
+  and SK tau .085 x2 (temperature band "escapes slowly" at ratio .85 -> stayed uniform). NOTE: Theorem A with the
+  measured rho_z (threshold ~.0775) predicted the SK .085 outcome correctly (B15 S1); the checker's fixed empirical band
+  edge (ratio .85) is too lenient there. Not changed post hoc; candidate refinement: use rho_z x tau_s when rho is known.
+- AT RISK: 4/5 not healthy (the 1 healthy is CIFAR 16x EMA rule s1, which collapsed at onset then recovered).
+- Simple rules on the 28 held-out centring runs, thresholds FIXED from the 148 training runs (no refit): checker 26/28
+  (AT RISK as not-H); plain x > x* 23/28; x > 1.5 22/28; x > 1 21/28; m < .9942 20/28; DINO default m <= .9 15/28.
+  The empirical bands (fast-teacher, near-boundary) add 3 correct calls over the plain formula out of sample.
+
+## B18 pre-registration (2026-12-14, before launch): ImageNet-1k early-training stability test, Kaggle TPU v5e-8
+Data: Kaggle "imagenet-object-localization-challenge" (user accepted the rules), full 1,281,167 train / 50,000 val,
+decoded on the TPU host to 64 px (short side 64, centre crop; stored shuffled with a fixed seed). Models at 64 px with
+patch 8 (64 tokens + CLS, the same compute per image as the 96 px / patch-12 models): ViT-B/8 (vitb64), ViT-S/8 (vits64).
+Recipe as B14c/B17: K 4096, tau_t .04, tau_s .1, centring, default aug, AdamW, lr 5e-4 x lr_mult, 2-epoch warm-up,
+5 epochs (16x: ~313 steps/epoch, ~1,560 steps), TPU medium precision, defer mode, SYNC_MICRO=1. One run per chip.
+Script kaggle_in1k_b18.py (built by build_in1k.py from the TPU-P1 launcher + tpu_worker_in1k.py = parity-tested worker +
+vitb64/vits64 + KNN_N/LIN_SUB). Evaluation: kNN with a 50k train bank (50/class) on the 50k val set; linear probe on a
+50k train subset. Accuracies will be low (5 epochs, 1000 classes, 64 px): a STABILITY test, as agreed.
+| chip | run                  | arch   | bs   | m       | beta      | x     | checker |
+|------|----------------------|--------|------|---------|-----------|-------|---------|
+| 0    | B18_vitb16x_ours_s0  | ViT-B  | 4096 | .185302 | .93788462 | 13.12 | STABLE  |
+| 1    | B18_vitb16x_ema_s0   | ViT-B  | 4096 | .9      | .93788462 | 1.61  | AT RISK |
+| 2    | B18_vitb16x_ours_s1  | ViT-B  | 4096 | .185302 | .93788462 | 13.12 | STABLE  |
+| 3    | B18_vitb16x_ema_s1   | ViT-B  | 4096 | .9      | .93788462 | 1.61  | AT RISK |
+| 4    | B18_vitb1x_s0        | ViT-B  | 256  | .9      | .996      | 25    | STABLE  |
+| 5    | B18_vits16x_ours_s0  | ViT-S  | 4096 | .185302 | .93788462 | 13.12 | STABLE  |
+| 6    | B18_vits16x_ema_s0   | ViT-S  | 4096 | .9      | .93788462 | 1.61  | AT RISK |
+| 7    | B18_vits1x_s0        | ViT-S  | 256  | .9      | .996      | 25    | STABLE  |
+Labels: D if top >= .9; U if Hind > .8; H if nproto >= 0.4 x the 1x reference of the same arch (at epoch 5); else P.
+Predictions (checker verdicts; narrowed claim "prevents persistent / dominant collapse"):
+- N1: every "ours" run ends H and has top < .9 at every epoch.
+- N2: every existing-rule run is not cleanly healthy: final label not H, or top >= .4 in some epoch 1-5.
+- N3: kNN ours > existing rule, per arch and seed.
+- N4: both 1x references end H.
+- Reported, not predicted: linear probe, rho_end_z, the large-batch accuracy cost vs 1x.
+Fallback: if one-process-per-chip pinning fails, runs go sequentially on one chip in the order ViT-S ours, ViT-S EMA,
+ViT-B ours s0, ViT-B EMA s0, ViT-S 1x, ViT-B 1x; predictions are scored on whichever runs complete; missing runs are
+reported as missing.
+- B18 rehearsed on CPU (LOCAL_TEST): pinned path launched 2 workers (killed by the sandbox's memory cap, ViT-B on CPU ~6.5 GB/process); sequential path ran the ViT-S pair end to end (train, kNN, linear probe, rho, gamma, summary). Launched on Kaggle TPU v5e-8 as dino-in1k-b18 at 14:14 UTC Dec 14 (script md5 015d3eaa...), competition data attached.
+- B18 first launch (dino-in1k-b18, 14:14 Dec 14) sat queued ~30 h; API cancel denied, cancelled by the user in the Kaggle UI; relaunched unchanged (md5 015d3eaa...) as dino-in1k-b18b at 20:19 UTC Dec 15.
+- B18 second launch (dino-in1k-b18b, 20:19 Dec 15) sat queued ~9 h, cancelled by the user; relaunched unchanged (md5 015d3eaa...) as dino-in1k-b18c at 05:24 UTC Dec 16.
+- B18 third launch (dino-in1k-b18c, 05:24 Dec 16) sat queued ~10 h, cancelled by the user; relaunched unchanged (md5 015d3eaa...) as dino-in1k-b18d at 15:40 UTC Dec 16.

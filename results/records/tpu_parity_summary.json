@@ -1,0 +1,6 @@
+{"verdict":{"bf16":{"n":4,"passed":true,"median_epoch_s":105},"medium":{"n":4,"passed":true,"median_epoch_s":94}},"decision":"medium","best_mode":{"medium":"defer","bf16":"defer","high":"defer"},
+"rows":[["TPU_medium x2.5 s0","H",466,0.0622,0.1362,3.03],["TPU_medium x2.5 s1","H",449,0.0616,0.1372,2.48],["TPU_medium x0.75 s0","P",13,0.0418,0.0960,2.91],["TPU_medium x0.75 s1","P",22,0.0468,0.0978,3.45],
+["TPU_bf16 x2.5 s0","H",457,0.0642,0.1352,2.60],["TPU_bf16 x2.5 s1","H",458,0.0618,0.1372,3.16],["TPU_bf16 x0.75 s0","P",10,0.0436,0.0984,4.02],["TPU_bf16 x0.75 s1","P",15,0.0462,0.0996,4.15]],
+"bench_vits96_ms_per_step":{"medium_defer":191.1,"medium_compile":253.1,"bf16_defer":199.3,"bf16_compile":229.3},
+"bench_vitb96_ms_per_step":{"medium_defer":461.6,"bf16_defer":358.1},
+"probe":{"tflops_medium":68.4,"tflops_high":46.7,"tflops_highest":24.5,"relerr_medium":2.25e-3,"relerr_high":1.6e-5,"relerr_highest":1.0e-7,"torch_tpu_precision_ctx":"ERR: expects PrecisionConfig enum -> worker fell back to the global precision switch for evaluation"}}

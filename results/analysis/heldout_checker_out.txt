@@ -1,0 +1,51 @@
+batch run                                     x0    x* checker   outcome
+B12   ViT-S(m) tau.04 x4.0 s0               4.00  1.50 STABLE    H
+B12   ViT-S(m) tau.04 x1.25 s1              1.25  1.50 UNSTABLE  not H
+B12   ViT-S(m) tau.04 x4.0 s1               4.00  1.50 STABLE    H
+B12   SK tau.10 s1                         25.00  0.00 UNSTABLE  not H
+B12   SK tau.04 s1                         25.00  1.50 STABLE    H
+B12   SK tau.07 s1                         25.00  0.43 NEAR      H
+B13   ViT-S tau.04 x4.0 s1                  4.00  1.50 STABLE    H
+B13   ViT-S tau.04 x0.75 s1                 0.75  1.50 UNSTABLE  not H
+B13   ViT-S tau.04 x2.5 s1                  2.50  1.50 STABLE    H
+B13   ViT-S tau.06 x2.5 s1                  2.50  0.67 STABLE    H
+B13   ViT-S tau.06 x0.4 s1                  0.40  0.67 UNSTABLE  not H
+B13   ViT-S tau.06 x0.85 s1                 0.85  0.67 STABLE    H
+B13   CIFAR 16x EMA rule s1                 1.61  1.50 AT RISK   H
+B13   CIFAR 16x ours s0                    13.12  1.50 STABLE    H
+B13   CIFAR 8x EMA rule s1                  3.17  1.50 STABLE    H
+B14   ViT-B 16x ours (m.99 base) s0         2.39  1.50 NEAR      H
+B14   ViT-B 16x ours (m.99 base) s1         2.39  1.50 NEAR      not H
+B14   ViT-B 16x EMA (m.99 base) s0          0.16  1.50 UNSTABLE  not H
+B14   ViT-B 16x EMA (m.99 base) s1          0.16  1.50 UNSTABLE  not H
+B14   ViT-B 1x ref                          2.50  1.50 STABLE    H
+B14   ViT-B 16x ours (DINO def) s0         13.12  1.50 STABLE    H
+B14   ViT-B 16x EMA (DINO def) s0           1.61  1.50 AT RISK   not H
+B14   ViT-B 16x ours (DINO def) s1         13.12  1.50 STABLE    H
+B14   ViT-B 16x EMA (DINO def) s1           1.61  1.50 AT RISK   not H
+B15   CIFAR 16x ours s1                    13.12  1.50 STABLE    H
+B15   SK tau.085 s0                        25.00  0.18 NEAR      not H
+B15   SK tau.085 s1                        25.00  0.18 NEAR      not H
+B16   ViT-S tau.04 x2.5 30ep                2.50  1.50 STABLE    H
+B16   ViT-S tau.04 x0.75 30ep               0.75  1.50 UNSTABLE  not H
+B16   SK tau.04 30ep                       25.00  1.50 STABLE    H
+B17   ViT-S 16x ours AdamW                 13.12  1.50 STABLE    H
+B17   ViT-S 16x ours LAMB                  13.12  1.50 STABLE    H
+B17   ViT-S 16x EMA AdamW                   1.61  1.50 AT RISK   not H
+B17   ViT-S 16x EMA LAMB                    1.61  1.50 AT RISK   not H
+
+checker category vs outcome (held-out, batches 12-17):
+  STABLE    healthy 17   not healthy  0
+  NEAR      healthy  2   not healthy  3
+  AT RISK   healthy  1   not healthy  4
+  UNSTABLE  healthy  0   not healthy  7
+decisive verdicts (STABLE/NEAR/UNSTABLE): 26/29 correct; misses: [('B14', 'ViT-B 16x ours (m.99 base) s1', 'NEAR', False), ('B15', 'SK tau.085 s0', 'NEAR', False), ('B15', 'SK tau.085 s1', 'NEAR', False)]
+STABLE+UNSTABLE only: 24/24 correct
+
+simple rules on the 28 held-out centring runs (thresholds from the 148 training runs, not refitted):
+  plain x > x* (no bands)                      23/28
+  DINO default (m <= .9)                       15/28
+  centre faster than teacher (x > 1)           21/28
+  m threshold fixed from training (< .9942)    20/28
+  x threshold fixed from training (> 1.5)      22/28
+  checker (AT RISK counted as predicting not-H) 26/28

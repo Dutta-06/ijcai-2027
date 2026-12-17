@@ -1,0 +1,12 @@
+--- run3 (replacement runtime, started ~15:48 UTC Dec 13)
+[tpu0] B16_I_x2.5_30ep ep1 loss=6.714 Hind=0.48 nproto=66 top=0.22 | ep2 4.610 .30 221 .07 | ep3 3.787 .20 332 .03 | ep4 3.472 .16 405 .02 | ep5 3.334 .14 437 .02
+[tpu0] B16_I_x2.5_30ep ep6 3.224 .13 436 .02 | ep7 3.135 .13 447 .01 | ep8 3.074 .12 454 .01 | ep9 3.009 .12 458 .01 (931s; ~100 s/epoch)
+[tpu0] B16_I_x2.5_30ep ep10-29: nproto 438-466, top .01-.02, Hind .12 -> .08, loss 2.95 -> 2.18
+[tpu0] B16_I_x2.5_30ep ep30 loss=2.158 Hind=0.08 Hmean=0.71 nproto=447 top=0.01 x=2.5 3038s
+[tpu0] DONE B16_I_x2.5_30ep knn=0.090 lin=0.1868 rho_init(bb/z)=0.797/0.774 rho_end(bb/z)=0.973/0.965 gamma=1.98
+[tpu0] B16_I_x0.75_30ep ep1 loss=3.576 Hind=0.04 nproto=8 top=0.39 | ep2 1.205 .04 7 .74 | ep3 0.924 .06 8 .23 | ep4 1.733 .04 6 .33 (410s)
+[tpu0] B16_I_x0.75_30ep ep5-16: nproto 5-20, top .13-.57, Hind .03-.11 | ep17-24: nproto 24-40, top .06-.17 | ep25-30: nproto 42 (plateau), top .06-.07
+[tpu0] DONE B16_I_x0.75_30ep knn=0.061 lin=0.1328 rho_init(bb/z)=0.797/0.774 rho_end(bb/z)=0.969/0.968 gamma=1.44
+[tpu0] B16_SK_t0.04_30ep ep1 loss=15.285 Hind=0.77 Hmean=0.96 nproto=445 top=0.02 | ep2 12.624 .60 .96 826 .01 (~170 s/epoch)
+[tpu0] B16_SK_t0.04_30ep ep5 nproto=1501 top=0.00 Hind=0.45 | ep10 1529 | ep15 1561 | ep20 1546 | ep25 1551 | ep30 1519 top=0.00 Hind=0.39 loss=8.737 (5173s, ~170 s/epoch)
+[tpu0] DONE B16_SK_t0.04_30ep knn=0.101 lin=0.2050 rho_init(bb/z)=0.784/0.765 rho_end(bb/z)=0.977/0.977

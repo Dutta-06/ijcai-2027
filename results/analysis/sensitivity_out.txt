@@ -1,0 +1,27 @@
+== N0 fraction f (healthy iff nproto >= f x reference), top < .9, Hind <= .8
+subset                          0.2      0.3      0.4      0.5      0.6
+all                           0.986    0.980    0.959    0.885    0.858   (n=148)
+in scope (beta>=.97)          0.986    1.000    0.978    0.899    0.877   (n=138)
+near boundary, in scope       0.970    1.000    0.955    0.791    0.746   (n=67)
+
+== dominance threshold (top) and uniform threshold (Hind), f = .4, in scope
+  top < 0.5: Hind<=0.6: 0.978  Hind<=0.7: 0.978  Hind<=0.8: 0.978  Hind<=0.9: 0.978
+  top < 0.7: Hind<=0.6: 0.978  Hind<=0.7: 0.978  Hind<=0.8: 0.978  Hind<=0.9: 0.978
+  top < 0.9: Hind<=0.6: 0.978  Hind<=0.7: 0.978  Hind<=0.8: 0.978  Hind<=0.9: 0.978
+
+== absolute N0 instead of relative (nproto >= N), in scope
+  N0 =  50: 0.775
+  N0 = 100: 0.920
+  N0 = 150: 0.920
+  N0 = 200: 0.848
+  N0 = 300: 0.790
+
+== bootstrap 95% CI of formula accuracy (f = .4), 10000 resamples
+  all                        0.959  [0.926, 0.986]
+  in scope (beta>=.97)       0.978  [0.949, 1.000]
+  near boundary, in scope    0.955  [0.896, 1.000]
+
+== misclassified runs at f = .4 (in scope)
+  PD_b0.98_x1.75             x=1.75 x*=1.50 nproto=92 N0=96
+  PD_b0.996_x1.75            x=1.75 x*=1.50 nproto=160 N0=170
+  W_t0.03_x3.0               x=3.0 x*=2.33 nproto=55 N0=67

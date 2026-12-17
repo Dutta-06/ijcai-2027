@@ -1,0 +1,56 @@
+configs: [('M_SK_t0.04', 0), ('M_SK_t0.10', 1), ('M_C_x1.25', 0), ('M_SK_t0.07', 1), ('M_C_x4.0', 0)]
+ImageNet-100 prepared: train (126689, 3, 96, 96), val (5000, 3, 96, 96)
+ImageNet-100 ready in 171s
+5 configs on 2 GPU(s): ['Tesla T4', 'Tesla T4']
+[gpu0] M_SK_t0.04 ep1 loss=15.289 Hind=0.77 Hmean=0.96 nproto=449 top=0.02 uniqW=4096 tau=0.0400 beta=0.99600 x=25 669s
+[gpu1] M_SK_t0.10 ep1 loss=16.538 Hind=1.00 Hmean=1.00 nproto=231 top=0.09 uniqW=4096 tau=0.1000 beta=0.99600 x=25 731s
+[gpu0] M_SK_t0.04 ep2 loss=12.650 Hind=0.60 Hmean=0.96 nproto=823 top=0.01 uniqW=4096 tau=0.0400 beta=0.99600 x=25 1338s
+[gpu1] M_SK_t0.10 ep2 loss=16.509 Hind=1.00 Hmean=1.00 nproto=172 top=0.11 uniqW=4096 tau=0.1000 beta=0.99600 x=25 1462s
+[gpu0] M_SK_t0.04 ep3 loss=11.368 Hind=0.53 Hmean=0.98 nproto=1339 top=0.00 uniqW=4096 tau=0.0400 beta=0.99600 x=25 2007s
+[gpu1] M_SK_t0.10 ep3 loss=16.527 Hind=1.00 Hmean=1.00 nproto=144 top=0.12 uniqW=4096 tau=0.1000 beta=0.99600 x=25 2194s
+[gpu0] M_SK_t0.04 ep4 loss=10.672 Hind=0.48 Hmean=0.99 nproto=1461 top=0.00 uniqW=4096 tau=0.0400 beta=0.99600 x=25 2676s
+[gpu1] M_SK_t0.10 ep4 loss=16.547 Hind=1.00 Hmean=1.00 nproto=121 top=0.13 uniqW=4096 tau=0.1000 beta=0.99600 x=25 2928s
+[gpu0] M_SK_t0.04 ep5 loss=10.332 Hind=0.45 Hmean=0.99 nproto=1499 top=0.00 uniqW=4096 tau=0.0400 beta=0.99600 x=25 3346s
+[gpu1] M_SK_t0.10 ep5 loss=16.566 Hind=1.00 Hmean=1.00 nproto=143 top=0.15 uniqW=4096 tau=0.1000 beta=0.99600 x=25 3661s
+[gpu0] M_SK_t0.04 ep6 loss=10.203 Hind=0.44 Hmean=0.99 nproto=1525 top=0.00 uniqW=4096 tau=0.0400 beta=0.99600 x=25 4016s
+[gpu1] M_SK_t0.10 ep6 loss=16.579 Hind=1.00 Hmean=1.00 nproto=167 top=0.16 uniqW=4096 tau=0.1000 beta=0.99600 x=25 4393s
+[gpu0] M_SK_t0.04 ep7 loss=10.051 Hind=0.43 Hmean=0.99 nproto=1513 top=0.00 uniqW=4096 tau=0.0400 beta=0.99600 x=25 4686s
+[gpu1] M_SK_t0.10 ep7 loss=16.587 Hind=1.00 Hmean=1.00 nproto=176 top=0.16 uniqW=4096 tau=0.1000 beta=0.99600 x=25 5126s
+[gpu0] M_SK_t0.04 ep8 loss=9.870 Hind=0.42 Hmean=0.99 nproto=1527 top=0.00 uniqW=4090 tau=0.0400 beta=0.99600 x=25 5355s
+[gpu1] M_SK_t0.10 ep8 loss=16.592 Hind=1.00 Hmean=1.00 nproto=258 top=0.19 uniqW=4096 tau=0.1000 beta=0.99600 x=25 5858s
+[gpu0] M_SK_t0.04 ep9 loss=9.712 Hind=0.41 Hmean=0.98 nproto=1533 top=0.00 uniqW=4068 tau=0.0400 beta=0.99600 x=25 6025s
+[gpu1] M_SK_t0.10 ep9 loss=16.594 Hind=1.00 Hmean=1.00 nproto=266 top=0.18 uniqW=4096 tau=0.1000 beta=0.99600 x=25 6592s
+[gpu0] M_SK_t0.04 ep10 loss=9.576 Hind=0.41 Hmean=0.98 nproto=1534 top=0.00 uniqW=4044 tau=0.0400 beta=0.99600 x=25 6694s
+[gpu0] DONE M_SK_t0.04 knn=0.080 lin=0.15240000188350677 rho_init(bb/z)=0.792/0.777 rho_end(bb/z)=0.956/0.957 gamma=None
+[gpu1] M_SK_t0.10 ep10 loss=16.594 Hind=1.00 Hmean=1.00 nproto=351 top=0.14 uniqW=4096 tau=0.1000 beta=0.99600 x=25 7326s
+[gpu0] M_C_x1.25 ep1 loss=5.094 Hind=0.21 Hmean=0.43 nproto=23 top=0.21 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 491s
+[gpu1] DONE M_SK_t0.10 knn=0.020 lin=0.031599998474121094 rho_init(bb/z)=0.792/0.777 rho_end(bb/z)=0.766/0.754 gamma=None
+[gpu0] M_C_x1.25 ep2 loss=2.592 Hind=0.13 Hmean=0.44 nproto=63 top=0.14 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 982s
+[gpu1] M_SK_t0.07 ep1 loss=16.326 Hind=0.98 Hmean=1.00 nproto=258 top=0.06 uniqW=4096 tau=0.0700 beta=0.99600 x=25 732s
+[gpu0] M_C_x1.25 ep3 loss=2.021 Hind=0.10 Hmean=0.42 nproto=70 top=0.17 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 1473s
+[gpu0] M_C_x1.25 ep4 loss=1.939 Hind=0.08 Hmean=0.41 nproto=58 top=0.09 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 1964s
+[gpu1] M_SK_t0.07 ep2 loss=15.948 Hind=0.96 Hmean=1.00 nproto=185 top=0.07 uniqW=4096 tau=0.0700 beta=0.99600 x=25 1464s
+[gpu0] M_C_x1.25 ep5 loss=1.910 Hind=0.10 Hmean=0.47 nproto=83 top=0.08 uniqW=3210 tau=0.0400 beta=0.99600 x=1.25 2456s
+[gpu1] M_SK_t0.07 ep3 loss=15.366 Hind=0.94 Hmean=0.99 nproto=177 top=0.10 uniqW=4096 tau=0.0700 beta=0.99600 x=25 2197s
+[gpu0] M_C_x1.25 ep6 loss=2.033 Hind=0.10 Hmean=0.49 nproto=90 top=0.08 uniqW=723 tau=0.0400 beta=0.99600 x=1.25 2947s
+[gpu0] M_C_x1.25 ep7 loss=1.934 Hind=0.09 Hmean=0.51 nproto=98 top=0.05 uniqW=435 tau=0.0400 beta=0.99600 x=1.25 3439s
+[gpu1] M_SK_t0.07 ep4 loss=14.527 Hind=0.91 Hmean=0.99 nproto=223 top=0.10 uniqW=4096 tau=0.0700 beta=0.99600 x=25 2932s
+[gpu0] M_C_x1.25 ep8 loss=2.144 Hind=0.09 Hmean=0.52 nproto=103 top=0.04 uniqW=298 tau=0.0400 beta=0.99600 x=1.25 3931s
+[gpu1] M_SK_t0.07 ep5 loss=13.786 Hind=0.88 Hmean=0.98 nproto=291 top=0.07 uniqW=4096 tau=0.0700 beta=0.99600 x=25 3668s
+[gpu0] M_C_x1.25 ep9 loss=2.101 Hind=0.08 Hmean=0.53 nproto=103 top=0.04 uniqW=238 tau=0.0400 beta=0.99600 x=1.25 4423s
+[gpu0] M_C_x1.25 ep10 loss=2.086 Hind=0.08 Hmean=0.53 nproto=105 top=0.04 uniqW=198 tau=0.0400 beta=0.99600 x=1.25 4916s
+[gpu1] M_SK_t0.07 ep6 loss=13.278 Hind=0.86 Hmean=0.98 nproto=380 top=0.03 uniqW=4096 tau=0.0700 beta=0.99600 x=25 4404s
+[gpu0] DONE M_C_x1.25 knn=0.062 lin=0.12879998981952667 rho_init(bb/z)=0.792/0.777 rho_end(bb/z)=0.953/0.952 gamma=2.5864433957765787
+[gpu0] SKIPPED M_C_x4.0 (session guard: elapsed 3.41 h + est 1.92 h > budget)
+[gpu1] M_SK_t0.07 ep7 loss=12.895 Hind=0.84 Hmean=0.98 nproto=511 top=0.02 uniqW=4096 tau=0.0700 beta=0.99600 x=25 5139s
+[gpu1] M_SK_t0.07 ep8 loss=12.582 Hind=0.82 Hmean=0.98 nproto=611 top=0.02 uniqW=4096 tau=0.0700 beta=0.99600 x=25 5873s
+[gpu1] M_SK_t0.07 ep9 loss=12.320 Hind=0.81 Hmean=0.98 nproto=736 top=0.02 uniqW=4096 tau=0.0700 beta=0.99600 x=25 6609s
+[gpu1] M_SK_t0.07 ep10 loss=12.087 Hind=0.79 Hmean=0.98 nproto=842 top=0.01 uniqW=4096 tau=0.0700 beta=0.99600 x=25 7345s
+[gpu1] DONE M_SK_t0.07 knn=0.078 lin=0.1403999924659729 rho_init(bb/z)=0.792/0.777 rho_end(bb/z)=0.945/0.952 gamma=None
+worker return codes [0, 0]
+pixel rho: {}
+name                       knn   lin  Hind  Hmean nproto   top rho0_bb rho0_z rhoE_bb rhoE_z  gamma
+M_C_x1.25                0.062 0.129  0.08   0.53    105  0.04   0.792  0.777   0.953  0.952   2.59
+M_SK_t0.04               0.080 0.152  0.41   0.98   1534  0.00   0.792  0.777   0.956  0.957    nan
+M_SK_t0.07               0.078 0.140  0.79   0.98    842  0.01   0.792  0.777   0.945  0.952    nan
+M_SK_t0.10               0.020 0.032  1.00   1.00    351  0.14   0.792  0.777   0.766  0.754    nan

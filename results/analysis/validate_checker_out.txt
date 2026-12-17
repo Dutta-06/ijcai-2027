@@ -1,0 +1,35 @@
+  mismatch: PD_b0.98_x1.75             x=1.75 x*=1.50 x/x*=1.17 beta=0.98 -> NEAR, healthy=False, nproto=92 N0=96
+  mismatch: PD_b0.996_x1.75            x=1.75 x*=1.50 x/x*=1.17 beta=0.996 -> NEAR, healthy=False, nproto=160 N0=170
+  mismatch: F_b0.97_x1.75              x=1.75 x*=1.50 x/x*=1.17 beta=0.97 -> AT RISK, healthy=True, nproto=73 N0=64
+  mismatch: W_t0.03_x3.0               x=3.00 x*=2.33 x/x*=1.29 beta=0.99 -> STABLE, healthy=False, nproto=55 N0=67
+  mismatch: F_b0.97_x1.75_seed1        x=1.75 x*=1.50 x/x*=1.17 beta=0.97 -> AT RISK, healthy=True, nproto=71 N0=64
+  mismatch: F_b0.95_x2.0               x=2.00 x*=1.50 x/x*=1.33 beta=0.95 -> AT RISK, healthy=True, nproto=66 N0=48
+== m-beta runs: 148
+  core verdict (x > x*) vs outcome, in scope (beta >= .97): 135 / 138
+  checker categories (incl. empirical bands) vs outcome:
+    STABLE    healthy  70   not healthy   1
+    NEAR      healthy   9   not healthy   2
+    AT RISK   healthy   3   not healthy   3
+    UNSTABLE  healthy   0   not healthy  60
+
+== recipe runs (schedules): predicted crossover vs observed onset (nproto >= 20 for good)
+  m=0.996: verdict UNSTABLE at onset (x < x*) crossover ep   9.4   observed onsets [10, 9]
+  m=0.997: verdict UNSTABLE at onset (x < x*) crossover ep  15.6   observed onsets [19]
+  m=0.998: verdict UNSTABLE at onset (x < x*) crossover ep  23.5   observed onsets [31]
+  m=0.999: verdict UNSTABLE at onset (x < x*) crossover ep  44.7   observed onsets [48, 46]
+
+== batch scale-up from (batch 64, beta .996, m .9), DINO recipe
+  x8   EMA rule: STABLE                                                  observed: healthy (.858)
+  x16  EMA rule: AT RISK (fast teacher: boundary stricter than x*)       observed: partial 12 ep, recovered (.810)
+  x24  EMA rule: UNSTABLE at onset (x < x*): partial or dominant collapse observed: dominant, NaN (.283)
+  x32  EMA rule: UNSTABLE at onset (x < x*): partial or dominant collapse observed: dominant x2 (.301/.301)
+  x32  ours:     STABLE                                                  observed: healthy x2 (.834/.836)
+
+== example report (x32 under the EMA rule)
+normalizer=centering  m=0.9  beta=0.879628  tau_t=0.04  tau_s=0.1  (batch x32, rule=ema)
+x = (1-m)/(1-beta) = 0.831   x* = tau_s/tau_t - 1 = 1.500   margin x/x* = 0.55
+centring loop: UNSTABLE at onset (x < x*): partial or dominant collapse
+temperature:   tau_t/tau_s = 0.40: escapes the uniform state quickly
+  - fast teacher (1-beta = 0.120 > 0.03): outside the validated scope of the core verdict; a collapse here can be permanent (observed at 1-beta >= 0.09) [empirical]
+  - schedules make the loop stable from epoch ~13.5; expect recovery to start then (observed 0-8 epochs later), with a lasting accuracy cost from the collapsed epochs
+  - fix: lower the centring momentum to m <= 0.7075; scale the centring momentum with the batch: m -> m^kappa = 0.0343; or raise tau_t, or use Sinkhorn-Knopp normalisation

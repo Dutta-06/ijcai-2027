@@ -1,0 +1,627 @@
+# TPU port (TorchTPU, one process per chip) of the DINO feedback-loop worker used for batches 8-13 (GPU: colab_dino_b13.py).
+# What differs from the GPU worker, and why (everything keeps the compiled XLA graphs static and avoids host syncs inside a step):
+#  * data stay in host RAM (memory-mapped .npy shared by all workers); each micro-batch is gathered on the host and copied in
+#  * batch order from a CPU generator; augmentation RNG = the device default generator, seeded per run
+#  * random-resized-crop + flip as separable bilinear resampling (two batched matmuls), numerically equal to the GPU worker's
+#    affine_grid + grid_sample(bilinear, reflection, align_corners=False) (checked on CPU), at highest matmul precision
+#  * AdamW with device-tensor hyper-parameters (equal to torch.optim.AdamW, checked on CPU); no GradScaler / autocast
+#  * torchvision's ViT vendored with the same modules and init order -> the same initial weights as the GPU runs for a seed
+#  * loss and divergence read once per epoch; nproto/top/uniqW, kNN, linear probe, rho and gamma finish on the CPU
+#  * training matmul precision PREC (medium = 1-pass bf16 with fp32 accumulation, close to the GPU runs' fp16 autocast;
+#    high = 3-pass); every evaluation forward at highest precision (the GPU runs evaluated in fp32)
+import os, json
+_ref = os.environ.get("RANK_ENV_FILE")          # torchrun route: per-rank env (precision, eager mode) applied before torch loads
+if _ref:
+    _rk = os.environ.get("WORKER", os.environ.get("LOCAL_RANK", "0"))
+    os.environ.update({k: str(v) for k, v in json.load(open(_ref)).get(_rk, {}).items()})
+import sys, math, time, copy, traceback, contextlib
+from collections import OrderedDict
+from functools import partial
+import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
+
+BACKEND = os.environ.get("BACKEND", "cpu")          # tpu (TorchTPU) | xla (torch_xla) | cuda | cpu
+WID = int(os.environ.get("WORKER", os.environ.get("LOCAL_RANK", "0"))); NW = int(os.environ.get("NWORKERS", "1"))
+OUT = os.environ.get("OUT", "/kaggle/working/tpu_out"); DATA = os.environ.get("DATA", "/kaggle/tmp/data")
+CONFIGS = os.environ.get("CONFIGS", f"{OUT}/configs.json")
+DRY = int(os.environ.get("DRY", "0"))               # >0: truncate data (CPU dry runs)
+PREC = os.environ.get("PREC", "medium")              # training matmul precision on TPU: medium | high | highest
+BENCH = int(os.environ.get("BENCH", "0"))            # >10: time this many training steps of the first config, print BENCH, exit
+SYNC = int(os.environ.get("SYNC_EVERY", "1"))        # device sync every SYNC steps (deferred mode needs 1: it cuts the graph)
+MODE = os.environ.get("TPU_MODE", "")                # label only (strict | defer), set by the launcher
+EPOCHS_OVERRIDE = int(os.environ.get("EPOCHS", "0"))
+BS_OVERRIDE = int(os.environ.get("BS_OVERRIDE", "0"))  # CPU rehearsal only: small batches
+COMPILE = os.environ.get("COMPILE") == "1"           # torch.compile the training forwards (student, teacher)
+AUTOCAST = os.environ.get("AUTOCAST", "")             # "bf16": backbone under bf16 autocast; DINO head always fp32
+TAG = f"[tpu{WID}]" if BACKEND in ("tpu", "xla") else f"[{BACKEND}{WID}]"
+torch.set_num_threads(int(os.environ.get("CPU_THREADS", "0")) or max(1, (os.cpu_count() or 8) // max(NW, 1)))
+K, BS, LR, WD = 4096, 256, 5e-4, 0.04
+
+if os.environ.get("DIST_INIT") == "1":               # torchrun route, if the runtime binds chips only after a process group
+    import torch.distributed as dist
+    dist.init_process_group("tpu_dist" if BACKEND == "tpu" else "gloo")
+if BACKEND == "tpu":
+    _n = torch.accelerator.device_count()
+    dev = torch.device("tpu", WID if (_n > 1 and os.environ.get("PIN_BY_INDEX") == "1") else 0)
+    def sync(): torch.accelerator.synchronize()
+    torch.set_float32_matmul_precision(PREC)
+elif BACKEND == "xla":
+    import torch_xla.core.xla_model as xm
+    dev = xm.xla_device()
+    def sync(): xm.mark_step()
+    try:
+        import torch_xla
+        torch_xla._XLAC._xla_set_mat_mul_precision({"medium": "default", "high": "high", "highest": "highest"}[PREC])
+    except Exception as e: print(f"{TAG} xla precision not set: {e!r}", flush=True)
+else:
+    dev = torch.device(BACKEND)
+    def sync():
+        if BACKEND == "cuda": torch.cuda.synchronize()
+
+@contextlib.contextmanager
+def _global_prec(p):
+    old = torch.get_float32_matmul_precision(); torch.set_float32_matmul_precision(p)
+    try: yield
+    finally: torch.set_float32_matmul_precision(old)
+def _hp_factory():
+    """Context manager for highest matmul precision (augmentation resampling, every evaluation forward)."""
+    if BACKEND != "tpu": return contextlib.nullcontext
+    tp = getattr(torch, "tpu", None)
+    for arg in ("highest", getattr(getattr(tp, "Precision", None), "HIGHEST", None)):
+        if tp is None or arg is None or not hasattr(tp, "precision"): continue
+        try:
+            with tp.precision(arg): pass
+            return lambda a=arg: tp.precision(a)
+        except Exception: pass
+    print(f"{TAG} torch.tpu.precision unavailable: falling back to a global precision switch", flush=True)
+    return lambda: _global_prec("highest")
+HP = _hp_factory()
+AC_DTYPE = {"bf16": torch.bfloat16, "fp16": torch.float16}.get(AUTOCAST)
+_AC = {"on": AC_DTYPE is not None}                   # switched off inside EVAL(): every evaluation forward runs in fp32
+@contextlib.contextmanager
+def EVAL():
+    """Evaluation precision: fp32 forwards (no autocast) at highest matmul precision, for the chip AND for host-CPU float32 matmuls
+    (a global 'medium' also turns CPU float32 matmuls into bf16 on CPUs with bf16 support; the GPU runs evaluated in full fp32).
+    Results are read inside, so deferred graphs compile here."""
+    prev = _AC["on"]; _AC["on"] = False
+    try:
+        with (_global_prec("highest") if BACKEND in ("tpu", "xla") else contextlib.nullcontext()), HP():
+            yield
+    finally: _AC["on"] = prev
+CBACKEND = {"tpu": "tpu", "xla": "openxla"}.get(BACKEND, "eager")   # CPU rehearsal: Dynamo tracing with the eager backend
+def _compile(f): return torch.compile(f, backend=CBACKEND, dynamic=False) if COMPILE else f
+
+def seed_all(s):
+    torch.manual_seed(s)
+    if BACKEND == "tpu":
+        tp = getattr(torch, "tpu", None)
+        for fn in ("manual_seed_all", "manual_seed"):
+            try: getattr(tp, fn)(s); break
+            except Exception: pass
+    elif BACKEND == "xla":
+        try: xm.set_rng_state(s)
+        except Exception: pass
+
+_DS = {}
+def _load(name, split):
+    x = np.load(f"{DATA}/{name}_{split}_x.npy", mmap_mode="r"); y = np.load(f"{DATA}/{name}_{split}_y.npy")
+    return x, y.astype(np.int64)
+def use_data(name):
+    """Point the module-level Xtr/Ytr/Xte/Yte (host numpy; X memory-mapped uint8 N,3,H,W) at dataset `name`."""
+    global Xtr, Ytr, Xte, Yte
+    if name not in _DS:
+        a, b = _load(name, "train"); c, d = _load(name, "test")
+        if DRY: a, b, c, d = a[:DRY], b[:DRY], c[:DRY], d[:DRY]
+        _DS[name] = (a, b, c, d)
+    Xtr, Ytr, Xte, Yte = _DS[name]
+def todev(a): return torch.from_numpy(np.array(a)).to(dev)   # np.array copies: writable, contiguous, off the memmap
+
+MEAN = torch.tensor([0.4914, 0.4822, 0.4465], device=dev).view(1, 3, 1, 1)
+STD = torch.tensor([0.2470, 0.2435, 0.2616], device=dev).view(1, 3, 1, 1)
+AUG = dict(cj=0.4, pcj=0.8, pgray=0.2)
+AUGS = {"default": dict(cj=0.4, pcj=0.8, pgray=0.2), "weak": dict(cj=0.0, pcj=0.0, pgray=0.0),
+        "strong": dict(cj=0.8, pcj=1.0, pgray=0.5)}
+
+def _src_coords(scale, shift, out, size):
+    """Source pixel coordinate per output index, as affine_grid(align_corners=False) followed by grid_sample(align_corners=False,
+    padding_mode='reflection') computes it for an axis-aligned theta (scale, shift): reflect about -0.5 and size-0.5, clip."""
+    j = torch.arange(out, device=dev, dtype=torch.float32)
+    xn = scale[:, None] * ((2 * j + 1) / out - 1)[None, :] + shift[:, None]
+    ix = ((xn + 1) * size - 1) / 2
+    t = (ix + 0.5).abs(); span = float(size)
+    extra = torch.fmod(t, span); flips = torch.floor(t / span)
+    ix = torch.where(torch.remainder(flips, 2) == 0, extra - 0.5, span - extra - 0.5)
+    return ix.clamp(0, size - 1)
+def _interp(ix, size):
+    """(n, out) source coordinates -> (n, out, size) bilinear interpolation matrix."""
+    i0f = torch.floor(ix); w1 = ix - i0f; i0 = i0f.to(torch.int32); i1 = (i0 + 1).clamp(max=size - 1)
+    ar = torch.arange(size, device=dev, dtype=torch.int32)
+    return (1 - w1)[..., None] * (ar == i0[..., None]).float() + w1[..., None] * (ar == i1[..., None]).float()
+def resample(x, sx, tx, sy, ty, out):
+    """== F.grid_sample(x, F.affine_grid([[sx, 0, tx], [0, sy, ty]], (n, c, out, out)), bilinear, reflection, align_corners=False)."""
+    n, c, H, W = x.shape
+    Rx = _interp(_src_coords(sx, tx, out, W), W); Ry = _interp(_src_coords(sy, ty, out, H), H)
+    with HP():
+        t = torch.matmul(Ry[:, None], x)                                   # (n,1,out,H) @ (n,c,H,W) -> (n,c,out,W)
+        return torch.matmul(t, Rx[:, None].transpose(-1, -2))              # (n,c,out,W) @ (n,1,W,out) -> (n,c,out,out)
+
+def augment(xu8, smin, smax=1.0, out=None):
+    n = xu8.shape[0]; x = xu8.float() / 255; A = AUG; out = out or xu8.shape[-1]
+    area = torch.empty(n, device=dev).uniform_(smin, smax)
+    logr = torch.empty(n, device=dev).uniform_(math.log(3 / 4), math.log(4 / 3))
+    r = torch.exp(logr)
+    w = torch.sqrt(area * r).clamp(max=1.0); h = torch.sqrt(area / r).clamp(max=1.0)
+    cx = (torch.rand(n, device=dev) * 2 - 1) * (1 - w)
+    cy = (torch.rand(n, device=dev) * 2 - 1) * (1 - h)
+    flip = torch.where(torch.rand(n, device=dev) < 0.5, -1.0, 1.0)
+    x = resample(x, w * flip, cx, h, cy, out)
+    # colour jitter with p = 0.8: brightness, contrast, saturation 0.4
+    cj = (torch.rand(n, 1, 1, 1, device=dev) < A["pcj"]).float()
+    b = 1 + (torch.rand(n, 1, 1, 1, device=dev) * 2 * A["cj"] - A["cj"]) * cj
+    c = 1 + (torch.rand(n, 1, 1, 1, device=dev) * 2 * A["cj"] - A["cj"]) * cj
+    s = 1 + (torch.rand(n, 1, 1, 1, device=dev) * 2 * A["cj"] - A["cj"]) * cj
+    x = (x * b).clamp(0, 1)
+    gray = (0.299 * x[:, 0] + 0.587 * x[:, 1] + 0.114 * x[:, 2]).unsqueeze(1)
+    x = ((x - gray.mean((2, 3), keepdim=True)) * c + gray.mean((2, 3), keepdim=True)).clamp(0, 1)
+    gray = (0.299 * x[:, 0] + 0.587 * x[:, 1] + 0.114 * x[:, 2]).unsqueeze(1)
+    x = ((x - gray) * s + gray).clamp(0, 1)
+    gs = (torch.rand(n, 1, 1, 1, device=dev) < A["pgray"]).float()
+    gray = (0.299 * x[:, 0] + 0.587 * x[:, 1] + 0.114 * x[:, 2]).unsqueeze(1)
+    x = gs * gray.expand_as(x) + (1 - gs) * x
+    return (x - MEAN) / STD
+
+def clean(xu8): return (xu8.float() / 255 - MEAN) / STD
+
+# ---- torchvision.models.VisionTransformer, vendored: same modules, same construction and init order (so the same weights for a
+# ---- given CPU seed), no torchvision dependency on the TPU image.
+class MLPBlockV(nn.Sequential):
+    def __init__(self, in_dim, mlp_dim, dropout):
+        super().__init__(nn.Linear(in_dim, mlp_dim), nn.GELU(), nn.Dropout(dropout), nn.Linear(mlp_dim, in_dim), nn.Dropout(dropout))
+        for m in self.modules():
+            if isinstance(m, nn.Linear):
+                nn.init.xavier_uniform_(m.weight)
+                if m.bias is not None: nn.init.normal_(m.bias, std=1e-6)
+class EncoderBlockV(nn.Module):
+    def __init__(self, num_heads, hidden_dim, mlp_dim, dropout, attention_dropout, norm_layer):
+        super().__init__(); self.num_heads = num_heads
+        self.ln_1 = norm_layer(hidden_dim)
+        self.self_attention = nn.MultiheadAttention(hidden_dim, num_heads, dropout=attention_dropout, batch_first=True)
+        self.dropout = nn.Dropout(dropout)
+        self.ln_2 = norm_layer(hidden_dim)
+        self.mlp = MLPBlockV(hidden_dim, mlp_dim, dropout)
+    def forward(self, input):
+        x = self.ln_1(input)
+        x, _ = self.self_attention(x, x, x, need_weights=False)
+        x = self.dropout(x) + input
+        return x + self.mlp(self.ln_2(x))
+class EncoderV(nn.Module):
+    def __init__(self, seq_length, num_layers, num_heads, hidden_dim, mlp_dim, dropout, attention_dropout, norm_layer):
+        super().__init__()
+        self.pos_embedding = nn.Parameter(torch.empty(1, seq_length, hidden_dim).normal_(std=0.02))
+        self.dropout = nn.Dropout(dropout)
+        layers = OrderedDict()
+        for i in range(num_layers):
+            layers[f"encoder_layer_{i}"] = EncoderBlockV(num_heads, hidden_dim, mlp_dim, dropout, attention_dropout, norm_layer)
+        self.layers = nn.Sequential(layers)
+        self.ln = norm_layer(hidden_dim)
+    def forward(self, input):
+        return self.ln(self.layers(self.dropout(input + self.pos_embedding)))
+class VisionTransformerV(nn.Module):
+    """torchvision VisionTransformer (conv_proj stem, CLS token, representation_size=None)."""
+    def __init__(self, image_size, patch_size, num_layers, num_heads, hidden_dim, mlp_dim, dropout=0.0, attention_dropout=0.0,
+                 num_classes=1000):
+        super().__init__()
+        norm_layer = partial(nn.LayerNorm, eps=1e-6)
+        self.image_size, self.patch_size, self.hidden_dim, self.mlp_dim = image_size, patch_size, hidden_dim, mlp_dim
+        self.conv_proj = nn.Conv2d(in_channels=3, out_channels=hidden_dim, kernel_size=patch_size, stride=patch_size)
+        seq_length = (image_size // patch_size) ** 2
+        self.class_token = nn.Parameter(torch.zeros(1, 1, hidden_dim)); seq_length += 1
+        self.encoder = EncoderV(seq_length, num_layers, num_heads, hidden_dim, mlp_dim, dropout, attention_dropout, norm_layer)
+        self.seq_length = seq_length
+        self.heads = nn.Sequential(OrderedDict(head=nn.Linear(hidden_dim, num_classes)))
+        fan_in = self.conv_proj.in_channels * self.conv_proj.kernel_size[0] * self.conv_proj.kernel_size[1]
+        nn.init.trunc_normal_(self.conv_proj.weight, std=math.sqrt(1 / fan_in)); nn.init.zeros_(self.conv_proj.bias)
+        nn.init.zeros_(self.heads.head.weight); nn.init.zeros_(self.heads.head.bias)
+    def forward(self, x):
+        n, c, h, w = x.shape; p = self.patch_size
+        x = self.conv_proj(x).reshape(n, self.hidden_dim, (h // p) * (w // p)).permute(0, 2, 1)
+        x = torch.cat([self.class_token.expand(n, -1, -1), x], dim=1)
+        x = self.encoder(x)
+        return self.heads(x[:, 0])
+
+def _rope(x, cos, sin):   # x: B,h,N,d; rotate consecutive pairs by the per-token angles
+    x1, x2 = x[..., 0::2].float(), x[..., 1::2].float()
+    return torch.stack([x1 * cos - x2 * sin, x1 * sin + x2 * cos], -1).flatten(-2).to(x.dtype)
+class MBlock(nn.Module):
+    def __init__(self, d=384, h=6, hid=1024):
+        super().__init__(); self.h = h
+        self.n1 = nn.LayerNorm(d); self.qkv = nn.Linear(d, 3 * d); self.proj = nn.Linear(d, d)
+        self.n2 = nn.LayerNorm(d); self.w12 = nn.Linear(d, 2 * hid); self.w3 = nn.Linear(hid, d)
+    def forward(self, x, cos, sin, npre):
+        B, N, D = x.shape
+        q, k, v = self.qkv(self.n1(x)).view(B, N, 3, self.h, D // self.h).permute(2, 0, 3, 1, 4)
+        q = torch.cat([q[:, :, :npre], _rope(q[:, :, npre:], cos, sin)], 2)
+        k = torch.cat([k[:, :, :npre], _rope(k[:, :, npre:], cos, sin)], 2)
+        x = x + self.proj(F.scaled_dot_product_attention(q, k, v).transpose(1, 2).reshape(B, N, D))
+        u, gt = self.w12(self.n2(x)).chunk(2, -1)
+        return x + self.w3(F.silu(gt) * u)
+class ModernViT(nn.Module):
+    """ViT-S-style backbone as in DINOv2/v3: 4 register tokens, 2D axial RoPE on patch tokens (base 100), SwiGLU MLP,
+    learnable mask token for iBOT. forward(x) -> CLS feature; forward(x, mask, return_patches=True) -> (CLS, patches)."""
+    def __init__(self, img=96, patch=12, d=384, depth=12, h=6, nreg=4):
+        super().__init__()
+        self.pe = nn.Conv2d(3, d, patch, patch); gsz = img // patch; self.npre = 1 + nreg
+        self.cls = nn.Parameter(torch.randn(1, 1, d) * 0.02); self.reg = nn.Parameter(torch.randn(1, nreg, d) * 0.02)
+        self.mask_tok = nn.Parameter(torch.randn(1, 1, d) * 0.02)
+        self.blocks = nn.ModuleList([MBlock(d, h, hid=int(round(d * 4 * 2 / 3))) for _ in range(depth)])
+        self.norm = nn.LayerNorm(d)
+        hd = d // h; nf = hd // 4
+        freqs = 1.0 / (100.0 ** (torch.arange(nf).float() / nf))
+        ys, xs = torch.meshgrid(torch.arange(gsz).float(), torch.arange(gsz).float(), indexing="ij")
+        ang = torch.cat([ys.reshape(-1, 1) * freqs, xs.reshape(-1, 1) * freqs], 1)
+        self.register_buffer("cos", ang.cos(), persistent=False); self.register_buffer("sin", ang.sin(), persistent=False)
+    def forward(self, x, mask=None, return_patches=False):
+        p = self.pe(x).flatten(2).transpose(1, 2)
+        if mask is not None: p = torch.where(mask.unsqueeze(-1), self.mask_tok.to(p.dtype).expand_as(p), p)
+        B = p.shape[0]
+        x = torch.cat([self.cls.to(p.dtype).expand(B, -1, -1), self.reg.to(p.dtype).expand(B, -1, -1), p], 1)
+        for b in self.blocks: x = b(x, self.cos, self.sin, self.npre)
+        x = self.norm(x)
+        return (x[:, 0], x[:, self.npre:]) if return_patches else x[:, 0]
+
+class Net(nn.Module):
+    def __init__(self, arch="vits96", ibot=False):
+        super().__init__()
+        if arch == "vits96m":
+            r = ModernViT(); fd = 384
+        elif arch == "vits96":   # ViT-S/12 on 96 px: 8x8 = 64 tokens + CLS
+            r = VisionTransformerV(image_size=96, patch_size=12, num_layers=12, num_heads=6, hidden_dim=384, mlp_dim=1536)
+            r.heads = nn.Identity(); fd = 384
+        elif arch == "vitb96":   # ViT-B/12 on 96 px
+            r = VisionTransformerV(image_size=96, patch_size=12, num_layers=12, num_heads=12, hidden_dim=768, mlp_dim=3072)
+            r.heads = nn.Identity(); fd = 768
+        elif arch == "vit64":
+            r = VisionTransformerV(image_size=64, patch_size=8, num_layers=12, num_heads=3, hidden_dim=192, mlp_dim=768)
+            r.heads = nn.Identity(); fd = 192
+        elif arch == "vit":
+            r = VisionTransformerV(image_size=32, patch_size=4, num_layers=12, num_heads=3, hidden_dim=192, mlp_dim=768)
+            r.heads = nn.Identity(); fd = 192
+        else:
+            import torchvision
+            r = torchvision.models.resnet18(num_classes=10)
+            r.conv1 = nn.Conv2d(3, 64, 3, 1, 1, bias=False); r.maxpool = nn.Identity(); r.fc = nn.Identity(); fd = 512
+        self.backbone = r
+        self.mlp = nn.Sequential(nn.Linear(fd, 2048), nn.GELU(), nn.Linear(2048, 2048), nn.GELU(), nn.Linear(2048, 256))
+        self.proto = nn.Parameter(torch.randn(K, 256) * 0.02)
+        if ibot:
+            self.mlp_p = nn.Sequential(nn.Linear(fd, 2048), nn.GELU(), nn.Linear(2048, 2048), nn.GELU(), nn.Linear(2048, 256))
+            self.proto_p = nn.Parameter(torch.randn(K, 256) * 0.02)
+    def _bb(self, x, **kw):
+        """Backbone; under the bf16 arm in bf16 autocast (outputs back to fp32)."""
+        if not _AC["on"]: return self.backbone(x, **kw)
+        with torch.autocast(dev.type, dtype=AC_DTYPE):
+            out = self.backbone(x, **kw)
+        return tuple(o.float() for o in out) if isinstance(out, tuple) else out.float()
+    def _head(self):
+        """The DINO head (projection MLP, prototype logits) stays fp32: logits are divided by tau_t ~ .04, which multiplies their
+        rounding error by ~25, and bf16 rounds ~8x more coarsely than the fp16 of the GPU runs."""
+        return torch.autocast(dev.type, enabled=False) if _AC["on"] else contextlib.nullcontext()
+    def fwd_ibot(self, x, mask=None):
+        f, P = self._bb(x, mask=mask, return_patches=True)
+        with self._head():
+            zl = F.normalize(self.mlp(f).float(), dim=-1) @ F.normalize(self.proto.float(), dim=1).t()
+            zp = F.normalize(self.mlp_p(P).float(), dim=-1) @ F.normalize(self.proto_p.float(), dim=1).t()
+        return zl, zp, f.float()
+    def forward(self, x, feats=False):
+        f = self._bb(x)
+        with self._head():
+            z = self.mlp(f).float()
+            zn = F.normalize(z, dim=1)
+            l = zn @ F.normalize(self.proto.float(), dim=1).t()
+        return (l, f.float(), z) if feats else l
+
+class AdamWT:
+    """torch.optim.AdamW (amsgrad=False, maximize=False) with the learning rate, weight decays and bias corrections held as device
+    tensors, so a changing schedule never changes a compiled graph. Same update as torch.optim.AdamW (checked on CPU)."""
+    def __init__(self, groups, lr, betas=(0.9, 0.999), eps=1e-8):
+        self.params = [list(ps) for ps, _ in groups]
+        self.wd = [torch.tensor(float(wd), device=dev) for _, wd in groups]
+        self.lr = torch.tensor(float(lr), device=dev); self.b1, self.b2, self.eps = betas[0], betas[1], eps
+        self.t = torch.zeros((), device=dev)
+        self.m = [[torch.zeros_like(p) for p in ps] for ps in self.params]
+        self.v = [[torch.zeros_like(p) for p in ps] for ps in self.params]
+    @staticmethod
+    def _set(t, val): t.copy_(torch.tensor(float(val), dtype=t.dtype))   # host->device copy: data, not a graph constant
+    def set_lr(self, lr): self._set(self.lr, lr)
+    def set_wd(self, gi, wd): self._set(self.wd[gi], wd)
+    def zero_grad(self):
+        for ps in self.params:
+            for p in ps: p.grad = None
+    @torch.no_grad()
+    def step(self):
+        self.t.add_(1)
+        bc1 = 1 - self.b1 ** self.t; bc2s = (1 - self.b2 ** self.t).sqrt(); step_size = self.lr / bc1
+        for ps, wd, ms, vs in zip(self.params, self.wd, self.m, self.v):
+            idx = [i for i, p in enumerate(ps) if p.grad is not None]
+            if not idx: continue
+            P = [ps[i] for i in idx]; G = [ps[i].grad for i in idx]; M = [ms[i] for i in idx]; V = [vs[i] for i in idx]
+            torch._foreach_mul_(P, 1 - self.lr * wd)
+            torch._foreach_lerp_(M, G, 1 - self.b1)
+            torch._foreach_mul_(V, self.b2); torch._foreach_addcmul_(V, G, G, value=1 - self.b2)
+            D = torch._foreach_sqrt(V); torch._foreach_div_(D, bc2s); torch._foreach_add_(D, self.eps)
+            U = torch._foreach_div(M, D); torch._foreach_mul_(U, step_size); torch._foreach_sub_(P, U)
+
+def _pad(xn, size):
+    """Pad a partial last chunk to the fixed chunk size (repeating its last image) so every evaluation call has one static shape;
+    the padded outputs are discarded, so no evaluation data are dropped."""
+    k = xn.shape[0]
+    return (np.concatenate([xn, np.repeat(xn[-1:], size - k, 0)]) if k < size else xn), k
+
+@torch.no_grad()
+def feats_cpu(fn, X, chunk=1000, aug=None):
+    """fn(view) for host images X in fixed-size chunks, at evaluation precision; returns a float32 CPU tensor."""
+    out = []; n = X.shape[0]
+    with EVAL():
+        for i in range(0, n, chunk):
+            xn, k = _pad(np.array(X[i:i + chunk]), chunk if n > chunk else n)
+            xb = todev(xn)
+            out.append(fn(clean(xb) if aug is None else aug(xb)).float().cpu()[:k])
+    return torch.cat(out)
+
+@torch.no_grad()
+def rho_of(fn, smin, n=10000):
+    """Excitation ratio lambda_max(S^-1/2 C S^-1/2) of features fn(view) over n training images (two augmented views each)."""
+    n = min(n, Xtr.shape[0])
+    F1 = feats_cpu(fn, Xtr[:n], aug=lambda xb: augment(xb, smin)).double()
+    F2 = feats_cpu(fn, Xtr[:n], aug=lambda xb: augment(xb, smin)).double()
+    F1 = F1 - F1.mean(0); F2 = F2 - F2.mean(0)
+    S = (F1.T @ F1 + F2.T @ F2) / (2 * n); Cc = (F1.T @ F2 + F2.T @ F1) / (2 * n)
+    d = S.shape[0]; S = S + 1e-4 * torch.trace(S) / d * torch.eye(d, dtype=S.dtype)
+    ev, V = torch.linalg.eigh(S); Sih = V @ torch.diag(ev.clamp(min=1e-12) ** -0.5) @ V.T
+    return float(torch.linalg.eigvalsh(Sih @ Cc @ Sih).max())
+
+@torch.no_grad()
+def sinkhorn(lt, iters=3):
+    """DINOv2/SwAV-style Sinkhorn-Knopp on teacher logits/tau (rows = samples) -> row-stochastic targets. GPU/CPU: the float64
+    version of the GPU runs; TPU (no fast float64): the same iteration in the log domain in float32 (equal to it, checked on CPU)."""
+    if BACKEND in ("cpu", "cuda"):
+        Q = torch.exp(lt - lt.max()).T.double()
+        Q /= Q.sum(); Kp, N = Q.shape
+        for _ in range(iters):
+            Q /= Q.sum(1, keepdim=True); Q /= Kp
+            Q /= Q.sum(0, keepdim=True); Q /= N
+        return (Q * N).T.float()
+    L = lt.float().T; Kp, N = L.shape
+    L = L - torch.logsumexp(L.reshape(-1), 0)
+    for _ in range(iters):
+        L = L - torch.logsumexp(L, 1, keepdim=True) - math.log(Kp)
+        L = L - torch.logsumexp(L, 0, keepdim=True) - math.log(N)
+    return torch.exp(L + math.log(N)).T
+
+@torch.no_grad()
+def unique_protos(P, eps=0.025):
+    """Govindarajan et al. (BMVC 2024) weight-level count: greedy removal of prototypes within cosine distance eps (on the CPU)."""
+    if P.shape[0] > 4096: return -1
+    W = F.normalize(P.detach().float().cpu(), dim=1); dup = ((W @ W.T) > 1 - eps).numpy()
+    removed = np.zeros(W.shape[0], dtype=bool)
+    for i in range(W.shape[0]):
+        if not removed[i]:
+            row = dup[i].copy(); row[:i + 1] = False; removed |= row
+    return int((~removed).sum())
+
+@torch.no_grad()
+def head_stats(teacher, center, tau_t, norm="center"):
+    with EVAL():
+        l = teacher(clean(todev(Xte[:2048])))
+        if norm == "sk": center = l.mean(0, keepdim=True)
+        q = torch.softmax((l - center) / tau_t, 1)
+        Hind = (-(q * torch.log(q + 1e-12)).sum(1)).mean() / math.log(K)
+        qm = q.mean(0); Hmean = -(qm * torch.log(qm + 1e-12)).sum() / math.log(K)
+        a = q.argmax(1).cpu().numpy(); Hind, Hmean = float(Hind), float(Hmean)
+        bc = np.bincount(a, minlength=K)
+        return dict(Hind=Hind, Hmean=Hmean, nproto=int((bc > 0).sum()), top=float(bc.max() / a.size),
+                    uniqW=unique_protos(teacher.proto))
+
+@torch.no_grad()
+def knn(model, k=20, T=0.07):
+    with EVAL(): return _knn(model, k, T)
+def _knn(model, k, T):
+    ftr = F.normalize(feats_cpu(model.backbone, Xtr[:20000]), dim=1); fte = F.normalize(feats_cpu(model.backbone, Xte), dim=1)
+    ytr = torch.from_numpy(Ytr[:20000]); yte = torch.from_numpy(Yte); correct = 0; C = int(Ytr.max()) + 1
+    for i in range(0, fte.shape[0], 1000):
+        sim = fte[i:i + 1000] @ ftr.T; s, j = sim.topk(k, dim=1)
+        w = torch.exp(s / T); votes = torch.zeros(sim.shape[0], C)
+        votes.scatter_add_(1, ytr[j], w)
+        correct += int((votes.argmax(1) == yte[i:i + 1000]).sum())
+    return correct / fte.shape[0]
+
+def linear_probe(model, epochs=30, bs=1024, sub=None, chunk=1000):
+    """Logistic regression on frozen, standardized backbone features of clean images (features on the chip, fit on the CPU)."""
+    with EVAL(): return _linear_probe(model, epochs, bs, sub, chunk)
+def _linear_probe(model, epochs, bs, sub, chunk):
+    with torch.no_grad():
+        ntr = Xtr.shape[0] if sub is None else min(sub, Xtr.shape[0])
+        ftr, fte = feats_cpu(model.backbone, Xtr[:ntr], chunk), feats_cpu(model.backbone, Xte, chunk)
+        ytr_ = torch.from_numpy(Ytr[:ntr]); yte = torch.from_numpy(Yte)
+        mu, sd = ftr.mean(0), ftr.std(0) + 1e-6; ftr, fte = (ftr - mu) / sd, (fte - mu) / sd
+    nc = int(Ytr.max()) + 1; g = torch.Generator().manual_seed(0)
+    with torch.enable_grad():
+        lin = nn.Linear(ftr.shape[1], nc); opt = torch.optim.AdamW(lin.parameters(), lr=1e-3, weight_decay=1e-4)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs * ((ftr.shape[0] + bs - 1) // bs))
+        for _ in range(epochs):
+            perm = torch.randperm(ftr.shape[0], generator=g)
+            for i in range(0, ftr.shape[0], bs):
+                j = perm[i:i + bs]; loss = F.cross_entropy(lin(ftr[j]), ytr_[j])
+                opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+    with torch.no_grad():
+        return float((lin(fte).argmax(1) == yte).float().mean())
+
+@torch.no_grad()
+def loop_gain(student, teacher, center, tau_t, smin, tau_s, n=16384):
+    """gamma = lambda_max(J_s^-1/2 J_t J_s^-1/2) on 1-perp (well-supported dims); softmaxes on the chip, float64 algebra on the CPU."""
+    if K > 4096: raise RuntimeError("gamma skipped for K > 4096")
+    n = min(n, Xtr.shape[0]); qs, ps = [], []
+    with EVAL():
+        for i in range(0, n, 2048):
+            xn, k = _pad(np.array(Xtr[i:min(i + 2048, n)]), 2048 if n > 2048 else n)
+            xb = todev(xn)
+            qs.append(torch.softmax((teacher(augment(xb, smin)) - center) / tau_t, 1).float().cpu()[:k])
+            ps.append(torch.softmax(student(augment(xb, smin)) / tau_s, 1).float().cpu()[:k])
+    q, p = torch.cat(qs).double(), torch.cat(ps).double(); del qs, ps
+    Jt = (torch.diag(q.mean(0)) - q.T @ q / n) / tau_t; Js = (torch.diag(p.mean(0)) - p.T @ p / n) / tau_s
+    del q, p
+    P = torch.eye(K, dtype=torch.float64) - 1.0 / K
+    Js, Jt = P @ Js @ P, P @ Jt @ P
+    ev, V = torch.linalg.eigh(Js); keep = ev > 1e-3 * ev.max()
+    Vi = V[:, keep] / torch.sqrt(ev[keep])
+    return float(torch.linalg.eigvalsh(Vi.T @ Jt @ Vi).max()), int(keep.sum())
+
+def _has_bn(m): return any(isinstance(x, nn.modules.batchnorm._BatchNorm) for x in m.modules())
+
+def run(cfg):
+    global AUG, K, BS, LR
+    if cfg.get("kick"): raise NotImplementedError("kick runs are GPU-only")
+    seed_all(cfg["seed"]); gcpu = torch.Generator().manual_seed(cfg["seed"] + 100)
+    K = cfg.get("K", 4096); BS = BS_OVERRIDE or cfg.get("bs", 256); LR = 5e-4 * cfg.get("lr_mult", 1.0)
+    use_data(cfg.get("data", "in100")); TAU_S = cfg.get("tau_s", 0.1); AUG = AUGS[cfg.get("aug", "default")]
+    ibot = cfg.get("ibot", False); E = EPOCHS_OVERRIDE or cfg["epochs"]
+    student = Net(cfg.get("arch", "vits96"), ibot=ibot).to(dev)          # built on the CPU: same init as the GPU runs per seed
+    teacher = copy.deepcopy(student); [p.requires_grad_(False) for p in teacher.parameters()]
+    s_fwd, t_fwd = _compile(student), _compile(teacher)          # training forwards; evaluation uses the plain modules
+    s_ibot, t_ibot = (_compile(student.fwd_ibot), _compile(teacher.fwd_ibot)) if ibot else (None, None)
+    smin, beta, m = cfg["smin"], cfg["beta"], cfg["m"]; norm = cfg.get("norm", "center")
+    rcp = cfg.get("recipe", False); beta0 = beta; nloc = cfg.get("n_local", 0); lsz = cfg.get("local_size", 16)
+    rec = dict(cfg=cfg, hist=[], backend=BACKEND, prec=PREC, mode=MODE, compile=COMPILE, autocast=AUTOCAST, torch=torch.__version__)
+    if not BENCH:
+        rec["rho_init_backbone"] = rho_of(lambda x: student.backbone(x), smin)
+        rec["rho_init_z"] = rho_of(lambda x: student(x, feats=True)[2], smin)
+    params_reg = [p for n_, p in student.named_parameters() if p.ndim > 1]
+    params_nr = [p for n_, p in student.named_parameters() if p.ndim <= 1]
+    opt = AdamWT([(params_reg, WD), (params_nr, 0.0)], lr=LR)
+    center = torch.zeros(1, K, device=dev)
+    N = Xtr.shape[0]; spe = N // BS; total = spe * E; warm_lr = 2 * spe
+    warm_tau = cfg["warm_ep"] * spe
+    tau_dev = torch.zeros((), device=dev); cur_tau = None; cur_lr = None
+    beta_dev = torch.tensor(float(beta), device=dev); cur_beta = beta
+    tp_list = list(teacher.parameters()); sp_list = list(student.parameters())
+    step = 0; t0 = time.time(); diverged = False; tep = time.time()
+    for ep in range(E):
+        perm = torch.randperm(N, generator=gcpu).numpy()
+        lsum = torch.zeros((), device=dev)
+        for it in range(spe):
+            tau_t = cfg["tau1"] + (cfg["tau0"] - cfg["tau1"]) * max(0.0, 1 - step / max(warm_tau, 1))
+            if tau_t != cur_tau: AdamWT._set(tau_dev, tau_t); cur_tau = tau_t
+            cosf = 0.5 * (1 + math.cos(math.pi * step / total))
+            if rcp:
+                beta = 1 - (1 - beta0) * cosf
+                lr_now = LR * min(1.0, (step + 1) / warm_lr) if step < warm_lr else 1e-6 + (LR - 1e-6) * 0.5 * (1 + math.cos(math.pi * (step - warm_lr) / max(total - warm_lr, 1)))
+                opt.set_wd(0, 0.4 + (WD - 0.4) * cosf)
+            else:
+                lr_now = LR * min(1.0, (step + 1) / warm_lr)
+            if lr_now != cur_lr: opt.set_lr(lr_now); cur_lr = lr_now
+            if beta != cur_beta: AdamWT._set(beta_dev, beta); cur_beta = beta
+            idx = perm[it * BS:(it + 1) * BS]; MB = min(cfg.get("micro", BS), BS); nmb = (BS + MB - 1) // MB
+            opt.zero_grad(); tsum = None; tcnt = 0; lacc = None
+            for mi in range(0, BS, MB):
+                xb = todev(Xtr[np.sort(idx[mi:mi + MB])])
+                v1 = augment(xb, smin); v2 = augment(xb, smin)
+                with torch.no_grad():
+                    if ibot: (t1, tp1, _), (t2, tp2, _) = t_ibot(v1), t_ibot(v2)
+                    else: t1, t2 = t_fwd(v1), t_fwd(v2)
+                t1, t2 = t1.float(), t2.float()
+                if norm == "sk":
+                    q1, q2 = sinkhorn(torch.cat([t1, t2]) / tau_dev).split(t1.shape[0])
+                else:
+                    q1 = torch.softmax((t1 - center) / tau_dev, 1); q2 = torch.softmax((t2 - center) / tau_dev, 1)
+                if ibot:   # iBOT masking: half the images get a random 10-50% of patches masked
+                    nb_, npt = xb.shape[0], student.backbone.cos.shape[0]
+                    def mk():
+                        ratio = torch.where(torch.rand(nb_, device=dev) < 0.5,
+                                            torch.empty(nb_, device=dev).uniform_(0.1, 0.5), torch.zeros(nb_, device=dev))
+                        return torch.rand(nb_, npt, device=dev) < ratio[:, None]
+                    m1_, m2_ = mk(), mk()
+                if ibot: (s1, sp1, f1), (s2, sp2, f2) = s_ibot(v1, m1_), s_ibot(v2, m2_)
+                else: s1, s2 = s_fwd(v1), s_fwd(v2)
+                sl = [s_fwd(augment(xb, 0.05, smax=0.4, out=lsz)) for _ in range(nloc)]
+                ls1 = F.log_softmax(s1.float() / TAU_S, 1); ls2 = F.log_softmax(s2.float() / TAU_S, 1)
+                loss = -0.5 * ((q1 * ls2).sum(1).mean() + (q2 * ls1).sum(1).mean())
+                if ibot:
+                    with torch.no_grad():
+                        Kp = tp1.shape[-1]
+                        qp1 = sinkhorn(tp1.float().reshape(-1, Kp) / tau_dev).view_as(tp1)
+                        qp2 = sinkhorn(tp2.float().reshape(-1, Kp) / tau_dev).view_as(tp2)
+                    def ib(qp, sp, mm):
+                        ce = -(qp * F.log_softmax(sp.float() / TAU_S, -1)).sum(-1)
+                        return (ce * mm).sum() / mm.sum().clamp(min=1)
+                    def koleo(f):
+                        fn = F.normalize(f.float(), dim=1); n_ = fn.shape[0]
+                        d2 = (2 - 2 * fn @ fn.t()).masked_fill(torch.eye(n_, dtype=torch.bool, device=fn.device), 4.0)
+                        return -torch.log(d2.min(1).values.clamp(min=1e-12).sqrt() + 1e-8).mean()
+                    loss = loss + 0.5 * (ib(qp1, sp1, m1_) + ib(qp2, sp2, m2_)) + 0.1 * 0.5 * (koleo(f1) + koleo(f2))
+                if nloc:   # DINO multi-crop: each teacher global view against every other student view
+                    tot = 2 * loss
+                    for s_ in sl:
+                        lsl = F.log_softmax(s_.float() / TAU_S, 1); tot = tot - (q1 * lsl).sum(1).mean() - (q2 * lsl).sum(1).mean()
+                    loss = tot / (2 + 2 * nloc)
+                (loss / nmb).backward()
+                lacc = loss.detach() / nmb if lacc is None else lacc + loss.detach() / nmb
+                with torch.no_grad():
+                    ts = torch.cat([t1, t2]).sum(0, keepdim=True); tsum = ts if tsum is None else tsum + ts; tcnt += 2 * t1.shape[0]
+            torch.nn.utils.clip_grad_norm_(student.parameters(), 3.0)
+            opt.step()
+            with torch.no_grad():
+                torch._foreach_mul_(tp_list, beta_dev)
+                torch._foreach_add_(tp_list, torch._foreach_mul([p.detach() for p in sp_list], 1 - beta_dev))
+                for bt, bs_ in zip(teacher.buffers(), student.buffers()): bt.copy_(bs_)
+                center.mul_(m).add_(tsum / tcnt, alpha=1 - m)
+            lsum = lsum + lacc; step += 1
+            if SYNC and step % SYNC == 0: sync()
+            if BENCH:
+                if step == 1: sync(); bt1 = time.time()
+                if step == 10: sync(); bta = time.time()
+                if step >= BENCH:
+                    sync(); btb = time.time()
+                    res = dict(name=cfg["name"], arch=cfg.get("arch"), arm=cfg.get("arm"), prec=PREC, autocast=AUTOCAST, compile=COMPILE,
+                               mode=MODE, sync_every=SYNC, first_step_s=round(bt1 - t0, 1),
+                               step_ms=round(1000 * (btb - bta) / (BENCH - 10), 1), spe=spe, loss=float(lsum) / step)
+                    res["epoch_s_est"] = round(res["step_ms"] * spe / 1000, 1)
+                    print("BENCH " + json.dumps(res), flush=True); return
+        lval = float(lsum) / spe; tnow = time.time()
+        if not math.isfinite(lval): diverged = True; break
+        hs = head_stats(teacher, center, tau_t, norm); hs.update(epoch=ep + 1, loss=lval, tau_t=tau_t, sec=time.time() - t0,
+                                                                  ep_train_s=tnow - tep, beta=beta, x=(1 - m) / (1 - beta) if beta < 1 else float("inf"))
+        rec["hist"].append(hs); tep = time.time()
+        print(f"{TAG} {cfg['name']} ep{ep+1} loss={hs['loss']:.3f} Hind={hs['Hind']:.2f} Hmean={hs['Hmean']:.2f} "
+              f"nproto={hs['nproto']} top={hs['top']:.2f} uniqW={hs['uniqW']} tau={tau_t:.4f} beta={beta:.5f} x={hs['x']:.3g} "
+              f"{hs['sec']:.0f}s (train {hs['ep_train_s']:.0f}s)", flush=True)
+    rec["diverged"] = diverged
+    if _has_bn(teacher): teacher.eval()   # ViTs: dropout 0 and no BN, so train/eval are identical; staying in train mode avoids
+    rec["knn"] = knn(teacher)             # nn.MultiheadAttention's inference fast path (a fused op the TPU backend may lack)
+    try: rec["lin"] = linear_probe(teacher, **(dict(sub=50000) if cfg.get("data") == "in100" else {})); rec["lin_note"] = "50k subset" if cfg.get("data") == "in100" else ""
+    except Exception as e:
+        rec["lin"] = None; rec["lin_err"] = repr(e)[:500]
+        print(f"{TAG} LINPROBE_ERR {cfg['name']}: {rec['lin_err']}", flush=True)
+    rec["rho_end_backbone"] = rho_of(lambda x: teacher.backbone(x), smin)
+    rec["rho_end_z"] = rho_of(lambda x: teacher(x, feats=True)[2], smin)
+    try:
+        if norm == "sk": raise RuntimeError("no centring loop under SK")
+        rec["gamma"], rec["gamma_dims"] = loop_gain(student, teacher, center, rec["hist"][-1]["tau_t"] if rec["hist"] else cfg["tau1"], smin, TAU_S)
+    except Exception as e:
+        rec["gamma"] = None; rec["gamma_err"] = str(e)
+    rec["final"] = rec["hist"][-1] if rec["hist"] else None
+    with open(f"{OUT}/results_w{WID}.jsonl", "a") as f: f.write(json.dumps(rec) + "\n")
+    print(f"{TAG} DONE {cfg['name']} knn={rec['knn']:.3f} lin={rec['lin']} rho_init(bb/z)={rec['rho_init_backbone']:.3f}/{rec['rho_init_z']:.3f} "
+          f"rho_end(bb/z)={rec['rho_end_backbone']:.3f}/{rec['rho_end_z']:.3f} gamma={rec['gamma']}", flush=True)
+
+def main():
+    allc = json.load(open(CONFIGS))
+    configs = [c for i, c in enumerate(allc) if c.get("worker", i % NW) == WID]
+    print(f"{TAG} start backend={BACKEND} dev={dev} prec={PREC} autocast={AUTOCAST or 'off'} compile={COMPILE} mode={MODE} sync_every={SYNC} torch={torch.__version__} "
+          f"threads={torch.get_num_threads()} configs={[c['name'] for c in configs]}", flush=True)
+    for cfg in configs:
+        t1 = time.time()
+        try: run(cfg)
+        except Exception: print(f"{TAG} FAILED {cfg['name']}\n" + traceback.format_exc(), flush=True)
+        print(f"{TAG} run {cfg['name']} took {time.time() - t1:.0f}s", flush=True)
+
+if __name__ == "__main__":
+    main()

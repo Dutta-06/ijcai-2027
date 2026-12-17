@@ -1,0 +1,157 @@
+[tpu0] B14_vitb16x_ours_s0 ep1 loss=7.203 Hind=0.76 Hmean=0.82 nproto=8 top=0.47 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 266s (train 250s)
+[tpu0] B14_vitb16x_ours_s0 ep2 loss=7.278 Hind=0.82 Hmean=0.89 nproto=18 top=0.36 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 490s (train 222s)
+[tpu0] B14_vitb16x_ours_s0 ep3 loss=6.332 Hind=0.64 Hmean=0.73 nproto=8 top=0.36 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 715s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep4 loss=6.347 Hind=0.67 Hmean=0.79 nproto=16 top=0.25 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 940s (train 223s)
+[tpu0] B14_vitb16x_ours_s0 ep5 loss=5.901 Hind=0.54 Hmean=0.70 nproto=16 top=0.23 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1164s (train 222s)
+[tpu0] B14_vitb16x_ours_s0 ep6 loss=4.924 Hind=0.49 Hmean=0.67 nproto=24 top=0.17 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1390s (train 225s)
+[tpu0] B14_vitb16x_ours_s0 ep7 loss=4.686 Hind=0.44 Hmean=0.63 nproto=27 top=0.16 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1616s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep8 loss=4.711 Hind=0.41 Hmean=0.61 nproto=28 top=0.26 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1840s (train 223s)
+[tpu0] B14_vitb16x_ours_s0 ep9 loss=4.248 Hind=0.40 Hmean=0.60 nproto=21 top=0.17 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2065s (train 223s)
+[tpu0] B14_vitb16x_ours_s0 ep10 loss=4.421 Hind=0.36 Hmean=0.58 nproto=28 top=0.17 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2288s (train 221s)
+[tpu0] B14_vitb16x_ours_s0 ep11 loss=4.189 Hind=0.37 Hmean=0.60 nproto=30 top=0.16 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2511s (train 221s)
+[tpu0] B14_vitb16x_ours_s0 ep12 loss=4.393 Hind=0.34 Hmean=0.58 nproto=35 top=0.13 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2734s (train 221s)
+[tpu0] B14_vitb16x_ours_s0 ep13 loss=3.898 Hind=0.37 Hmean=0.61 nproto=50 top=0.14 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2960s (train 225s)
+[tpu0] B14_vitb16x_ours_s0 ep14 loss=4.031 Hind=0.32 Hmean=0.58 nproto=44 top=0.15 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3185s (train 223s)
+[tpu0] B14_vitb16x_ours_s0 ep15 loss=4.062 Hind=0.40 Hmean=0.66 nproto=59 top=0.15 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3410s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep16 loss=4.201 Hind=0.34 Hmean=0.59 nproto=51 top=0.18 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3636s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep17 loss=3.949 Hind=0.38 Hmean=0.63 nproto=54 top=0.18 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3860s (train 223s)
+[tpu0] B14_vitb16x_ours_s0 ep18 loss=4.156 Hind=0.33 Hmean=0.62 nproto=72 top=0.14 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4087s (train 225s)
+[tpu0] B14_vitb16x_ours_s0 ep19 loss=3.991 Hind=0.37 Hmean=0.66 nproto=84 top=0.09 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4313s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep20 loss=4.313 Hind=0.37 Hmean=0.67 nproto=100 top=0.14 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4540s (train 225s)
+[tpu0] B14_vitb16x_ours_s0 ep21 loss=4.002 Hind=0.32 Hmean=0.62 nproto=88 top=0.17 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4763s (train 222s)
+[tpu0] B14_vitb16x_ours_s0 ep22 loss=4.216 Hind=0.35 Hmean=0.65 nproto=112 top=0.20 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4987s (train 222s)
+[tpu0] B14_vitb16x_ours_s0 ep23 loss=4.056 Hind=0.35 Hmean=0.67 nproto=126 top=0.11 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5209s (train 220s)
+[tpu0] B14_vitb16x_ours_s0 ep24 loss=4.296 Hind=0.32 Hmean=0.64 nproto=136 top=0.11 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5435s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep25 loss=4.145 Hind=0.32 Hmean=0.64 nproto=132 top=0.21 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5661s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep26 loss=4.054 Hind=0.29 Hmean=0.61 nproto=160 top=0.15 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5887s (train 224s)
+[tpu0] B14_vitb16x_ours_s0 ep27 loss=4.062 Hind=0.35 Hmean=0.69 nproto=218 top=0.15 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6113s (train 225s)
+[tpu0] B14_vitb16x_ours_s0 ep28 loss=4.174 Hind=0.29 Hmean=0.60 nproto=167 top=0.16 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6338s (train 223s)
+[tpu0] B14_vitb16x_ours_s0 ep29 loss=4.034 Hind=0.26 Hmean=0.59 nproto=183 top=0.28 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6564s (train 225s)
+[tpu0] B14_vitb16x_ours_s0 ep30 loss=3.965 Hind=0.34 Hmean=0.71 nproto=202 top=0.06 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6787s (train 221s)
+[tpu0] DONE B14_vitb16x_ours_s0 knn=0.040 lin=0.0746 rho_init(bb/z)=0.832/0.777 rho_end(bb/z)=0.908/0.897 gamma=6.05
+[tpu0] B14_vitb16x_ema_s0 ep1 loss=2.179 Hind=0.01 Hmean=0.02 nproto=2 top=0.97 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 223s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep2 loss=0.138 Hind=0.00 Hmean=0.01 nproto=2 top=0.98 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 447s (train 223s)
+[tpu0] B14_vitb16x_ema_s0 ep3 loss=0.139 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 674s (train 225s)
+[tpu0] B14_vitb16x_ema_s0 ep4 loss=0.060 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 898s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep5 loss=0.310 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1122s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep6 loss=0.093 Hind=0.08 Hmean=0.08 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1345s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep7 loss=0.906 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1572s (train 225s)
+[tpu0] B14_vitb16x_ema_s0 ep8 loss=0.009 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1795s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep9 loss=0.001 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2020s (train 223s)
+[tpu0] B14_vitb16x_ema_s0 ep10 loss=0.007 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2242s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep11 loss=1.931 Hind=0.76 Hmean=0.76 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2466s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep12 loss=2.007 Hind=0.10 Hmean=0.10 nproto=1 top=1.00 uniqW=4095 tau=0.0400 beta=0.93788 x=0.161 2690s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep13 loss=0.498 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2916s (train 225s)
+[tpu0] B14_vitb16x_ema_s0 ep14 loss=0.020 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3139s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep15 loss=0.014 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3362s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep16 loss=1.906 Hind=0.67 Hmean=0.67 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3587s (train 223s)
+[tpu0] B14_vitb16x_ema_s0 ep17 loss=0.584 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3810s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep18 loss=0.003 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 4034s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep19 loss=0.002 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 4258s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep20 loss=0.017 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 4484s (train 224s)
+[tpu0] B14_vitb16x_ema_s0 ep21 loss=1.860 Hind=0.76 Hmean=0.76 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 4710s (train 225s)
+[tpu0] B14_vitb16x_ema_s0 ep22 loss=2.376 Hind=0.12 Hmean=0.12 nproto=1 top=1.00 uniqW=4095 tau=0.0400 beta=0.93788 x=0.161 4935s (train 223s)
+[tpu0] B14_vitb16x_ema_s0 ep23 loss=0.448 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 5161s (train 224s)
+[tpu0] B14_vitb16x_ema_s0 ep24 loss=0.010 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 5387s (train 224s)
+[tpu0] B14_vitb16x_ema_s0 ep25 loss=0.036 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 5611s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep26 loss=1.356 Hind=0.06 Hmean=0.06 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 5837s (train 225s)
+[tpu0] B14_vitb16x_ema_s0 ep27 loss=0.050 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 6060s (train 221s)
+[tpu0] B14_vitb16x_ema_s0 ep28 loss=0.004 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 6287s (train 225s)
+[tpu0] B14_vitb16x_ema_s0 ep29 loss=0.004 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 6511s (train 222s)
+[tpu0] B14_vitb16x_ema_s0 ep30 loss=0.050 Hind=0.02 Hmean=0.02 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 6738s (train 225s)
+[tpu0] DONE B14_vitb16x_ema_s0 knn=0.027 lin=0.0552 rho_init(bb/z)=0.832/0.777 rho_end(bb/z)=0.795/0.351 gamma=20.75
+[tpu0] B14_vitb16x_ours_s1 ep1 loss=7.383 Hind=0.81 Hmean=0.87 nproto=17 top=0.44 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 226s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep2 loss=7.330 Hind=0.90 Hmean=0.92 nproto=8 top=0.58 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 449s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep3 loss=7.221 Hind=0.72 Hmean=0.79 nproto=6 top=0.78 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 675s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep4 loss=5.481 Hind=0.48 Hmean=0.57 nproto=9 top=0.30 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 898s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep5 loss=5.924 Hind=0.71 Hmean=0.81 nproto=6 top=0.31 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1121s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep6 loss=6.659 Hind=0.69 Hmean=0.80 nproto=10 top=0.26 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1344s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep7 loss=6.038 Hind=0.66 Hmean=0.77 nproto=7 top=0.23 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1568s (train 223s)
+[tpu0] B14_vitb16x_ours_s1 ep8 loss=6.348 Hind=0.71 Hmean=0.81 nproto=9 top=0.26 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 1794s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep9 loss=6.017 Hind=0.60 Hmean=0.73 nproto=10 top=0.19 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2020s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep10 loss=5.611 Hind=0.57 Hmean=0.69 nproto=8 top=0.34 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2247s (train 225s)
+[tpu0] B14_vitb16x_ours_s1 ep11 loss=5.779 Hind=0.64 Hmean=0.75 nproto=10 top=0.23 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2474s (train 225s)
+[tpu0] B14_vitb16x_ours_s1 ep12 loss=5.675 Hind=0.54 Hmean=0.66 nproto=13 top=0.42 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2701s (train 225s)
+[tpu0] B14_vitb16x_ours_s1 ep13 loss=5.722 Hind=0.71 Hmean=0.80 nproto=7 top=0.45 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 2926s (train 223s)
+[tpu0] B14_vitb16x_ours_s1 ep14 loss=6.757 Hind=0.72 Hmean=0.80 nproto=8 top=0.26 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3151s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep15 loss=6.451 Hind=0.77 Hmean=0.86 nproto=9 top=0.36 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3373s (train 220s)
+[tpu0] B14_vitb16x_ours_s1 ep16 loss=6.658 Hind=0.62 Hmean=0.73 nproto=11 top=0.25 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3600s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep17 loss=6.765 Hind=0.65 Hmean=0.75 nproto=10 top=0.48 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 3826s (train 225s)
+[tpu0] B14_vitb16x_ours_s1 ep18 loss=6.414 Hind=0.77 Hmean=0.87 nproto=12 top=0.35 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4049s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep19 loss=6.273 Hind=0.59 Hmean=0.71 nproto=9 top=0.35 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4275s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep20 loss=6.528 Hind=0.72 Hmean=0.82 nproto=12 top=0.28 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4498s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep21 loss=6.662 Hind=0.63 Hmean=0.74 nproto=8 top=0.40 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4720s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep22 loss=6.196 Hind=0.73 Hmean=0.84 nproto=11 top=0.54 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 4942s (train 220s)
+[tpu0] B14_vitb16x_ours_s1 ep23 loss=6.749 Hind=0.80 Hmean=0.89 nproto=17 top=0.23 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5169s (train 225s)
+[tpu0] B14_vitb16x_ours_s1 ep24 loss=7.228 Hind=0.76 Hmean=0.87 nproto=17 top=0.25 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5395s (train 224s)
+[tpu0] B14_vitb16x_ours_s1 ep25 loss=7.185 Hind=0.83 Hmean=0.92 nproto=13 top=0.26 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5619s (train 223s)
+[tpu0] B14_vitb16x_ours_s1 ep26 loss=7.374 Hind=0.82 Hmean=0.92 nproto=30 top=0.24 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 5842s (train 221s)
+[tpu0] B14_vitb16x_ours_s1 ep27 loss=7.231 Hind=0.79 Hmean=0.91 nproto=23 top=0.24 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6065s (train 222s)
+[tpu0] B14_vitb16x_ours_s1 ep28 loss=6.958 Hind=0.75 Hmean=0.87 nproto=20 top=0.39 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6289s (train 222s)
+[tpu0] B14_vitb16x_ours_s1 ep29 loss=7.072 Hind=0.73 Hmean=0.87 nproto=22 top=0.18 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6513s (train 223s)
+[tpu0] B14_vitb16x_ours_s1 ep30 loss=7.070 Hind=0.78 Hmean=0.90 nproto=29 top=0.34 uniqW=4096 tau=0.0400 beta=0.93788 x=2.39 6737s (train 223s)
+[tpu0] DONE B14_vitb16x_ours_s1 knn=0.022 lin=0.0416 rho_init(bb/z)=0.841/0.798 rho_end(bb/z)=0.733/0.707 gamma=4.66
+[tpu0] B14_vitb16x_ema_s1 ep1 loss=1.838 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 223s (train 221s)
+[tpu0] B14_vitb16x_ema_s1 ep2 loss=0.009 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 447s (train 222s)
+[tpu0] B14_vitb16x_ema_s1 ep3 loss=0.003 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 673s (train 224s)
+[tpu0] B14_vitb16x_ema_s1 ep4 loss=0.009 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 899s (train 224s)
+[tpu0] B14_vitb16x_ema_s1 ep5 loss=1.532 Hind=0.90 Hmean=0.90 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1125s (train 225s)
+[tpu0] B14_vitb16x_ema_s1 ep6 loss=1.845 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1352s (train 225s)
+[tpu0] B14_vitb16x_ema_s1 ep7 loss=0.002 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1576s (train 223s)
+[tpu0] B14_vitb16x_ema_s1 ep8 loss=0.001 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 1799s (train 221s)
+[tpu0] B14_vitb16x_ema_s1 ep9 loss=0.004 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2023s (train 222s)
+[tpu0] B14_vitb16x_ema_s1 ep10 loss=0.535 Hind=0.64 Hmean=0.64 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2247s (train 222s)
+[tpu0] B14_vitb16x_ema_s1 ep11 loss=1.263 Hind=0.05 Hmean=0.05 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2472s (train 223s)
+[tpu0] B14_vitb16x_ema_s1 ep12 loss=0.084 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2697s (train 223s)
+[tpu0] B14_vitb16x_ema_s1 ep13 loss=0.002 Hind=0.00 Hmean=0.00 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 2922s (train 223s)
+[tpu0] B14_vitb16x_ema_s1 ep14 loss=0.017 Hind=0.01 Hmean=0.01 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3147s (train 223s)
+[tpu0] B14_vitb16x_ema_s1 ep15 loss=2.144 Hind=0.81 Hmean=0.81 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3373s (train 224s)
+[tpu0] B14_vitb16x_ema_s1 ep16 loss=2.349 Hind=0.11 Hmean=0.11 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3597s (train 223s)
+[tpu0] B14_vitb16x_ema_s1 ep17 loss=0.532 Hind=0.02 Hmean=0.02 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 3822s (train 223s)
+[tpu0] B14_vitb16x_ema_s1 ep25-29: nproto 1, top 1.00 every epoch (Hind .00-.13)
+[tpu0] B14_vitb16x_ema_s1 ep30 loss=2.314 Hind=0.19 Hmean=0.19 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=0.161 6750s (train 223s)
+[tpu0] DONE B14_vitb16x_ema_s1 knn=0.037 lin=0.0696 rho_init(bb/z)=0.841/0.798 rho_end(bb/z)=0.915/0.515 gamma=2.69
+--- B14b worker (/content/b14b/b14b.log) started ~18:05 UTC, configs B14_vitb1x_s0, B14c_vitb16x_dinodef_ours_s0, B14c_vitb16x_dinodef_ema_s0
+[tpu0] B14_vitb1x_s0 ep1 loss=6.607 Hind=0.44 Hmean=0.69 nproto=87 top=0.18 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 300s (train 285s)
+[tpu0] B14_vitb1x_s0 ep2 loss=4.630 Hind=0.30 Hmean=0.70 nproto=216 top=0.06 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 542s (train 240s)
+[tpu0] B14_vitb1x_s0 ep3 loss=3.858 Hind=0.21 Hmean=0.69 nproto=302 top=0.03 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 780s (train 236s)
+[tpu0] B14_vitb1x_s0 ep4 loss=3.517 Hind=0.17 Hmean=0.70 nproto=388 top=0.03 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 1018s (train 236s)
+[tpu0] B14_vitb1x_s0 ep5 loss=3.391 Hind=0.15 Hmean=0.71 nproto=437 top=0.02 uniqW=2524 x=2.5 1256s
+[tpu0] B14_vitb1x_s0 ep6 loss=3.291 Hind=0.14 Hmean=0.71 nproto=459 top=0.02 uniqW=1344 x=2.5 1494s
+[tpu0] B14_vitb1x_s0 ep7 loss=3.215 Hind=0.13 Hmean=0.72 nproto=479 top=0.02 uniqW=974 x=2.5 1734s
+[tpu0] B14_vitb1x_s0 ep8 loss=3.145 Hind=0.13 Hmean=0.72 nproto=478 top=0.02 uniqW=809 x=2.5 1974s
+[tpu0] B14_vitb1x_s0 ep9 loss=3.078 Hind=0.13 Hmean=0.72 nproto=477 top=0.01 uniqW=700 x=2.5 2212s
+[tpu0] B14_vitb1x_s0 ep10 loss=3.020 Hind=0.12 Hmean=0.72 nproto=479 top=0.01 uniqW=637 x=2.5 2451s
+[tpu0] B14_vitb1x_s0 ep11 loss=2.970 Hind=0.12 Hmean=0.72 nproto=470 top=0.01 uniqW=604 x=2.5 2690s
+[tpu0] B14_vitb1x_s0 ep12 loss=2.914 Hind=0.12 Hmean=0.72 nproto=471 top=0.01 uniqW=590 x=2.5 2927s
+[tpu0] B14_vitb1x_s0 ep13 loss=2.866 Hind=0.11 Hmean=0.72 nproto=470 top=0.01 uniqW=575 x=2.5 3165s
+[tpu0] B14_vitb1x_s0 ep14 loss=2.824 Hind=0.11 Hmean=0.72 nproto=473 top=0.01 uniqW=557 x=2.5 3405s
+[tpu0] B14_vitb1x_s0 ep15 loss=2.780 Hind=0.11 Hmean=0.72 nproto=479 top=0.01 uniqW=549 x=2.5 3642s
+[tpu0] B14_vitb1x_s0 ep16 loss=2.740 Hind=0.11 Hmean=0.72 nproto=469 top=0.01 uniqW=540 x=2.5 3883s
+[tpu0] B14_vitb1x_s0 ep17-29: nproto 467-481, top .01, Hind .09-.11, loss 2.68 -> 2.24
+[tpu0] B14_vitb1x_s0 ep30 loss=2.211 Hind=0.09 Hmean=0.72 nproto=471 top=0.01 uniqW=519 tau=0.0400 beta=0.99600 x=2.5 7231s (train 238s)
+[tpu0] DONE B14_vitb1x_s0 knn=0.086 lin=0.1864 rho_init(bb/z)=0.832/0.777 rho_end(bb/z)=0.974/0.968 gamma=2.34
+[tpu0] B14c_vitb16x_dinodef_ours_s0 ep1 loss=7.788 Hind=0.91 Hmean=0.96 nproto=29 top=0.18 uniqW=4096 tau=0.0400 beta=0.93788 x=13.1 224s (train 223s)
+[tpu0] B14c_vitb16x_dinodef_ours_s0 ep2 nproto=64 top=0.11 Hind=0.85 | ep3 85 .16 .80 | ep4 115 .13 .71 | ep5 138 .08 .64
+[tpu0] B14c_vitb16x_dinodef_ours_s0 ep6 142 .06 .61 | ep7 168 .05 .55 | ep8 159 .04 .51 | ep9 158 .03 .47 | ep10 167 .03 .43
+[tpu0] B14c_vitb16x_dinodef_ours_s0 ep11 176 .03 .39 | ep12 200 .03 .37 | ep13 222 .02 .36 | ep14 237 .02 .33 | ep15 239 .02 .31 (loss 4.67, 3363s)
+[tpu0] B14c_vitb16x_dinodef_ours_s0 ep16 241 .03 .29 | ep18 255 .04 .27 | ep20 270 .04 .25 | ep22 280 .04 .23 | ep24 296 .03 .21 (loss 4.06, 5376s)
+[tpu0] B14c_vitb16x_dinodef_ours_s0 ep25 304 .03 .19 | ep26 303 .03 .18 | ep27 303 .03 .18 | ep28 309 .05 .18 | ep29 305 .06 .18
+[tpu0] B14c_vitb16x_dinodef_ours_s0 ep30 loss=3.916 Hind=0.16 Hmean=0.67 nproto=310 top=0.04 uniqW=4096 tau=0.0400 beta=0.93788 x=13.1 6719s (train 223s)
+[tpu0] DONE B14c_vitb16x_dinodef_ours_s0 knn=0.044 lin=0.0806 rho_init(bb/z)=0.832/0.777 rho_end(bb/z)=0.881/0.873 gamma=3.33
+[tpu0] B14c_vitb16x_dinodef_ema_s0 ep1 loss=5.465 Hind=0.89 Hmean=0.90 nproto=3 top=0.80 uniqW=4096 tau=0.0400 beta=0.93788 x=1.61 226s (train 224s)
+[tpu0] B14c_vitb16x_dinodef_ema_s0 ep2 loss=5.974 Hind=0.62 Hmean=0.62 nproto=1 top=1.00 uniqW=4096 tau=0.0400 beta=0.93788 x=1.61 452s (train 224s)
+--- RERUN on new runtime (Dec 13, /content/run2/run2.log)
+[tpu0] B14c_vitb16x_dinodef_ema_s0_r2 ep1 loss=5.465 Hind=0.89 Hmean=0.90 nproto=3 top=0.80 x=1.61 258s
+[tpu0] B14c_vitb16x_dinodef_ema_s0_r2 ep2 loss=5.974 Hind=0.62 Hmean=0.62 nproto=1 top=1.00 x=1.61 479s
+[tpu0] B14c_vitb16x_dinodef_ema_s0_r2 ep3 loss=3.759 Hind=0.35 nproto=1 top=1.00 | ep4 4.689 .68 1 1.00 | ep5 4.779 .34 1 1.00 | ep6 2.438 .25 1 1.00 | ep7 4.969 .63 1 1.00 (1583s)
+[tpu0] B14c_vitb16x_dinodef_ema_s0_r2 ep8-11: nproto 1, top 1.00 every epoch (Hind .21-.49), 2468s
+[tpu0] B14c_vitb16x_dinodef_ema_s0_r2 ep12-30: nproto 1 (2 at ep29), top 1.00 (.99 at ep29) every epoch; Hind .09-.84
+[tpu0] DONE B14c_vitb16x_dinodef_ema_s0_r2 knn=0.018 lin=0.0334 rho_init(bb/z)=0.832/0.777 rho_end(bb/z)=0.586/0.348 gamma=36.77
+[tpu0] B14d_vitb16x_dinodef_ours_s1 ep1 loss=7.583 Hind=0.89 nproto=24 top=0.24 | ep2 7.634 .81 45 .16 (473s)
+[tpu0] B14d_vitb16x_dinodef_ours_s1 ep3 93 .10 | ep5 146 .07 | ep8 173 .03 | ep10 196 .02 | ep13 226 .03 | ep15 253 .03 | ep17 293 .03 | ep19 312 .03 (loss 4.29, 4252s)
+[tpu0] B14d_vitb16x_dinodef_ours_s1 ep20-29: nproto 301-363, top .02-.04 | ep30 loss=3.641 Hind=0.15 nproto=361 top=0.02 (6702s)
+[tpu0] DONE B14d_vitb16x_dinodef_ours_s1 knn=0.046 lin=0.0864 rho_init(bb/z)=0.841/0.798 rho_end(bb/z)=0.899/0.895 gamma=3.94
+[tpu0] B14d_vitb16x_dinodef_ema_s1 ep1 loss=4.708 Hind=0.83 nproto=1 top=1.00 | ep2 5.688 .70 1 1.00 | ep3 5.199 .33 1 1.00 (683s)
+[tpu0] B14d_vitb16x_dinodef_ema_s1 ep4-30: nproto 1, top 1.00 every epoch (30/30 epochs dominant)
+[tpu0] DONE B14d_vitb16x_dinodef_ema_s1 knn=0.016 lin=0.0236 rho_init(bb/z)=0.841/0.798 rho_end(bb/z)=0.547/0.261 gamma=22.04

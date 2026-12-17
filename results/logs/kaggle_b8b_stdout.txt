@@ -1,0 +1,59 @@
+PART B: [('I_PD_x2.5', 0), ('I_t0.06_x0.85', 1), ('I_PD_x1.25_seed1', 0), ('I_t0.06_x2.5', 1)]
+ImageNet-100 prepared: train (126689, 3, 96, 96), val (5000, 3, 96, 96)
+ImageNet-100 ready in 164s
+4 configs on 2 GPU(s): ['Tesla T4', 'Tesla T4']
+[gpu1] I_t0.06_x0.85 ep1 loss=8.044 Hind=0.94 Hmean=0.98 nproto=62 top=0.17 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 395s
+[gpu0] I_PD_x2.5 ep1 loss=6.733 Hind=0.49 Hmean=0.71 nproto=94 top=0.28 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 469s
+[gpu1] I_t0.06_x0.85 ep2 loss=7.094 Hind=0.76 Hmean=0.88 nproto=42 top=0.38 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 792s
+[gpu0] I_PD_x2.5 ep2 loss=4.709 Hind=0.30 Hmean=0.70 nproto=227 top=0.05 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 942s
+[gpu1] I_t0.06_x0.85 ep3 loss=6.697 Hind=0.74 Hmean=0.91 nproto=140 top=0.07 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 1188s
+[gpu0] I_PD_x2.5 ep3 loss=3.782 Hind=0.20 Hmean=0.68 nproto=314 top=0.05 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 1416s
+[gpu1] I_t0.06_x0.85 ep4 loss=6.381 Hind=0.64 Hmean=0.88 nproto=212 top=0.07 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 1585s
+[gpu0] I_PD_x2.5 ep4 loss=3.501 Hind=0.17 Hmean=0.71 nproto=412 top=0.03 uniqW=4085 tau=0.0400 beta=0.99600 x=2.5 1889s
+[gpu1] I_t0.06_x0.85 ep5 loss=5.835 Hind=0.56 Hmean=0.85 nproto=258 top=0.04 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 1981s
+[gpu0] I_PD_x2.5 ep5 loss=3.349 Hind=0.15 Hmean=0.71 nproto=452 top=0.02 uniqW=2107 tau=0.0400 beta=0.99600 x=2.5 2361s
+[gpu1] I_t0.06_x0.85 ep6 loss=5.438 Hind=0.51 Hmean=0.85 nproto=398 top=0.05 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 2378s
+[gpu1] I_t0.06_x0.85 ep7 loss=5.227 Hind=0.47 Hmean=0.85 nproto=449 top=0.02 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 2776s
+[gpu0] I_PD_x2.5 ep6 loss=3.247 Hind=0.14 Hmean=0.71 nproto=462 top=0.01 uniqW=1215 tau=0.0400 beta=0.99600 x=2.5 2835s
+[gpu1] I_t0.06_x0.85 ep8 loss=4.967 Hind=0.43 Hmean=0.84 nproto=512 top=0.01 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 3174s
+[gpu0] I_PD_x2.5 ep7 loss=3.163 Hind=0.13 Hmean=0.72 nproto=464 top=0.01 uniqW=876 tau=0.0400 beta=0.99600 x=2.5 3308s
+[gpu1] I_t0.06_x0.85 ep9 loss=4.750 Hind=0.40 Hmean=0.84 nproto=584 top=0.02 uniqW=4019 tau=0.0600 beta=0.99600 x=0.85 3572s
+[gpu0] I_PD_x2.5 ep8 loss=3.096 Hind=0.13 Hmean=0.72 nproto=480 top=0.01 uniqW=725 tau=0.0400 beta=0.99600 x=2.5 3781s
+[gpu1] I_t0.06_x0.85 ep10 loss=4.540 Hind=0.38 Hmean=0.83 nproto=619 top=0.01 uniqW=3489 tau=0.0600 beta=0.99600 x=0.85 3969s
+[gpu1] LINPROBE_ERR I_t0.06_x0.85: OutOfMemoryError('CUDA out of memory. Tried to allocate 382.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 316.81 MiB is free. Including non-PyTorch memory, this process has 14.25 GiB memory in use. Of the allocated memory 10.98 GiB is allocated by PyTorch, and 3.12 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https:/
+[gpu1] DONE I_t0.06_x0.85 knn=0.064 lin=0.13779999315738678 rho_init(bb/z)=0.812/0.785 rho_end(bb/z)=0.958/0.957 gamma=2.7132480270023205
+[gpu0] I_PD_x2.5 ep9 loss=3.026 Hind=0.12 Hmean=0.72 nproto=477 top=0.01 uniqW=646 tau=0.0400 beta=0.99600 x=2.5 4251s
+[gpu1] I_t0.06_x2.5 ep1 loss=8.115 Hind=0.95 Hmean=0.99 nproto=123 top=0.25 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 396s
+[gpu0] I_PD_x2.5 ep10 loss=2.966 Hind=0.12 Hmean=0.72 nproto=479 top=0.01 uniqW=607 tau=0.0400 beta=0.99600 x=2.5 4726s
+[gpu0] LINPROBE_ERR I_PD_x2.5: OutOfMemoryError('CUDA out of memory. Tried to allocate 382.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 316.81 MiB is free. Including non-PyTorch memory, this process has 14.25 GiB memory in use. Of the allocated memory 10.98 GiB is allocated by PyTorch, and 3.12 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https:/
+[gpu0] DONE I_PD_x2.5 knn=0.064 lin=0.13920000195503235 rho_init(bb/z)=0.812/0.785 rho_end(bb/z)=0.955/0.953 gamma=3.042583564423715
+[gpu1] I_t0.06_x2.5 ep2 loss=7.700 Hind=0.84 Hmean=0.96 nproto=167 top=0.23 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 791s
+[gpu1] I_t0.06_x2.5 ep3 loss=7.031 Hind=0.75 Hmean=0.93 nproto=263 top=0.12 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 1188s
+[gpu0] I_PD_x1.25_seed1 ep1 loss=5.332 Hind=0.21 Hmean=0.43 nproto=22 top=0.22 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 471s
+[gpu1] I_t0.06_x2.5 ep4 loss=6.531 Hind=0.66 Hmean=0.91 nproto=366 top=0.07 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 1584s
+[gpu0] I_PD_x1.25_seed1 ep2 loss=2.522 Hind=0.12 Hmean=0.42 nproto=48 top=0.17 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 941s
+[gpu1] I_t0.06_x2.5 ep5 loss=6.080 Hind=0.59 Hmean=0.89 nproto=442 top=0.04 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 1981s
+[gpu0] I_PD_x1.25_seed1 ep3 loss=1.995 Hind=0.09 Hmean=0.40 nproto=49 top=0.12 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 1411s
+[gpu1] I_t0.06_x2.5 ep6 loss=5.687 Hind=0.53 Hmean=0.88 nproto=525 top=0.03 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 2378s
+[gpu0] I_PD_x1.25_seed1 ep4 loss=1.838 Hind=0.09 Hmean=0.41 nproto=56 top=0.13 uniqW=4096 tau=0.0400 beta=0.99600 x=1.25 1881s
+[gpu1] I_t0.06_x2.5 ep7 loss=5.351 Hind=0.48 Hmean=0.87 nproto=599 top=0.02 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 2775s
+[gpu0] I_PD_x1.25_seed1 ep5 loss=1.782 Hind=0.08 Hmean=0.40 nproto=53 top=0.13 uniqW=3669 tau=0.0400 beta=0.99600 x=1.25 2352s
+[gpu1] I_t0.06_x2.5 ep8 loss=5.083 Hind=0.44 Hmean=0.87 nproto=651 top=0.02 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 3172s
+[gpu1] I_t0.06_x2.5 ep9 loss=4.859 Hind=0.41 Hmean=0.86 nproto=709 top=0.02 uniqW=3991 tau=0.0600 beta=0.99600 x=2.5 3569s
+[gpu0] I_PD_x1.25_seed1 ep6 loss=1.646 Hind=0.08 Hmean=0.42 nproto=60 top=0.15 uniqW=1450 tau=0.0400 beta=0.99600 x=1.25 2822s
+[gpu1] I_t0.06_x2.5 ep10 loss=4.665 Hind=0.39 Hmean=0.86 nproto=758 top=0.02 uniqW=3459 tau=0.0600 beta=0.99600 x=2.5 3966s
+[gpu1] LINPROBE_ERR I_t0.06_x2.5: OutOfMemoryError('CUDA out of memory. Tried to allocate 382.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 132.81 MiB is free. Including non-PyTorch memory, this process has 14.43 GiB memory in use. Of the allocated memory 12.74 GiB is allocated by PyTorch, and 1.53 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https:/
+[gpu0] I_PD_x1.25_seed1 ep7 loss=1.859 Hind=0.07 Hmean=0.40 nproto=67 top=0.31 uniqW=603 tau=0.0400 beta=0.99600 x=1.25 3292s
+[gpu1] DONE I_t0.06_x2.5 knn=0.066 lin=0.14139999449253082 rho_init(bb/z)=0.812/0.785 rho_end(bb/z)=0.958/0.958 gamma=2.467697718847315
+[gpu0] I_PD_x1.25_seed1 ep8 loss=1.674 Hind=0.09 Hmean=0.48 nproto=79 top=0.10 uniqW=379 tau=0.0400 beta=0.99600 x=1.25 3765s
+[gpu0] I_PD_x1.25_seed1 ep9 loss=1.846 Hind=0.08 Hmean=0.47 nproto=85 top=0.12 uniqW=275 tau=0.0400 beta=0.99600 x=1.25 4239s
+[gpu0] I_PD_x1.25_seed1 ep10 loss=1.883 Hind=0.08 Hmean=0.49 nproto=86 top=0.06 uniqW=229 tau=0.0400 beta=0.99600 x=1.25 4714s
+[gpu0] LINPROBE_ERR I_PD_x1.25_seed1: OutOfMemoryError('CUDA out of memory. Tried to allocate 382.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 132.81 MiB is free. Including non-PyTorch memory, this process has 14.43 GiB memory in use. Of the allocated memory 12.74 GiB is allocated by PyTorch, and 1.53 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https:/
+[gpu0] DONE I_PD_x1.25_seed1 knn=0.056 lin=0.11899999529123306 rho_init(bb/z)=0.807/0.783 rho_end(bb/z)=0.949/0.947 gamma=3.6820596038192726
+worker return codes [0, 0]
+pixel rho: {}
+name                       knn   lin  Hind  Hmean nproto   top rho0_bb rho0_z rhoE_bb rhoE_z  gamma
+I_PD_x1.25_seed1         0.056 0.119  0.08   0.49     86  0.06   0.807  0.783   0.949  0.947   3.68
+I_PD_x2.5                0.064 0.139  0.12   0.72    479  0.01   0.812  0.785   0.955  0.953   3.04
+I_t0.06_x0.85            0.064 0.138  0.38   0.83    619  0.01   0.812  0.785   0.958  0.957   2.71
+I_t0.06_x2.5             0.066 0.141  0.39   0.86    758  0.02   0.812  0.785   0.958  0.958   2.47

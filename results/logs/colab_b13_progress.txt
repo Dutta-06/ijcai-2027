@@ -1,0 +1,94 @@
+# B13 launched 07:02 UTC 2026-12-11 (user runtime)
+[gpu0] I_PD_x4.0_seed1 ep1 loss=7.009 Hind=0.58 Hmean=0.81 nproto=147 top=0.11 uniqW=4096 tau=0.0400 beta=0.99600 x=4 421s
+[gpu0] I_PD_x4.0_seed1 ep2 loss=5.103 Hind=0.33 Hmean=0.75 nproto=283 top=0.03 uniqW=4096 tau=0.0400 beta=0.99600 x=4 849s
+[gpu0] I_PD_x4.0_seed1 ep3 loss=4.180 Hind=0.22 Hmean=0.74 nproto=430 top=0.02 uniqW=4096 tau=0.0400 beta=0.99600 x=4 1277s
+[gpu0] I_PD_x4.0_seed1 ep4 loss=3.740 Hind=0.17 Hmean=0.74 nproto=510 top=0.02 uniqW=4037 tau=0.0400 beta=0.99600 x=4 1706s
+[gpu0] I_PD_x4.0_seed1 ep5 loss=3.535 Hind=0.16 Hmean=0.74 nproto=551 top=0.01 uniqW=1891 tau=0.0400 beta=0.99600 x=4 2135s
+[gpu0] I_PD_x4.0_seed1 ep6 loss=3.406 Hind=0.14 Hmean=0.74 nproto=560 top=0.01 uniqW=1173 tau=0.0400 beta=0.99600 x=4 2563s
+[gpu0] I_PD_x4.0_seed1 ep7 loss=3.319 Hind=0.14 Hmean=0.75 nproto=572 top=0.01 uniqW=927 tau=0.0400 beta=0.99600 x=4 2993s
+[gpu0] I_PD_x4.0_seed1 ep8 loss=3.244 Hind=0.13 Hmean=0.75 nproto=575 top=0.01 uniqW=814 tau=0.0400 beta=0.99600 x=4 3422s
+[gpu0] I_PD_x4.0_seed1 ep9 loss=3.179 Hind=0.13 Hmean=0.75 nproto=581 top=0.01 uniqW=752 tau=0.0400 beta=0.99600 x=4 3851s
+[gpu0] I_PD_x4.0_seed1 ep10 loss=3.119 Hind=0.13 Hmean=0.75 nproto=575 top=0.01 uniqW=725 tau=0.0400 beta=0.99600 x=4 4280s
+[gpu0] DONE I_PD_x4.0_seed1 knn=0.064 lin=0.1356000006198883 rho_init(bb/z)=0.803/0.778 rho_end(bb/z)=0.955/0.953 gamma=3.180834900308022
+[gpu0] I_PD_x0.75_seed1 ep1 loss=3.024 Hind=0.04 Hmean=0.13 nproto=6 top=0.54 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 426s
+[gpu0] I_PD_x0.75_seed1 ep2 loss=1.183 Hind=0.10 Hmean=0.18 nproto=9 top=0.68 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 852s
+[gpu0] I_PD_x0.75_seed1 ep3 loss=1.056 Hind=0.05 Hmean=0.21 nproto=8 top=0.39 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 1279s
+[gpu0] I_PD_x0.75_seed1 ep4 loss=0.898 Hind=0.02 Hmean=0.11 nproto=4 top=0.54 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 1708s
+[gpu0] I_PD_x0.75_seed1 ep5 loss=0.611 Hind=0.03 Hmean=0.13 nproto=5 top=0.57 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 2136s
+[gpu0] I_PD_x0.75_seed1 ep6 loss=1.624 Hind=0.06 Hmean=0.23 nproto=11 top=0.29 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 2565s
+[gpu0] I_PD_x0.75_seed1 ep7 loss=1.011 Hind=0.05 Hmean=0.24 nproto=9 top=0.28 uniqW=4094 tau=0.0400 beta=0.99600 x=0.75 2993s
+[gpu0] I_PD_x0.75_seed1 ep1 loss=3.024 Hind=0.04 Hmean=0.13 nproto=6 top=0.54 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 411s
+[gpu0] I_PD_x0.75_seed1 ep2 loss=1.183 Hind=0.10 Hmean=0.18 nproto=9 top=0.68 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 827s
+[gpu0] I_PD_x0.75_seed1 ep3 loss=1.059 Hind=0.05 Hmean=0.21 nproto=8 top=0.39 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 1245s
+[gpu0] I_PD_x0.75_seed1 ep4 loss=0.922 Hind=0.02 Hmean=0.12 nproto=4 top=0.55 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 1662s
+[gpu0] I_PD_x0.75_seed1 ep5 loss=0.636 Hind=0.04 Hmean=0.14 nproto=5 top=0.57 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 2080s
+# relaunch 13:37 UTC 2026-12-11
+[gpu0] I_PD_x0.75_seed1 ep1 loss=3.024 Hind=0.04 Hmean=0.13 nproto=6 top=0.54 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 443s
+[gpu0] I_PD_x0.75_seed1 ep2 loss=1.183 Hind=0.10 Hmean=0.18 nproto=9 top=0.68 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 926s
+[gpu0] I_PD_x0.75_seed1 ep3 loss=1.059 Hind=0.05 Hmean=0.21 nproto=8 top=0.39 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 1410s
+[gpu0] I_PD_x0.75_seed1 ep4 loss=0.922 Hind=0.02 Hmean=0.12 nproto=4 top=0.55 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 1895s
+[gpu0] I_PD_x0.75_seed1 ep5 loss=0.636 Hind=0.04 Hmean=0.14 nproto=5 top=0.57 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 2379s
+[gpu0] I_PD_x0.75_seed1 ep6 loss=1.606 Hind=0.07 Hmean=0.26 nproto=10 top=0.23 uniqW=4096 tau=0.0400 beta=0.99600 x=0.75 2865s
+[gpu0] I_PD_x0.75_seed1 ep7 loss=1.144 Hind=0.05 Hmean=0.23 nproto=10 top=0.34 uniqW=4094 tau=0.0400 beta=0.99600 x=0.75 3349s
+[gpu0] I_PD_x0.75_seed1 ep8 loss=0.874 Hind=0.06 Hmean=0.23 nproto=9 top=0.31 uniqW=2926 tau=0.0400 beta=0.99600 x=0.75 3835s
+[gpu0] I_PD_x0.75_seed1 ep9 loss=0.746 Hind=0.03 Hmean=0.17 nproto=7 top=0.39 uniqW=1172 tau=0.0400 beta=0.99600 x=0.75 4323s
+[gpu0] I_PD_x0.75_seed1 ep10 loss=0.877 Hind=0.05 Hmean=0.20 nproto=5 top=0.35 uniqW=679 tau=0.0400 beta=0.99600 x=0.75 4810s
+[gpu0] DONE I_PD_x0.75_seed1 knn=0.037 lin=0.0938 rho_init(bb/z)=0.803/0.778 rho_end(bb/z)=0.950/0.947 gamma=2.659
+[gpu0] I_PD_x2.5_seed1 ep1 loss=6.502 Hind=0.47 Hmean=0.70 nproto=55 top=0.15 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 484s
+[gpu0] I_PD_x2.5_seed1 ep2 loss=4.555 Hind=0.29 Hmean=0.68 nproto=196 top=0.05 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 966s
+[gpu0] I_PD_x2.5_seed1 ep3 loss=3.812 Hind=0.20 Hmean=0.68 nproto=315 top=0.04 uniqW=4096 tau=0.0400 beta=0.99600 x=2.5 1445s
+[gpu0] I_PD_x2.5_seed1 ep4 loss=3.472 Hind=0.17 Hmean=0.70 nproto=404 top=0.02 uniqW=4093 tau=0.0400 beta=0.99600 x=2.5 1922s
+[gpu0] I_PD_x2.5_seed1 ep5 loss=3.330 Hind=0.15 Hmean=0.71 nproto=416 top=0.02 uniqW=2175 tau=0.0400 beta=0.99600 x=2.5 2406s
+[gpu0] I_PD_x2.5_seed1 ep6 loss=3.234 Hind=0.14 Hmean=0.71 nproto=442 top=0.02 uniqW=1103 tau=0.0400 beta=0.99600 x=2.5 2893s
+[gpu0] I_PD_x2.5_seed1 ep7 loss=3.158 Hind=0.13 Hmean=0.71 nproto=458 top=0.02 uniqW=833 tau=0.0400 beta=0.99600 x=2.5 3382s
+[gpu0] I_PD_x2.5_seed1 ep8 loss=3.089 Hind=0.13 Hmean=0.72 nproto=463 top=0.01 uniqW=694 tau=0.0400 beta=0.99600 x=2.5 3873s
+[gpu0] I_PD_x2.5_seed1 ep9 loss=3.026 Hind=0.12 Hmean=0.72 nproto=463 top=0.01 uniqW=624 tau=0.0400 beta=0.99600 x=2.5 4365s
+[gpu0] I_PD_x2.5_seed1 ep10 loss=2.974 Hind=0.12 Hmean=0.72 nproto=467 top=0.01 uniqW=595 tau=0.0400 beta=0.99600 x=2.5 4855s
+[gpu0] DONE I_PD_x2.5_seed1 knn=0.064 lin=0.1348 rho_init(bb/z)=0.803/0.778 rho_end(bb/z)=0.955/0.953 gamma=3.121
+[gpu0] I_t0.06_x2.5_seed1 ep1 loss=8.108 Hind=0.95 Hmean=0.99 nproto=135 top=0.18 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 486s
+[gpu0] I_t0.06_x2.5_seed1 ep2 loss=7.723 Hind=0.84 Hmean=0.96 nproto=194 top=0.15 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 973s
+[gpu0] I_t0.06_x2.5_seed1 ep3 loss=7.029 Hind=0.75 Hmean=0.93 nproto=280 top=0.11 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 1460s
+[gpu0] I_t0.06_x2.5_seed1 ep4 loss=6.520 Hind=0.66 Hmean=0.91 nproto=364 top=0.03 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 1946s
+[gpu0] I_t0.06_x2.5_seed1 ep5 loss=6.040 Hind=0.58 Hmean=0.89 nproto=471 top=0.03 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 2433s
+[gpu0] I_t0.06_x2.5_seed1 ep6 loss=5.653 Hind=0.52 Hmean=0.88 nproto=536 top=0.02 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 2916s
+[gpu0] I_t0.06_x2.5_seed1 ep7 loss=5.332 Hind=0.48 Hmean=0.87 nproto=600 top=0.01 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 3405s
+[gpu0] I_t0.06_x2.5_seed1 ep8 loss=5.070 Hind=0.44 Hmean=0.87 nproto=650 top=0.01 uniqW=4096 tau=0.0600 beta=0.99600 x=2.5 3895s
+[gpu0] I_t0.06_x2.5_seed1 ep9 loss=4.859 Hind=0.41 Hmean=0.87 nproto=714 top=0.01 uniqW=4025 tau=0.0600 beta=0.99600 x=2.5 4386s
+[gpu0] I_t0.06_x2.5_seed1 ep10 loss=4.690 Hind=0.38 Hmean=0.86 nproto=779 top=0.01 uniqW=3501 tau=0.0600 beta=0.99600 x=2.5 4876s
+[gpu0] DONE I_t0.06_x2.5_seed1 knn=0.064 lin=0.1358 rho_init(bb/z)=0.803/0.778 rho_end(bb/z)=0.957/0.957 gamma=2.617
+[gpu0] I_t0.06_x0.4_seed1 ep1 loss=7.796 Hind=0.90 Hmean=0.94 nproto=26 top=0.34 uniqW=4096 tau=0.0600 beta=0.99600 x=0.4 486s
+[gpu0] I_t0.06_x0.4_seed1 ep2 loss=6.755 Hind=0.61 Hmean=0.74 nproto=18 top=0.23 uniqW=4096 tau=0.0600 beta=0.99600 x=0.4 974s
+[gpu0] I_t0.06_x0.4_seed1 ep3 loss=4.264 Hind=0.40 Hmean=0.58 nproto=30 top=0.18 uniqW=4096 tau=0.0600 beta=0.99600 x=0.4 1456s
+[gpu0] I_t0.06_x0.4_seed1 ep4 loss=4.305 Hind=0.48 Hmean=0.70 nproto=59 top=0.15 uniqW=4096 tau=0.0600 beta=0.99600 x=0.4 1943s
+[gpu0] I_t0.06_x0.4_seed1 ep5 loss=4.306 Hind=0.32 Hmean=0.56 nproto=68 top=0.25 uniqW=4096 tau=0.0600 beta=0.99600 x=0.4 2430s
+[gpu0] I_t0.06_x0.4_seed1 ep6 loss=3.149 Hind=0.29 Hmean=0.56 nproto=71 top=0.11 uniqW=4096 tau=0.0600 beta=0.99600 x=0.4 2916s
+[gpu0] I_t0.06_x0.4_seed1 ep7 loss=3.167 Hind=0.29 Hmean=0.57 nproto=101 top=0.19 uniqW=4096 tau=0.0600 beta=0.99600 x=0.4 3404s
+[gpu0] I_t0.06_x0.4_seed1 ep8 loss=3.181 Hind=0.26 Hmean=0.57 nproto=106 top=0.08 uniqW=4094 tau=0.0600 beta=0.99600 x=0.4 3889s
+[gpu0] I_t0.06_x0.4_seed1 ep9 loss=2.867 Hind=0.26 Hmean=0.58 nproto=110 top=0.07 uniqW=3829 tau=0.0600 beta=0.99600 x=0.4 4374s
+[gpu0] I_t0.06_x0.4_seed1 ep10 loss=3.008 Hind=0.24 Hmean=0.55 nproto=95 top=0.07 uniqW=3320 tau=0.0600 beta=0.99600 x=0.4 4862s
+[gpu0] DONE I_t0.06_x0.4_seed1 knn=0.055 lin=0.126 rho_init(bb/z)=0.803/0.778 rho_end(bb/z)=0.956/0.955 gamma=2.299
+[gpu0] I_t0.06_x0.85_seed1 ep1 loss=8.029 Hind=0.94 Hmean=0.98 nproto=54 top=0.24 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 484s
+[gpu0] I_t0.06_x0.85_seed1 ep2 loss=7.362 Hind=0.77 Hmean=0.90 nproto=44 top=0.21 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 967s
+[gpu0] I_t0.06_x0.85_seed1 ep3 loss=6.672 Hind=0.73 Hmean=0.91 nproto=169 top=0.13 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 1453s
+[gpu0] I_t0.06_x0.85_seed1 ep4 loss=6.367 Hind=0.64 Hmean=0.88 nproto=215 top=0.05 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 1939s
+[gpu0] I_t0.06_x0.85_seed1 ep5 loss=5.800 Hind=0.55 Hmean=0.85 nproto=286 top=0.04 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 2423s
+[gpu0] I_t0.06_x0.85_seed1 ep6 loss=5.417 Hind=0.51 Hmean=0.86 nproto=401 top=0.02 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 2912s
+[gpu0] I_t0.06_x0.85_seed1 ep7 loss=5.173 Hind=0.46 Hmean=0.85 nproto=486 top=0.02 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 3400s
+[gpu0] I_t0.06_x0.85_seed1 ep8 loss=4.955 Hind=0.43 Hmean=0.85 nproto=572 top=0.02 uniqW=4096 tau=0.0600 beta=0.99600 x=0.85 3889s
+[gpu0] I_t0.06_x0.85_seed1 ep9 loss=4.749 Hind=0.40 Hmean=0.85 nproto=623 top=0.02 uniqW=4044 tau=0.0600 beta=0.99600 x=0.85 4377s
+[gpu0] I_t0.06_x0.85_seed1 ep10 loss=4.583 Hind=0.38 Hmean=0.84 nproto=677 top=0.02 uniqW=3515 tau=0.0600 beta=0.99600 x=0.85 4864s
+[gpu0] DONE I_t0.06_x0.85_seed1 knn=0.063 lin=0.1358 rho_init(bb/z)=0.803/0.778 rho_end(bb/z)=0.958/0.957 gamma=2.422
+[gpu0] KB16_emarule_m0.9_seed1 ep1 loss=7.726 Hind=0.81 Hmean=0.81 nproto=2 top=0.80 uniqW=4096 tau=0.0410 beta=0.93790 x=1.61 72s
+[gpu0] KB16_emarule_m0.9_seed1 ep2 loss=6.669 Hind=0.61 Hmean=0.67 nproto=3 top=0.51 uniqW=4096 tau=0.0420 beta=0.93794 x=1.61 137s
+[gpu0] KB16_emarule_m0.9_seed1 ep3 loss=4.765 Hind=0.39 Hmean=0.46 nproto=3 top=0.60 uniqW=4096 tau=0.0430 beta=0.93802 x=1.61 201s
+[gpu0] KB16_emarule_m0.9_seed1 ep4 loss=4.161 Hind=0.46 Hmean=0.54 nproto=3 top=0.52 uniqW=4096 tau=0.0440 beta=0.93813 x=1.62 266s
+[gpu0] KB16_emarule_m0.9_seed1 ep5 loss=4.758 Hind=0.64 Hmean=0.74 nproto=7 top=0.29 uniqW=4096 tau=0.0450 beta=0.93826 x=1.62 331s
+[gpu0] KB16_emarule_m0.9_seed1 ep6 loss=4.659 Hind=0.50 Hmean=0.62 nproto=9 top=0.36 uniqW=4096 tau=0.0460 beta=0.93843 x=1.62 395s
+[gpu0] KB16_emarule_m0.9_seed1 ep7 loss=5.007 Hind=0.48 Hmean=0.60 nproto=8 top=0.44 uniqW=4096 tau=0.0470 beta=0.93863 x=1.63 460s
+[gpu0] KB16_emarule_m0.9_seed1 ep8 loss=4.694 Hind=0.44 Hmean=0.58 nproto=12 top=0.27 uniqW=4096 tau=0.0480 beta=0.93886 x=1.64 525s
+[gpu0] KB16_emarule_m0.9_seed1 ep9 loss=4.899 Hind=0.58 Hmean=0.72 nproto=15 top=0.20 uniqW=4096 tau=0.0490 beta=0.93911 x=1.64 590s
+[gpu0] KB16_emarule_m0.9_seed1 ep10 loss=5.102 Hind=0.49 Hmean=0.65 nproto=17 top=0.23 uniqW=4096 tau=0.0500 beta=0.93940 x=1.65 656s
+[gpu0] KB16_emarule_m0.9_seed1 ep11 loss=5.437 Hind=0.56 Hmean=0.73 nproto=19 top=0.31 uniqW=4096 tau=0.0510 beta=0.93971 x=1.66 721s
+[gpu0] KB16_emarule_m0.9_seed1 ep31 loss=5.835 Hind=0.60 Hmean=0.90 nproto=445 top=0.04 uniqW=4038 tau=0.0700 beta=0.95147 x=2.06 2031s
+[gpu0] KB16_emarule_m0.9_seed1 ep33 loss=5.795 Hind=0.59 Hmean=0.90 nproto=471 top=0.04 uniqW=4019 tau=0.0700 beta=0.95312 x=2.13 2162s
+[gpu0] KB16_emarule_m0.9_seed1 ep57 loss=5.304 Hind=0.52 Hmean=0.89 nproto=656 top=0.03 uniqW=3672 tau=0.0700 beta=0.97570 x=4.11 3732s
