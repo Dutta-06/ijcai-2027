@@ -23,7 +23,7 @@ for healthy, col, mk, lab in ((True, BLUE, "o", "healthy"), (False, ORANGE, "x",
 ax.axvline(1.0, color=INK, lw=0.8, ls="--", zorder=2)
 ax.axvspan(1.0, 1.2, color="#efefef", zorder=1)
 ax.set_xscale("log"); ax.set_yticks(range(len(betas))); ax.set_yticklabels([f"{b:g}" for b in betas])
-ax.set_xlabel(r"$x/x^\ast$"); ax.set_ylabel(r"teacher EMA $\beta$")
+ax.set_xlabel(r"$x/x^\ast$"); ax.set_ylabel(r"teacher momentum $\beta$")
 ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, frameon=False, handletextpad=0.3, columnspacing=1.0, borderaxespad=0.1)
@@ -36,9 +36,9 @@ def series(path, name):
         m = re.search(rf"\] {re.escape(name)} ep(\d+) .*?nproto=(\d+) top=([\d.]+)", line)
         if m: d[int(m[1])] = (int(m[2]), float(m[3]))
     return sorted(d.items())
-runs = [("8x, existing rule", f"{LOGS}/kaggle_b7_stdout.txt", "KB8_emarule_m0.9", AQUA, "-"),
-        ("16x, existing rule", f"{LOGS}/kaggle_b7_stdout.txt", "KB16_emarule_m0.9", YELLOW, "-"),
-        ("32x, existing rule", f"{LOGS}/kaggle_b6a_stdout.txt", "KB32_emarule_m0.9", ORANGE, "-"),
+runs = [("8x, standard rule", f"{LOGS}/kaggle_b7_stdout.txt", "KB8_emarule_m0.9", AQUA, "-"),
+        ("16x, standard rule", f"{LOGS}/kaggle_b7_stdout.txt", "KB16_emarule_m0.9", YELLOW, "-"),
+        ("32x, standard rule", f"{LOGS}/kaggle_b6a_stdout.txt", "KB32_emarule_m0.9", ORANGE, "-"),
         ("32x, ours", f"{LOGS}/kaggle_b7_stdout.txt", "KB32_ours_m0.9pow32_seed1", BLUE, "-")]
 fig, ax = plt.subplots(figsize=(3.3, 1.9))
 for lab, p, n, col, ls in runs:
