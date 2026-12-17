@@ -1797,3 +1797,28 @@ Predictions:
 - B23: ImageNet-1k zip downloaded 18:16-18:34 UTC (166.5 GB; 1,281,167 train, 50,000 val). The thread-based prep ran at ~300 img/s (GIL-bound), so it was restarted at 18:43 with a 10-process pool (~2,500 img/s). B23_in100_vits16x_ours_ep100 at ep37 (18:44): nproto 375, top .02.
 - B19 COMPLETE (log saved 18:52 UTC; scoring pending). B22 launched on Kaggle 2xT4 as dino-b22 at 18:52 UTC (script md5 ddee9708...; GPU quota 25.3 of 45 h used before launch). B23 ImageNet-1k prep at 257k/1.28M train images at 18:52 (~470 img/s: the train set is read in shuffled order, so zip reads are random seeks), expected done ~19:30, before the ImageNet-100 run ends (~19:50).
 - B23 19:05 UTC: ImageNet-1k prep at 577k/1.28M train images (~490 img/s, 0 bad so far), expected done ~19:30; ImageNet-100 ours at ep59, nproto 365, top .02. 69 GB disk free (zip kept).
+
+## B19 RESULTS (Kaggle dino-b19, COMPLETE; log kaggle_b19_stdout.txt; scored 2026-12-17 19:10 UTC)
+| run                           | epochs | label | nproto end | max top | kNN   | linear | note |
+|-------------------------------|--------|-------|------------|---------|-------|--------|------|
+| B19_vits16x_ours_adamw_seed1  | 30     | H     | 359        | .29     | .051  | .096   | |
+| B19_vits16x_ema_adamw_seed1   | 30     | P     | 19         | .52     | .024  | .042   | 4-8 prototypes in epochs 1-10 |
+| B19_KB8_ours                  | 100    | H     | 854        | .21     | .861  | .886   | |
+| B19_KB24_ours                 | 100    | H     | 942        | .44     | .843  | .871   | onset dip to 9 prototypes, recovered by ep10 |
+| B19_KB32_fixedm0.5            | 100    | H     | 778        | .52     | .828  | .851   | onset dip to 2 prototypes at ep2, 407 by ep30 |
+| B19_KB32_fixedm0.8            | 6      | D->div| 5          | 1.00    | .308  | .295   | top 1.00 at ep1, loss NaN after ep6 (diverged) |
+| B19_C100_KB32_emarule         | 6      | D->div| 1          | 1.00    | .098  | .126   | top 1.00 from ep1, diverged after ep6 |
+| B19_C100_KB32_ours            | 100    | H     | 854        | .42     | .411  | .534   | onset dip to 9 prototypes, recovered |
+Scores (11 of 11 held):
+- V1 HELD (359 >= 92, top <= .29). V2 HELD (final 19 < 92, and top .52 >= .4 at ep2). V3 HELD (.051 > .024).
+- K1 HELD for both (8x: 854, kNN .861; 24x: 942, kNN .843; top < .9 throughout).
+- K2 HELD (778 >= 423, kNN .828 >= .75), despite the teacher being outside the validated range.
+- K3 HELD (top 1.00 at ep1). Final state: diverged after 6 epochs, like the 24x and 32x standard-rule runs.
+- C1 HELD (top 1.00 at ep1; kNN .098 vs .411, 31 points). C2 HELD (never dominant; 854 vs 1 prototypes).
+Reading (as written beforehand for K2+K3): a fixed smaller centre momentum works exactly when it meets the condition
+with the fast-teacher margin (m .5: x/x* 2.77, healthy; m .8: x/x* 1.11, collapses and diverges), so the condition, not
+the particular rule, is what matters. m -> m^k is the choice that keeps x near its base value.
+Two-seed means for the ViT-S AdamW 16x row of Table 1: ours kNN 5.1, linear 9.7, prototypes 342; standard rule kNN
+2.25, linear 4.0, prototypes 1 (seed 0) and 19 (seed 1).
+Not predicted, noted: our rule at 24x and 32x (CIFAR-10 and CIFAR-100) shows an onset dip to about 9 prototypes before
+recovering by epoch 10, as the 32x CIFAR-10 runs did; at 8x there is no dip (minimum 25).
