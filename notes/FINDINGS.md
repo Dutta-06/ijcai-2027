@@ -1872,3 +1872,11 @@ Consequence for the paper: the standard rule at 16x has x = 1.07 x*, below the m
 which explains its collapse directly. Our rule keeps x at 8.7 x* (16x) and 5.35 x* (32x), far above every crossing.
 Three-seed means for the CIFAR-10 32x row: standard kNN 28.8, linear 24.7, prototypes 2; ours kNN 83.5, linear 86.0,
 prototypes 887; gain 54.7 points.
+## B23 RESULT 3: B23_in1k_vits16x_ema (ImageNet-1k, ViT-S/8 64 px, 16x, standard rule; 20:36:26-21:26:00 UTC)
+nproto 63, 89, 99, 106, 108 over epochs 1-5 (ours: 312, 352, 352, 349, 349); top <= .23 every epoch (never dominant);
+Hmean .46-.54 (ours .68); kNN .019 (ours .030), linear .047 (ours .068); rho_end_z .937.
+- I3 HELD (.030 > .019).
+- I2: top never reached .4, so I2 rests on the final label, which waits for the 1x reference (cut-off .4 x its count).
+  The standard rule ends with 108 prototypes, 3.2 times fewer than ours: partial collapse in kind, not dominant.
+- Contrast with ImageNet-100 at the same x (1 prototype for most of 30 epochs): on ImageNet-1k the standard rule at
+  x = 1.07 x* settles in partial rather than dominant collapse within 5 epochs.
