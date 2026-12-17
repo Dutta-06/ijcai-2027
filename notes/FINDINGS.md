@@ -1880,3 +1880,12 @@ Hmean .46-.54 (ours .68); kNN .019 (ours .030), linear .047 (ours .068); rho_end
   The standard rule ends with 108 prototypes, 3.2 times fewer than ours: partial collapse in kind, not dominant.
 - Contrast with ImageNet-100 at the same x (1 prototype for most of 30 epochs): on ImageNet-1k the standard rule at
   x = 1.07 x* settles in partial rather than dominant collapse within 5 epochs.
+## B23 RESULT 4: B23_in1k_vits1x (ImageNet-1k, ViT-S/8 64 px, base batch 256, x = 25; 21:26:00-22:20:42 UTC)
+nproto 570, 580, 538, 540, 535; top <= .03; kNN .048, linear .104. Cut-off for the 16x runs = .4 x 535 = 214.
+ImageNet-1k scores (4 of 4 held):
+- I1 HELD: ours 349 >= 214 (H), top <= .03 every epoch.
+- I2 HELD: standard rule 108 < 214 (P, partial collapse); its top never reached .4, so it holds on the final label only.
+- I3 HELD: kNN .030 > .019 (linear .068 > .047).
+- I4 HELD: the 1x reference ends H.
+Large-batch cost at 5 epochs: ours reaches 3.0% kNN against 4.8% at the base batch (16x fewer updates).
+The last job, B23_in100_vits16x_ema_ep100, started 22:20:42; at ep7-8 it has 1 prototype with top 1.00.
