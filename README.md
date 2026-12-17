@@ -66,6 +66,7 @@ results/logs/       per-epoch training logs (stdout of every session)
 results/records/    per-run result records (JSONL) and the TPU parity summary
 results/analysis/   saved outputs of the analysis scripts
 notes/              FINDINGS (pre-registrations and results, chronological), THEORY, MASTER_TABLE
+  literature/       literature review and novelty check behind the positioning
 ```
 
 ## Reproduce the numbers
