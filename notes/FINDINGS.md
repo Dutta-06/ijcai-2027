@@ -1835,3 +1835,7 @@ linear .162 (50k subset), rho_end_z .952, gamma 2.03. Final label H (376 >= 179)
 - L2 and L3 wait for B23_in100_vits16x_ema_ep100 (last in the queue).
 - Queue: B23_in1k_vits16x_ours started 19:45:13 UTC; ImageNet-1k prep finished with 0 bad images (2,700 s).
   ImageNet-1k ours ep1: 312 prototypes, top .03, 666 s/epoch.
+## B23 RESULT 2: B23_in1k_vits16x_ours (ImageNet-1k, ViT-S/8 64 px, 16x, our rule; 19:45:13-20:36:26 UTC, 3073 s)
+nproto 312, 352, 352, 349, 349 over epochs 1-5; top <= .03 every epoch; kNN .030 (50k bank), linear .068 (50k subset);
+rho_end_z .942. I1 (ours H): top < .9 every epoch HELD; the H label waits for the 1x reference (cut-off .4 x its count).
+The standard-rule run started 20:36:26; its epoch 1 already shows 63 prototypes with top .17 (ours: 312, .03).

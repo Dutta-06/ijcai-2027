@@ -1,0 +1,8 @@
+[cuda0] start backend=cuda dev=cuda prec=medium autocast=bf16 compile=False mode= sync_every=0 torch=2.14.1+cu130 threads=12 configs=['B23_in1k_vits16x_ours']
+[cuda0] B23_in1k_vits16x_ours ep1 loss=4.955 Hind=0.19 Hmean=0.68 nproto=312 top=0.03 uniqW=4096 tau=0.0400 beta=0.93788 x=13.1 666s (train 666s)
+[cuda0] B23_in1k_vits16x_ours ep2 loss=3.342 Hind=0.12 Hmean=0.68 nproto=352 top=0.03 uniqW=3766 tau=0.0400 beta=0.93788 x=13.1 1243s (train 577s)
+[cuda0] B23_in1k_vits16x_ours ep3 loss=3.100 Hind=0.10 Hmean=0.68 nproto=352 top=0.02 uniqW=586 tau=0.0400 beta=0.93788 x=13.1 1819s (train 575s)
+[cuda0] B23_in1k_vits16x_ours ep4 loss=2.877 Hind=0.09 Hmean=0.68 nproto=349 top=0.02 uniqW=403 tau=0.0400 beta=0.93788 x=13.1 2395s (train 575s)
+[cuda0] B23_in1k_vits16x_ours ep5 loss=2.768 Hind=0.09 Hmean=0.68 nproto=349 top=0.02 uniqW=374 tau=0.0400 beta=0.93788 x=13.1 2970s (train 575s)
+[cuda0] DONE B23_in1k_vits16x_ours knn=0.030 lin=0.0675399973988533 rho_init(bb/z)=0.843/0.821 rho_end(bb/z)=0.951/0.942 gamma=2.3035244531271157
+[cuda0] run B23_in1k_vits16x_ours took 3068s
