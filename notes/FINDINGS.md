@@ -2061,3 +2061,20 @@ Colab: B31 on a v5e-1 (4 cells, ~7.5 h) when the user connects one; B32 on an A1
 ## collapse-then-recovery case). B28 now holds only the four CIFAR-100 32x alternatives, two per GPU, published alternatives
 ## first (GPU0 no scaling then fixed .8, GPU1 SK then fixed .5). New md5 51cf5e54...; budget 7 h. R1 to R5 apply to the
 ## CIFAR-100 runs only; the CIFAR-10 parts of R1 are withdrawn unrun. Saves ~4.5 h of Kaggle quota for B30.
+
+## B33: the four alternatives at 16x for the five new families of B25-B27 (Kaggle 2xT4, user's second account).
+## PRE-REGISTERED 2026-12-18 ~09:45 UTC, before launch.
+Purpose: fill the alternative cells of the five new Table 1 rows (user: more models, no empty cells). Built by build_b33.py
+from kaggle_dino_b25.py; same settings as each family's SCL runs in B25-B27 (base batch 64 -> 1024, cosine beta from beta0,
+tau_t .04 -> .07 over 30% of training, cosine wd and lr, lr x2, no local crops, seed 0). No scaling: beta0 .996, m .9.
+SK: beta0 .996^16, Sinkhorn-Knopp in place of centring. Fixed centre: beta0 .996^16, m .8 or .5.
+| session | md5      | budget | GPU0                                      | GPU1                                      |
+|---------|----------|--------|-------------------------------------------|-------------------------------------------|
+| B33a    | 05c1e869 | 11 h   | MobileNetV3/PathMNIST, 30 ep: noscale, SK, m.8, m.5 | MLP-Mixer/EuroSAT, 100 ep: same order |
+| B33b    | 57d8672e | 11 h   | ConvNeXt-T/STL-10, 25 ep: same order      | Swin-T/Tiny-ImageNet, 25 ep: same order   |
+| B33c    | 48c8f200 | 8 h    | MaxViT/Food-101, 35 ep: noscale, m.8      | MaxViT/Food-101: SK, m.5                  |
+Runs that would pass the session budget are skipped (fixed-centre runs last, by design).
+Predictions, per family:
+- T1: SK and both fixed-centre runs never reach top >= .9 and end healthy (cut-off .4 x the family's ours run in B25-B27).
+- T2: no scaling is reported, not predicted.
+- T3: no alternative beats ours on its row by more than 1 point of kNN.
