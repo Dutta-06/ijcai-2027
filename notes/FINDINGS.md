@@ -2154,3 +2154,4 @@ Both pairs consistent with the paper (4/4 each).
 - The three CIFAR-10 2x runs (F3, F4) were SKIPPED by the session guard, which estimates a run from the previous run's
   duration (~3.2 h for ViT-S) although these take ~10 min. Not run, not scored. They go into B29b (kaggle_dino_b29b.py,
   md5 51dc9a9a..., the same three configs, budget 2 h) at the next free slot after the Dec 19 reset; F3 and F4 apply unchanged.
+- B29b LAUNCHED at 16:05 UTC Dec 18 as dino-b29b (md5 51dc9a9a; 4.3 h of this week's quota left, budget 2 h, ~40 min expected).
