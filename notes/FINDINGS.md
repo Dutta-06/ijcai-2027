@@ -2055,3 +2055,9 @@ Colab: B31 on a v5e-1 (4 cells, ~7.5 h) when the user connects one; B32 on an A1
   setup bundle colab_tpu_setup.py (md5 53886720..., uploaded as setup.b64 in 3 chunks, md5 156d3132...), then
   b31_queue_cell.py (md5 bf3da9e2...): configs as B14c (vitb96, bs 4096, micro 128, lr_mult 4, 30 ep, tau .04 constant,
   seed 0), order SK, no scaling, fixed .8, fixed .5; env BACKEND=tpu PREC=medium TPU_MODE=defer SYNC_MICRO=1; log /content/b31/b31.log.
+
+## B28 AMENDMENT (before launch, 2026-12-18 ~10:35 UTC; user: "we can drop res18 cifar 10 batch 16x, 2x and 32x already show
+## two extremes"). The CIFAR-10 16x row leaves Table 1 (its standard-rule runs stay in the record; Fig. 2 and the text keep the
+## collapse-then-recovery case). B28 now holds only the four CIFAR-100 32x alternatives, two per GPU, published alternatives
+## first (GPU0 no scaling then fixed .8, GPU1 SK then fixed .5). New md5 51cf5e54...; budget 7 h. R1 to R5 apply to the
+## CIFAR-100 runs only; the CIFAR-10 parts of R1 are withdrawn unrun. Saves ~4.5 h of Kaggle quota for B30.

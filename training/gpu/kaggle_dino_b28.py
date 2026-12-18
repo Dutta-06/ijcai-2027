@@ -2,7 +2,7 @@
 # Built by build_b25.py from kaggle_dino_b22.py. Gradient accumulation (cfg 'micro'); one update per full batch.
 import os, sys, json, subprocess, time
 PART = "__PART__"
-SESSION_T0 = time.time(); SESSION_BUDGET = 11.5 * 3600   # skip a run that would push this session past the budget
+SESSION_T0 = time.time(); SESSION_BUDGET = 7.0 * 3600   # skip a run that would push this session past the budget
 
 WORKER_SRC = r'''
 import os, sys, json, math, time, copy
@@ -516,10 +516,10 @@ def KBX(k, m, beta, name, gpu, data="c10", norm="center"):
     bs = 64 * k
     return G(name, 0.07, m, beta, 100, data=data, norm=norm, bs=bs, micro=512, lr_mult=(bs / 256) ** 0.5, gpu=gpu, **REC)
 B16, B32 = round(0.996 ** 16, 8), round(0.996 ** 32, 8)
-configs = [KBX(16, 0.9, 0.996, "B28_C10_KB16_noscale", 0), KBX(16, 0.5, B16, "B28_C10_KB16_fixedm0.5", 0),
-           KBX(16, 0.8, B16, "B28_C10_KB16_fixedm0.8", 0), KBX(16, 0.9, B16, "B28_C10_KB16_SK", 0, norm="sk"),
-           KBX(32, 0.9, 0.996, "B28_C100_KB32_noscale", 1, data="c100"), KBX(32, 0.5, B32, "B28_C100_KB32_fixedm0.5", 1, data="c100"),
-           KBX(32, 0.8, B32, "B28_C100_KB32_fixedm0.8", 1, data="c100"), KBX(32, 0.9, B32, "B28_C100_KB32_SK", 1, data="c100", norm="sk")]
+# AMENDED before launch (user: drop the CIFAR-10 16x row): only the CIFAR-100 32x alternatives, two per GPU,
+# published alternatives first on each GPU.
+configs = [KBX(32, 0.9, 0.996, "B28_C100_KB32_noscale", 0, data="c100"), KBX(32, 0.9, B32, "B28_C100_KB32_SK", 1, data="c100", norm="sk"),
+           KBX(32, 0.8, B32, "B28_C100_KB32_fixedm0.8", 0, data="c100"), KBX(32, 0.5, B32, "B28_C100_KB32_fixedm0.5", 1, data="c100")]
 def cost(c): return c["epochs"] * (1.4 if c.get("recipe") else 1.0) * (1.05 if c.get("micro") else 1.0)
 print("configs:", [(c["name"], c["gpu"]) for c in configs], flush=True)
 if SMOKE: configs = [dict(c, epochs=1) for c in configs[:2]]
