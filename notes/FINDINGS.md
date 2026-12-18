@@ -2167,3 +2167,4 @@ Both pairs consistent with the paper (4/4 each).
   pre-registered 1-point bound; fixed .5 (+0.9) and fixed .8 (+0.2) are within it. At 2x from m .99 every alternative
   is healthy and they all land within a few points of each other; the methods separate only at 16x and 32x. Reported
   as a miss in the paper's record.
+- B32 kit ready (2026-12-18 ~19:35 UTC; user: Colab units replenished, start after B31): training/a100/b32_launch_cell.py (md5 88b50b8c) fetches tpu_worker_in1k.py (36004ed6) and prep_in1k.py (324e1e8c, the process-pool version used in B23) from the repo, downloads ImageNet-1k with the user's Kaggle token, and runs no scaling, SK, fixed .8, fixed .5 (ViT-S/8 64 px, batch 4096, 5 epochs, bf16, kNN bank 50k). Scripts named to avoid stdlib clashes (b32_jobs.py).
