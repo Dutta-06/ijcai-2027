@@ -1898,3 +1898,21 @@ drifts from .2-.3 to .99 by ep70 (the single winner's distribution flattens). kN
 - L3 HELD: kNN ours .076 vs standard .023 (5.3 points); linear .162 vs .034.
 B23 complete: 7 of 7 recorded predictions held (I1-I4, L1-L3). Queue done
 at 23:57:03 UTC; A100 used ~6.3 h (~57 units at 9/h). The user was told to disconnect the runtime.
+
+## B22 RESULTS (Kaggle dino-b22, COMPLETE; log kaggle_b22_stdout.txt; scored 2026-12-18 02:15 UTC)
+| run                           | epochs | label | nproto end | max top | Hind end | kNN   | linear |
+|-------------------------------|--------|-------|------------|---------|----------|-------|--------|
+| B22_M_SK_t0.085_ep30          | 30     | U     | 137        | .19     | .89      | .060  | .116   |
+| B22_vits16x_ours_adamw_seed2  | 30     | H     | 361        | .20     | .11      | .055  | .105   |
+| B22_vits16x_ema_adamw_seed2   | 30     | D->P  | 5          | 1.00    | .76      | .022  | .042   |
+SK at .085 trajectory: Hind .99 for epochs 1-5, .98 at ep10, .95 at ep15, .93 at ep20, .91 at ep25, .89 at ep30; first
+epoch with Hind < .9 is ep29; nproto falls from 257 (ep1) to 41 (ep15) and then rises to 137 (ep30).
+- S1, honestly: HELD BY ITS LETTER (Hind .89 > .8 at epoch 30, label U), but the run began to leave the uniform state
+  at epoch 29 by the escape criterion used for every temperature analysis in the paper (some epoch with Hind < .9).
+  So the point prediction from rho at initialisation ("stays uniform", threshold .0775) is NOT supported; the
+  checker's slow-escape band (ratio .85) is, and the interval reading (.0777 to .0966, .085 undecided) is consistent.
+  The paper must say the 30-epoch run began a slow escape at epoch 29.
+- V2 HELD: ours seed 2 ends H (361 >= 92, top <= .20); the standard rule reaches top 1.00 at ep2 and ends with 5
+  prototypes; kNN ours .055 > .022.
+Three-seed means for the ViT-S AdamW 16x row of Table 1: standard kNN 2.2, linear 4.1, prototypes 1, 19 and 5; ours
+kNN 5.2, linear 10.0, prototypes 348; gain 3.0 points (2.3x).
