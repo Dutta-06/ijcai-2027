@@ -1896,5 +1896,5 @@ drifts from .2-.3 to .99 by ep70 (the single winner's distribution flattens). kN
 - L2 HELD: still not healthy at epoch 100 (1 prototype against a cut-off of 179); dominant collapse persists for the
   whole 100 epochs at constant x = 1.61 (1.07 x*).
 - L3 HELD: kNN ours .076 vs standard .023 (5.3 points); linear .162 vs .034.
-B23 complete: 13 of 13 recorded predictions held (I1-I4, L1-L3 and the probe/prep notes are not predictions). Queue done
+B23 complete: 7 of 7 recorded predictions held (I1-I4, L1-L3). Queue done
 at 23:57:03 UTC; A100 used ~6.3 h (~57 units at 9/h). The user was told to disconnect the runtime.
