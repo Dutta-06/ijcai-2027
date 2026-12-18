@@ -2099,3 +2099,13 @@ Final: 45 prototypes, top .18, Hind .90 -> label U (near-uniform). kNN .030, lin
   ended in ERROR within minutes, before any training. The sessions had no internet (pypi.org unresolvable) and no GPU
   ("Torch not compiled with CUDA enabled") although the metadata asked for T4 and internet; most likely the account is
   not phone-verified. No results, no predictions scored. Relaunch unchanged once the user verifies the account ("later").
+
+## B24 RESULT 2: B24_in100_vits16x_ours_sched (our rule under DINO's schedules; 10:05:56-12:01:55 UTC, 6,959 s)
+Log dino/colab_b24_B24_in100_vits16x_ours_sched.txt (md5 c9df4272...), copied to results/logs/.
+nproto 36, 82, 122, 178, 215 (ep 1-5), 311 (ep 10), 396 (ep 16), 462 (ep 28), 459 (ep 30); top <= .29 every epoch (.29 at
+ep 1, <= .12 from ep 2, .04 at the end); Hind .73 at the end -> label H. kNN .044, linear .087 (standard rule .030 / .066).
+- E3 HELD: ours never reached top >= .9 (max .29) and ended healthy (459 >= 92).
+- E4 HELD: kNN .044 > .030 (+1.4 points, 1.5x); linear .087 > .066.
+B24 overall: E1 held, E2 partly held (the standard rule left the onset collapse by epoch 8 but ended near-uniform with 45
+prototypes, not healthy), E3 and E4 held. Under DINO's schedules on ImageNet-100 at 16x, the standard rule does NOT recover
+to a healthy state in 30 epochs, while ours is healthy from the start. Runtime used: L4 08:05-12:06 (user told to disconnect).
