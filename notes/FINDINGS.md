@@ -2137,3 +2137,4 @@ start and recovered under the schedule.
 - Q4 HELD (both): kNN ours .754 vs .535 (+21.9 points) and .816 vs .660 (+15.6); linear +15.1 and +14.8.
 Both pairs consistent with the paper (4/4 each).
 - B29 LAUNCHED early on Kaggle 2xT4 as dino-b29 at 12:26 UTC Dec 18 (md5 0308b8e5; user: 7 h of this week's quota left, 37.2 of 45 h used; budget 6 h). Tonight's 00:10 launch now starts B28 and B26 together.
+- PLAN (user, 2026-12-18): second seeds of the 16x pairs (standard rule and ours, seed 1) for the five new families of B25-B27, 10 runs, when the next weekly Kaggle quota arrives (Dec 26 reset, or earlier on the second account once verified). To be built from build_b25.py with seed=1 and pre-registered with the same Q2-Q4 before launch.
