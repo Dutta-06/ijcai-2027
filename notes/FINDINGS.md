@@ -1941,3 +1941,31 @@ Predictions:
 - E3: ours never reaches top >= .9 and ends healthy (>= 92).
 - E4: final kNN ours >= standard rule. The size of the gap is reported, not predicted (CIFAR-10 at 16x under the recipe:
   +3.1 points with recovery).
+
+## B25 and B26: new model families on new datasets (Kaggle 2xT4). PRE-REGISTERED 2026-12-18 ~09:20 UTC, before launch.
+Purpose: answer the objection that the evidence is mostly ResNet-18 on CIFAR-10 and ViTs on ImageNet. Five families not
+tested before, each on a dataset not used before. Scripts kaggle_dino_b25.py (md5 9d12ac6b...) and kaggle_dino_b26.py
+(md5 aa1e137e...), built by build_b25.py from the B22 worker (new backbones, generic dataset loader, kNN bank and linear
+probe on labelled images only). CPU dry run of all five backbones passed (synthetic data); dataset downloads untested
+here (a failed download skips that dataset's runs and is reported).
+| batch | family                  | model            | dataset (resolution)                 | when |
+|-------|-------------------------|------------------|--------------------------------------|------|
+| B25   | mobile CNN, batch norm  | MobileNetV3-L    | PathMNIST, pathology (64 px), 9 cl.  | now (quota left this week) |
+| B25   | MLP only                | MLP-Mixer /8     | EuroSAT, satellite (64 px), 10 cl.   | now |
+| B26   | modern CNN, layer norm  | ConvNeXt-Tiny    | STL-10 (96 px), +100k unlabelled     | after the quota reset (Dec 19) |
+| B26   | hierarchical attention  | Swin-T           | Tiny-ImageNet (64 px), 200 cl.       | after the reset |
+| B26   | conv + attention hybrid | MaxViT (3 stages)| Food-101 (64 px), 101 cl.            | after the reset |
+Per pair, four runs: a boundary pair at constant settings (beta .996, tau_t .04, x 1.25 and 2.5, batch 256) and a 16x
+pair under DINO's schedules (base batch 64 -> 1024, beta0 .996^16, cosine beta, tau_t .04 -> .07 over 30% of training,
+cosine weight decay and lr, lr x2, no local crops), standard rule (m .9, x 1.61) against ours (m .9^16, x 13.1).
+Epochs: PathMNIST 15 / 30, EuroSAT 30 / 100, STL-10 10 / 25, Tiny-ImageNet 10 / 25, Food-101 10 / 35 (boundary / 16x),
+chosen so the 16x runs make roughly 2,000 to 2,700 updates.
+Checker: x 1.25 UNSTABLE, x 2.5 STABLE, 16x standard AT RISK, 16x ours STABLE.
+Labels: D if top >= .9; U if Hind > .8; H if prototypes in use >= .4 x those of the pair's x 2.5 run; else P.
+Predictions, for each pair:
+- Q1 (Eq. 1): the x 1.25 run is not healthy (P, D or U) and the x 2.5 run is neither dominant nor uniform.
+- Q2 (onset): the 16x standard-rule run reaches top >= .4 in some epoch 1-3.
+- Q3: the 16x run with our rule never reaches top >= .9 and ends healthy (>= .4 x the x 2.5 run's count).
+- Q4: final kNN of ours >= the 16x standard-rule run.
+- Reported, not predicted: whether the standard rule recovers under the schedule (B24 tests this on ImageNet-100).
+A pair counts as consistent with the paper if Q1-Q4 all hold. Every miss is reported.
