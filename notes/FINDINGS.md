@@ -2095,3 +2095,7 @@ Final: 45 prototypes, top .18, Hind .90 -> label U (near-uniform). kNN .030, lin
 - Post hoc, not predicted: the plateau is the uniform side. After warm-up tau_t = .07, so tau_t/tau_s = .70, while rho
   rose from .78 to .90 during training. Theorem 1's escape from uniform slows as tau_t approaches rho tau_s (CIFAR-10: 20
   epochs at .08, 31 at .085), and this run sits near that edge with a fast-rising beta. To be checked against ours.
+- B33 first launch (second Kaggle account, pushed 09:47 UTC Dec 18 via the Kaggle CLI on the Colab L4): B33a and B33b both
+  ended in ERROR within minutes, before any training. The sessions had no internet (pypi.org unresolvable) and no GPU
+  ("Torch not compiled with CUDA enabled") although the metadata asked for T4 and internet; most likely the account is
+  not phone-verified. No results, no predictions scored. Relaunch unchanged once the user verifies the account ("later").
