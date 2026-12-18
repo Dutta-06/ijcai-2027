@@ -1992,3 +1992,19 @@ Predictions:
 - R3: Sinkhorn-Knopp (both) never reaches top >= .9 and ends healthy.
 - R4: no scaling (both) never reaches top >= .9. Its final state and accuracy are reported, not predicted (on CIFAR-10 at 32x it stayed near uniform).
 - R5: no method beats ours by more than 1 point of kNN on the same row.
+
+## B29: fixed-centre alternatives on ViT-S ImageNet-100 16x (Kaggle 2xT4). PRE-REGISTERED 2026-12-18 ~09:45 UTC, before launch.
+Purpose: complete the ViT-S AdamW row of Table 1 (user: "Build ViT-S pair"). Script kaggle_dino_b29.py (md5 d374b63b...; the
+B22 script with a new config block, budget 6 h). Run on the same Kaggle GPU worker as every other cell of that row
+(B17/B19/B20/B22), not the TPU worker, so the numerics match. ViT-S/12 at 96 px, ImageNet-100, batch 4096 (16x), AdamW,
+lr x4, K 4096, tau_t .04, tau_s .1, constant beta .996^16 = .93788, 30 epochs, seed 0, one run per GPU (~3 h).
+| run                           | m  | x    | x/x* | checker |
+|-------------------------------|----|------|------|---------|
+| B29_vits16x_fixedm0.5_adamw   | .5 | 8.05 | 5.37 | STABLE  |
+| B29_vits16x_fixedm0.8_adamw   | .8 | 3.22 | 2.15 | STABLE  |
+Cut-off 92 prototypes (the ViT-S tau .04 ImageNet-100 cut-off used for V1/P2).
+Predictions:
+- F1: both runs keep top < .9 at every epoch and end healthy (nproto >= 92).
+- F2: neither run beats ours on this row (kNN .052 mean of three seeds) by more than 1 point of kNN.
+- Reported, not predicted: whether m .8 shows an early dip (its x/x* is the same 2.15 as the CIFAR-10 16x fixed-.8 run of B28).
+Launch after the Dec 19 quota reset, queued behind B26/B27 with B28 (max 2 concurrent Kaggle sessions).
