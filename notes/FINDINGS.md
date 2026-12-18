@@ -2143,3 +2143,14 @@ Both pairs consistent with the paper (4/4 each).
   Hind .55, i.e. healthy track) before its kNN/linear evaluation; no log had been copied off the runtime. My error: logs
   must be saved after each run. Relaunched unchanged at 14:36 UTC (same configs, same order, version pin now inside the
   queue script); the SK run is repeated from scratch. Expected end ~22:10 UTC.
+
+## B29 RESULTS (dino-b29, Kaggle 2xT4, 12:26 to ~15:55 UTC Dec 18; log kaggle_b29_stdout.txt)
+| run                          | final nproto | top | Hind | max top | label | kNN  | linear |
+|------------------------------|--------------|-----|------|---------|-------|------|--------|
+| B29_vits16x_fixedm0.5_adamw  | 325          | .02 | .12  | .15     | H     | .052 | .093   |
+| B29_vits16x_fixedm0.8_adamw  | 296          | .03 | .12  | .34     | H     | .046 | .091   |
+- F1 HELD: both never reached top .9 (max .15 and .34) and ended healthy (325 and 296 >= 92).
+- F2 HELD: neither beats ours on this row (.052 mean of three seeds) by more than 1 point (.052 ties, .046 is lower).
+- The three CIFAR-10 2x runs (F3, F4) were SKIPPED by the session guard, which estimates a run from the previous run's
+  duration (~3.2 h for ViT-S) although these take ~10 min. Not run, not scored. They go into B29b (kaggle_dino_b29b.py,
+  md5 51dc9a9a..., the same three configs, budget 2 h) at the next free slot after the Dec 19 reset; F3 and F4 apply unchanged.
