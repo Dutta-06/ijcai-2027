@@ -167,13 +167,14 @@ def config_block(batch, pairs, budget_h):
              f"BATCHNO = {batch}",
              "configs = []"]
     for tag, arch, data, bep, sep, micro, gpu in pairs:
-        lines.append(f"configs += [BND('{tag}', '{arch}', '{data}', 1.25, {bep}, {micro}, {gpu}), BND('{tag}', '{arch}', '{data}', 2.5, {bep}, {micro}, {gpu}),")
-        lines.append(f"            SCL('{tag}', '{arch}', '{data}', 'ema', {sep}, {micro}, {gpu}), SCL('{tag}', '{arch}', '{data}', 'ours', {sep}, {micro}, {gpu})]")
+        g0, g1 = (0, 1) if gpu == "SPLIT" else (gpu, gpu)
+        lines.append(f"configs += [BND('{tag}', '{arch}', '{data}', 1.25, {bep}, {micro}, {g0}), BND('{tag}', '{arch}', '{data}', 2.5, {bep}, {micro}, {g0}),")
+        lines.append(f"            SCL('{tag}', '{arch}', '{data}', 'ema', {sep}, {micro}, {g1}), SCL('{tag}', '{arch}', '{data}', 'ours', {sep}, {micro}, {g1})]")
     return "\n".join(lines) + "\n", budget_h
 for batch, pairs, budget, fn in (
         (25, [("mbv3_path", "mbv3", "pathmnist", 15, 30, 512, 0), ("mixer_eurosat", "mixer64", "eurosat", 30, 100, 512, 1)], 9.0, "kaggle_dino_b25.py"),
-        (26, [("convnext_stl", "convnext_t", "stl10", 10, 25, 256, 0), ("swin_tin", "swin_t", "tin", 10, 25, 256, 1),
-              ("maxvit_food", "maxvit64", "food101", 10, 35, 256, 0)], 11.5, "kaggle_dino_b26.py")):
+        (26, [("convnext_stl", "convnext_t", "stl10", 10, 25, 256, 0), ("swin_tin", "swin_t", "tin", 10, 25, 256, 1)], 11.5, "kaggle_dino_b26.py"),
+        (27, [("maxvit_food", "maxvit64", "food101", 10, 35, 256, "SPLIT")], 11.5, "kaggle_dino_b27.py")):
     block, bh = config_block(batch, pairs, budget)
     s = src[:a] + block + src[b:]
     s = rep(s, "SESSION_T0 = time.time(); SESSION_BUDGET = 23.0 * 3600", f"SESSION_T0 = time.time(); SESSION_BUDGET = {bh} * 3600")

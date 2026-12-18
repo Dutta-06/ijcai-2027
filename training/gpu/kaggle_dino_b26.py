@@ -526,8 +526,6 @@ configs += [BND('convnext_stl', 'convnext_t', 'stl10', 1.25, 10, 256, 0), BND('c
             SCL('convnext_stl', 'convnext_t', 'stl10', 'ema', 25, 256, 0), SCL('convnext_stl', 'convnext_t', 'stl10', 'ours', 25, 256, 0)]
 configs += [BND('swin_tin', 'swin_t', 'tin', 1.25, 10, 256, 1), BND('swin_tin', 'swin_t', 'tin', 2.5, 10, 256, 1),
             SCL('swin_tin', 'swin_t', 'tin', 'ema', 25, 256, 1), SCL('swin_tin', 'swin_t', 'tin', 'ours', 25, 256, 1)]
-configs += [BND('maxvit_food', 'maxvit64', 'food101', 1.25, 10, 256, 0), BND('maxvit_food', 'maxvit64', 'food101', 2.5, 10, 256, 0),
-            SCL('maxvit_food', 'maxvit64', 'food101', 'ema', 35, 256, 0), SCL('maxvit_food', 'maxvit64', 'food101', 'ours', 35, 256, 0)]
 def cost(c): return c["epochs"] * (1.4 if c.get("recipe") else 1.0) * (1.05 if c.get("micro") else 1.0)
 print("configs:", [(c["name"], c["gpu"]) for c in configs], flush=True)
 if SMOKE: configs = [dict(c, epochs=1) for c in configs[:2]]

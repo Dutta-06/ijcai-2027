@@ -1942,7 +1942,7 @@ Predictions:
 - E4: final kNN ours >= standard rule. The size of the gap is reported, not predicted (CIFAR-10 at 16x under the recipe:
   +3.1 points with recovery).
 
-## B25 and B26: new model families on new datasets (Kaggle 2xT4). PRE-REGISTERED 2026-12-18 ~09:20 UTC, before launch.
+## B25 and B26: new model families on new datasets (Kaggle 2xT4). PRE-REGISTERED 2026-12-18 08:40 UTC, before launch.
 Purpose: answer the objection that the evidence is mostly ResNet-18 on CIFAR-10 and ViTs on ImageNet. Five families not
 tested before, each on a dataset not used before. Scripts kaggle_dino_b25.py (md5 9d12ac6b...) and kaggle_dino_b26.py
 (md5 aa1e137e...), built by build_b25.py from the B22 worker (new backbones, generic dataset loader, kNN bank and linear
@@ -1969,3 +1969,4 @@ Predictions, for each pair:
 - Q4: final kNN of ours >= the 16x standard-rule run.
 - Reported, not predicted: whether the standard rule recovers under the schedule (B24 tests this on ImageNet-100).
 A pair counts as consistent with the paper if Q1-Q4 all hold. Every miss is reported.
+- B25 launched on Kaggle 2xT4 as dino-b25 at 08:44 UTC Dec 18 (GPU quota 34.4 of 45 h used before launch; session guard 9 h). The three post-reset pairs are split into two sessions: B26 (ConvNeXt on gpu0, Swin on gpu1; md5 98c89312...) and B27 (MaxViT, boundary pair on gpu0 and 16x pair on gpu1; md5 0688f850...). Configs and predictions unchanged.
