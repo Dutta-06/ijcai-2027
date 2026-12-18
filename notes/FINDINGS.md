@@ -2179,3 +2179,4 @@ Both pairs consistent with the paper (4/4 each).
    some epoch 1-3), Q3 (ours never top >= .9 and ends healthy, cut-off .4 x the family's x 2.5 run), Q4 (kNN ours >=
    standard rule).
 Both Colab scripts run with /kaggle/working and /kaggle/tmp created on the runtime (same paths as on Kaggle).
+- B28 LAUNCHED early at 19:37 UTC Dec 18 as dino-b28 (user: use the 3.84 h left this week). Budget cut 7 h -> 3.5 h before launch (new md5 82b0754c; configs unchanged): no scaling (GPU0) and SK (GPU1) run first; the fixed .8 / .5 runs only if the guard says they fit. Skipped runs go first after the Dec 19 reset.
