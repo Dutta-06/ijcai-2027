@@ -2115,3 +2115,24 @@ to a healthy state in 30 epochs, while ours is healthy from the start. Runtime u
   before any run by pinning the Dec 13 stack exactly: torch 2.15.0+cpu, torch_tpu 0.3.0, libtpu 0.0.54 (check.py passed:
   device tpu, n 1). So the numerics match B14c/B14d. ImageNet-100 prepared in 137 s. Queue order SK, no scaling, fixed .8,
   fixed .5; ~1.9 h per run, all four done ~20:00 UTC if the runtime stays up.
+
+## B25 RESULTS (dino-b25, Kaggle 2xT4, 08:44 to ~12:15 UTC Dec 18; 8/8 runs finished, 0 failed; log kaggle_b25_stdout.txt)
+| run                        | ep  | final nproto | top | Hind | max top ep1-3 | label | kNN  | linear |
+|----------------------------|-----|--------------|-----|------|---------------|-------|------|--------|
+| mbv3_path x1.25            | 15  | 13           | .30 | .04  | .60           | P     | .693 | .696   |
+| mbv3_path x2.5             | 15  | 169          | .12 | .17  | .72           | H     | .757 | .783   |
+| mbv3_path 16x standard     | 30  | 75           | .24 | .58  | .54           | H*    | .535 | .619   |
+| mbv3_path 16x ours         | 30  | 295          | .11 | .47  | .52           | H     | .754 | .770   |
+| mixer_eurosat x1.25        | 30  | 12           | .26 | .10  | .81           | P     | .723 | .719   |
+| mixer_eurosat x2.5         | 30  | 243          | .11 | .14  | .75           | H     | .815 | .817   |
+| mixer_eurosat 16x standard | 100 | 93           | .25 | .80  | .80           | P     | .660 | .654   |
+| mixer_eurosat 16x ours     | 100 | 229          | .19 | .63  | .48           | H     | .816 | .802   |
+Cut-offs .4 x the x 2.5 run: MobileNetV3 68, MLP-Mixer 97. *75 >= 68 after 4-15 prototypes in epochs 1-5: collapsed at the
+start and recovered under the schedule.
+- Q1 HELD (both): x 1.25 partial (13 and 12 prototypes), x 2.5 healthy (169, 243). The boundary holds on a mobile CNN
+  and an MLP-Mixer.
+- Q2 HELD (both): standard rule top .54 (ep 1) and .80 (ep 2).
+- Q3 HELD (both): ours never reached .9 (max .52 and .48) and ended healthy (295, 229). Noted honestly: ours also
+  passed .4 in epoch 1-2 on both (.52, .48) before settling, as ViT-B ours_s0 did in B14 (not a prediction, reported).
+- Q4 HELD (both): kNN ours .754 vs .535 (+21.9 points) and .816 vs .660 (+15.6); linear +15.1 and +14.8.
+Both pairs consistent with the paper (4/4 each).
