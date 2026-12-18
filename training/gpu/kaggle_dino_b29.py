@@ -486,7 +486,12 @@ B16 = round(0.996 ** 16, 8)
 # BATCH 29 (Kaggle 2xT4; pre-registered in FINDINGS B29): the two fixed-centre alternatives on ViT-S/12 ImageNet-100 at 16x
 # (AdamW, seed 0), to complete that row of Table 1. Teacher scaled by the standard rule (beta .996^16), centre momentum
 # fixed at a smaller constant instead of DINO's .9. Same worker and settings as B17/B19/B20/B22.
-configs = [V("B29_vits16x_fixedm0.5_adamw", 0.5, B16, 0), V("B29_vits16x_fixedm0.8_adamw", 0.8, B16, 1)]
+B2 = round(0.996 ** 2, 8)
+# AMENDED before launch: the three missing alternatives of the CIFAR-10 2x row (as B4's BS512 runs: ResNet-18, base m .99,
+# batch 512, lr x sqrt(2), tau_t .04, 20 epochs, constant schedules).
+def W(name, m, gpu, norm="center"): return G(name, 0.04, m, B2, 20, bs=512, lr_mult=2 ** 0.5, norm=norm, gpu=gpu)
+configs = [V("B29_vits16x_fixedm0.5_adamw", 0.5, B16, 0), V("B29_vits16x_fixedm0.8_adamw", 0.8, B16, 1),
+           W("B29_BS512_fixedm0.5", 0.5, 0), W("B29_BS512_fixedm0.8", 0.8, 1), W("B29_BS512_SK", 0.99, 0, norm="sk")]
 def cost(c): return c["epochs"] * (1.4 if c.get("recipe") else 1.0) * (1.05 if c.get("micro") else 1.0)
 print("configs:", [(c["name"], c["gpu"]) for c in configs], flush=True)
 if SMOKE: configs = [dict(c, epochs=1) for c in configs[:2]]

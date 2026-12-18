@@ -2008,3 +2008,46 @@ Predictions:
 - F2: neither run beats ours on this row (kNN .052 mean of three seeds) by more than 1 point of kNN.
 - Reported, not predicted: whether m .8 shows an early dip (its x/x* is the same 2.15 as the CIFAR-10 16x fixed-.8 run of B28).
 Launch after the Dec 19 quota reset, queued behind B26/B27 with B28 (max 2 concurrent Kaggle sessions).
+
+## B29 AMENDMENT (before launch, 2026-12-18 ~10:05 UTC): the CIFAR-10 2x row added. New md5 0308b8e5...
+User asked to fill every empty cell of Table 1. Three short runs added (as B4's BS512 runs: ResNet-18, CIFAR-10, base m .99,
+batch 512 = 2x, beta .996^2 = .99202, lr x sqrt 2, tau_t .04, constant schedules, 20 epochs, seed 0):
+| run                  | m   | x     | x/x*  | checker | GPU |
+|----------------------|-----|-------|-------|---------|-----|
+| B29_BS512_fixedm0.5  | .5  | 62.6  | 41.8  | STABLE  | 0   |
+| B29_BS512_fixedm0.8  | .8  | 25.1  | 16.7  | STABLE  | 1   |
+| B29_BS512_SK         | --  | (SK)  |       | --      | 0   |
+- F3: all three end healthy (nproto >= .4 x 324 = 130, the 2x cut-off of BS2) with top < .9 at every epoch.
+- F4: none beats ours on that row (kNN .508 mean of two seeds) by more than 1 point.
+
+## B30: the four alternatives of the ViT-S LAMB 16x row (Kaggle 2xT4). PRE-REGISTERED 2026-12-18 ~10:05 UTC, before launch.
+Script kaggle_dino_b30.py (md5 4990aa9e...; B22 script, new config block, budget 11 h). As B17: ViT-S/12, ImageNet-100 96 px,
+batch 4096, LAMB, lr x4, 30 epochs, tau_t .04, seed 0. ~4.6 h per run on a T4 (B17), two per GPU. Order on each GPU puts
+the published alternatives first, so a cut budget loses fixed-centre cells first: GPU0 no scaling then fixed .8,
+GPU1 SK then fixed .5.
+| run                         | m  | beta    | x    | x/x* | checker |
+|-----------------------------|----|---------|------|------|---------|
+| B30_vits16x_noscale_lamb    | .9 | .996    | 25   | 16.7 | STABLE  |
+| B30_vits16x_SK_lamb         | -- | .93788  | (SK) |      | --      |
+| B30_vits16x_fixedm0.8_lamb  | .8 | .93788  | 3.22 | 2.15 | STABLE  |
+| B30_vits16x_fixedm0.5_lamb  | .5 | .93788  | 8.05 | 5.37 | STABLE  |
+- G1: no run reaches top >= .9 in any epoch. SK and both fixed-centre runs end healthy (nproto >= 92).
+- G2: no scaling's final state and accuracy are reported, not predicted (with AdamW it ended H with 290 prototypes).
+- G3: none beats ours on this row (kNN .064) by more than 1 point.
+
+## B31 (Colab TPU v5e-1) and B32 (Colab A100): planned, PRE-REGISTERED 2026-12-18 ~10:05 UTC; launch needs the user's runtime.
+B31, the four alternatives of the ViT-B 16x row, as B14c: ViT-B/12, ImageNet-100 96 px, batch 4096 (32 x 128), AdamW, lr x4,
+2-epoch warm-up, 30 epochs, tau_t .04 constant, seed 0, TPU worker medium precision, defer mode, SYNC_MICRO=1. ~1.9 h per run.
+Order: SK, no scaling (beta .996, m .9), fixed m .8, fixed m .5 (beta .93788 for all but no scaling).
+B32, the four alternatives of the ImageNet-1k row, as B23: ViT-S/8, 64 px, batch 4096, AdamW, lr x4, 2-epoch warm-up,
+5 epochs, tau_t .04, bf16 autocast, chunks of 512, seed 0, tpu_worker_in1k.py on CUDA. ~55 min per run plus ~1 h data prep.
+Order: no scaling, SK, fixed .8, fixed .5. Cut-off 214 prototypes (.4 x the B23 base-batch reference).
+- H1 (both): no run reaches top >= .9. SK and both fixed-centre runs end healthy (ViT-B cut-off 92, ImageNet-1k 214).
+- H2 (both): no scaling is reported, not predicted.
+- H3 (both): none beats ours on its row (ViT-B .045, ImageNet-1k .030) by more than 1 point of kNN.
+
+## Run order for filling Table 1 (decided 2026-12-18 with the user: "smart allocation so that even if all runs cant be done,
+## most are"). Ranked by Table 1 cells per hour; the user's breadth batches B26/B27 interleave.
+Kaggle after the Dec 19 reset (45 h): B29 (5 cells, ~3.5 h) and B28 (8 cells, <= 11.5 h) at 00:10; then B26; then B30
+(4 cells, ~9.3 h); then B27. Whatever does not fit runs after the Dec 26 reset.
+Colab: B31 on a v5e-1 (4 cells, ~7.5 h) when the user connects one; B32 on an A100 (4 cells, ~42 units) if units allow.
