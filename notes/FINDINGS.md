@@ -2078,3 +2078,20 @@ Predictions, per family:
 - T1: SK and both fixed-centre runs never reach top >= .9 and end healthy (cut-off .4 x the family's ours run in B25-B27).
 - T2: no scaling is reported, not predicted.
 - T3: no alternative beats ours on its row by more than 1 point of kNN.
+
+## B24 RESULT 1: B24_in100_vits16x_ema_sched (standard rule under DINO's schedules; 08:09:58-10:05:56 UTC, 6,958 s)
+Log dino/colab_b24_B24_in100_vits16x_ema_sched.txt (md5 f46fa330...), copied to results/logs/.
+| ep | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10 | 12 | 16 | 20 | 25 | 30 |
+| nproto | 6 | 7 | 11 | 8 | 9 | 11 | 11 | 22 | 32 | 46 | 53 | 46 | 45 | 45 |
+| top | .51 | .55 | .46 | .32 | .45 | .33 | .29 | .25 | .12 | .14 | .12 | .17 | .18 | .18 |
+| Hind | .89 | .93 | .64 | .86 | .78 | .78 | .89 | .93 | .95 | .94 | .93 | .91 | .90 | .90 |
+Final: 45 prototypes, top .18, Hind .90 -> label U (near-uniform). kNN .030, linear .066. rho_init (z) .781, rho_end .896.
+- E1 HELD: top .51 / .55 / .46 in epochs 1-3 (>= .4).
+- E2 PARTLY HELD: prototypes grew from their minimum (6 at ep 1) to 22 by epoch 8, as predicted, and it left the
+  onset collapse (top <= .18 from epoch 10). But it did NOT end healthy: 45 < 92, and it settled into a near-uniform state
+  (Hind .90-.95 from epoch 8 on) for the last 20 epochs although x/x* rose past 2 by epoch 9. So the second clause fails.
+  The pre-written "other reading" applies in part: the onset collapse resolved as the margin predicts, but the run did
+  not become healthy.
+- Post hoc, not predicted: the plateau is the uniform side. After warm-up tau_t = .07, so tau_t/tau_s = .70, while rho
+  rose from .78 to .90 during training. Theorem 1's escape from uniform slows as tau_t approaches rho tau_s (CIFAR-10: 20
+  epochs at .08, 31 at .085), and this run sits near that edge with a fast-rising beta. To be checked against ours.
