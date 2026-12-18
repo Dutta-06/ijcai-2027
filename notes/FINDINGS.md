@@ -2180,3 +2180,18 @@ Both pairs consistent with the paper (4/4 each).
    standard rule).
 Both Colab scripts run with /kaggle/working and /kaggle/tmp created on the runtime (same paths as on Kaggle).
 - B28 LAUNCHED early at 19:37 UTC Dec 18 as dino-b28 (user: use the 3.84 h left this week). Budget cut 7 h -> 3.5 h before launch (new md5 82b0754c; configs unchanged): no scaling (GPU0) and SK (GPU1) run first; the fixed .8 / .5 runs only if the guard says they fit. Skipped runs go first after the Dec 19 reset.
+
+## B28 RESULTS (dino-b28, Kaggle 2xT4, 19:37 to ~23:05 UTC Dec 18; all 4 runs finished, none skipped; log kaggle_b28_stdout.txt)
+| run                       | final ep | nproto | top | Hind | ep1-3 max top | label | kNN  | linear |
+|---------------------------|----------|--------|-----|------|---------------|-------|------|--------|
+| B28_C100_KB32_noscale     | 100      | 48     | .12 | .91  | .18           | U     | .140 | .280   |
+| B28_C100_KB32_SK          | 100      | 1468   | .00 | .53  | .15           | H     | .423 | .546   |
+| B28_C100_KB32_fixedm0.5   | 100      | 819    | .03 | .43  | .52           | H     | .389 | .507   |
+| B28_C100_KB32_fixedm0.8   | 5 (diverged) | 4  | .95 | .65  | 1.00          | D     | .077 | .095   |
+Cut-off 342 prototypes.
+- R1 HELD for fixed .5 (never top .9, max .52 in ep 1-3; ends H with 819). (The CIFAR-10 parts of R1 were withdrawn unrun.)
+- R2 HELD: fixed .8 (x/x* 1.11) reached top 1.00 and 1 prototype in epochs 1-3 and diverged after epoch 5.
+- R3 HELD: SK never above top .15 and ends H (1468).
+- R4 HELD as written (no scaling never top >= .9, max .19); its final state is U (48 prototypes, Hind .91), as on CIFAR-10 at 32x.
+- R5 MISSED narrowly for SK: .423 against ours .411, +1.2 points against the 1-point bound. Fixed .5 (-2.2), fixed .8 and
+  no scaling are below ours. Recorded as a miss in the supplement.
