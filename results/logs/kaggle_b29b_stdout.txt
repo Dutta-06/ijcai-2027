@@ -1,0 +1,87 @@
+configs: [('B29_BS512_fixedm0.5', 0), ('B29_BS512_fixedm0.8', 1), ('B29_BS512_SK', 0)]
+CIFAR-10 source: /kaggle/input/datasets/pankrzysiu/cifar10-python/cifar-10-batches-py
+CIFAR-10 from HF mirror, verified, in 13s
+CIFAR-10 ready in 13s
+3 configs on 2 GPU(s): ['Tesla T4', 'Tesla T4']
+pixel rho c10_0.4_default: 0.8838 -> rho*0.1 = 0.0884
+/kaggle/working/worker.py:383: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if not math.isfinite(float(loss)): diverged = True; break
+/kaggle/working/worker.py:383: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if not math.isfinite(float(loss)): diverged = True; break
+[gpu1] B29_BS512_fixedm0.8 ep1 loss=8.282 Hind=0.98 Hmean=1.00 nproto=268 top=0.11 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 64s
+[gpu0] B29_BS512_fixedm0.5 ep1 loss=8.295 Hind=0.98 Hmean=1.00 nproto=288 top=0.12 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 63s
+[gpu0] B29_BS512_fixedm0.5 ep2 loss=8.083 Hind=0.91 Hmean=0.98 nproto=114 top=0.18 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 99s
+[gpu1] B29_BS512_fixedm0.8 ep2 loss=8.119 Hind=0.92 Hmean=0.98 nproto=102 top=0.20 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 101s
+[gpu0] B29_BS512_fixedm0.5 ep3 loss=7.137 Hind=0.72 Hmean=0.88 nproto=127 top=0.17 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 135s
+[gpu1] B29_BS512_fixedm0.8 ep3 loss=7.218 Hind=0.74 Hmean=0.88 nproto=113 top=0.19 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 137s
+[gpu0] B29_BS512_fixedm0.5 ep4 loss=6.077 Hind=0.59 Hmean=0.82 nproto=166 top=0.10 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 171s
+[gpu1] B29_BS512_fixedm0.8 ep4 loss=6.180 Hind=0.61 Hmean=0.82 nproto=156 top=0.11 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 174s
+[gpu0] B29_BS512_fixedm0.5 ep5 loss=5.253 Hind=0.47 Hmean=0.78 nproto=222 top=0.06 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 206s
+[gpu1] B29_BS512_fixedm0.8 ep5 loss=5.354 Hind=0.49 Hmean=0.78 nproto=187 top=0.07 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 210s
+[gpu0] B29_BS512_fixedm0.5 ep6 loss=4.516 Hind=0.37 Hmean=0.74 nproto=244 top=0.04 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 242s
+[gpu1] B29_BS512_fixedm0.8 ep6 loss=4.632 Hind=0.39 Hmean=0.74 nproto=237 top=0.05 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 247s
+[gpu0] B29_BS512_fixedm0.5 ep7 loss=3.925 Hind=0.29 Hmean=0.72 nproto=293 top=0.03 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 277s
+[gpu1] B29_BS512_fixedm0.8 ep7 loss=4.050 Hind=0.31 Hmean=0.72 nproto=269 top=0.04 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 284s
+[gpu0] B29_BS512_fixedm0.5 ep8 loss=3.498 Hind=0.24 Hmean=0.71 nproto=335 top=0.03 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 313s
+[gpu1] B29_BS512_fixedm0.8 ep8 loss=3.603 Hind=0.26 Hmean=0.71 nproto=311 top=0.03 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 320s
+[gpu0] B29_BS512_fixedm0.5 ep9 loss=3.194 Hind=0.20 Hmean=0.71 nproto=371 top=0.02 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 349s
+[gpu1] B29_BS512_fixedm0.8 ep9 loss=3.265 Hind=0.22 Hmean=0.70 nproto=358 top=0.03 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 357s
+[gpu0] B29_BS512_fixedm0.5 ep10 loss=2.974 Hind=0.18 Hmean=0.71 nproto=405 top=0.02 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 385s
+[gpu1] B29_BS512_fixedm0.8 ep10 loss=3.034 Hind=0.19 Hmean=0.70 nproto=395 top=0.02 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 394s
+[gpu0] B29_BS512_fixedm0.5 ep11 loss=2.807 Hind=0.16 Hmean=0.71 nproto=427 top=0.02 uniqW=4096 tau=0.0400 beta=0.99202 x=62.6 420s
+[gpu1] B29_BS512_fixedm0.8 ep11 loss=2.864 Hind=0.17 Hmean=0.71 nproto=416 top=0.02 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 431s
+[gpu0] B29_BS512_fixedm0.5 ep12 loss=2.688 Hind=0.15 Hmean=0.71 nproto=445 top=0.02 uniqW=4094 tau=0.0400 beta=0.99202 x=62.6 456s
+[gpu1] B29_BS512_fixedm0.8 ep12 loss=2.731 Hind=0.15 Hmean=0.71 nproto=444 top=0.02 uniqW=4096 tau=0.0400 beta=0.99202 x=25.1 468s
+[gpu0] B29_BS512_fixedm0.5 ep13 loss=2.577 Hind=0.13 Hmean=0.71 nproto=456 top=0.02 uniqW=3942 tau=0.0400 beta=0.99202 x=62.6 492s
+[gpu1] B29_BS512_fixedm0.8 ep13 loss=2.620 Hind=0.14 Hmean=0.71 nproto=453 top=0.02 uniqW=4019 tau=0.0400 beta=0.99202 x=25.1 505s
+[gpu0] B29_BS512_fixedm0.5 ep14 loss=2.494 Hind=0.13 Hmean=0.71 nproto=460 top=0.02 uniqW=3328 tau=0.0400 beta=0.99202 x=62.6 527s
+[gpu1] B29_BS512_fixedm0.8 ep14 loss=2.533 Hind=0.13 Hmean=0.71 nproto=466 top=0.02 uniqW=3467 tau=0.0400 beta=0.99202 x=25.1 542s
+[gpu0] B29_BS512_fixedm0.5 ep15 loss=2.429 Hind=0.12 Hmean=0.71 nproto=472 top=0.02 uniqW=2625 tau=0.0400 beta=0.99202 x=62.6 563s
+[gpu1] B29_BS512_fixedm0.8 ep15 loss=2.466 Hind=0.12 Hmean=0.71 nproto=474 top=0.02 uniqW=2731 tau=0.0400 beta=0.99202 x=25.1 578s
+[gpu0] B29_BS512_fixedm0.5 ep16 loss=2.360 Hind=0.11 Hmean=0.72 nproto=475 top=0.01 uniqW=1987 tau=0.0400 beta=0.99202 x=62.6 598s
+[gpu1] B29_BS512_fixedm0.8 ep16 loss=2.396 Hind=0.12 Hmean=0.71 nproto=478 top=0.02 uniqW=2044 tau=0.0400 beta=0.99202 x=25.1 615s
+[gpu0] B29_BS512_fixedm0.5 ep17 loss=2.302 Hind=0.11 Hmean=0.72 nproto=475 top=0.01 uniqW=1449 tau=0.0400 beta=0.99202 x=62.6 634s
+[gpu1] B29_BS512_fixedm0.8 ep17 loss=2.339 Hind=0.11 Hmean=0.72 nproto=475 top=0.02 uniqW=1536 tau=0.0400 beta=0.99202 x=25.1 652s
+[gpu0] B29_BS512_fixedm0.5 ep18 loss=2.270 Hind=0.11 Hmean=0.72 nproto=474 top=0.01 uniqW=1099 tau=0.0400 beta=0.99202 x=62.6 670s
+[gpu1] B29_BS512_fixedm0.8 ep18 loss=2.301 Hind=0.11 Hmean=0.72 nproto=477 top=0.02 uniqW=1202 tau=0.0400 beta=0.99202 x=25.1 689s
+[gpu0] B29_BS512_fixedm0.5 ep19 loss=2.214 Hind=0.11 Hmean=0.72 nproto=485 top=0.01 uniqW=894 tau=0.0400 beta=0.99202 x=62.6 706s
+[gpu1] B29_BS512_fixedm0.8 ep19 loss=2.250 Hind=0.11 Hmean=0.72 nproto=481 top=0.02 uniqW=976 tau=0.0400 beta=0.99202 x=25.1 725s
+[gpu0] B29_BS512_fixedm0.5 ep20 loss=2.185 Hind=0.10 Hmean=0.72 nproto=479 top=0.02 uniqW=772 tau=0.0400 beta=0.99202 x=62.6 742s
+[gpu1] B29_BS512_fixedm0.8 ep20 loss=2.210 Hind=0.10 Hmean=0.72 nproto=488 top=0.02 uniqW=849 tau=0.0400 beta=0.99202 x=25.1 762s
+[gpu0] DONE B29_BS512_fixedm0.5 knn=0.517 lin=0.6118999719619751 rho_init(bb/z)=0.757/0.711 rho_end(bb/z)=0.975/0.973 gamma=3.5429719493013843
+[gpu1] DONE B29_BS512_fixedm0.8 knn=0.510 lin=0.6006999611854553 rho_init(bb/z)=0.757/0.711 rho_end(bb/z)=0.974/0.973 gamma=2.781102320562321
+[gpu0] B29_BS512_SK ep1 loss=8.315 Hind=0.98 Hmean=1.00 nproto=328 top=0.08 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 36s
+[gpu0] B29_BS512_SK ep2 loss=8.173 Hind=0.91 Hmean=0.98 nproto=179 top=0.10 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 73s
+[gpu0] B29_BS512_SK ep3 loss=7.887 Hind=0.81 Hmean=0.95 nproto=253 top=0.05 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 109s
+[gpu0] B29_BS512_SK ep4 loss=7.471 Hind=0.72 Hmean=0.95 nproto=383 top=0.04 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 145s
+[gpu0] B29_BS512_SK ep5 loss=6.975 Hind=0.65 Hmean=0.95 nproto=597 top=0.02 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 181s
+[gpu0] B29_BS512_SK ep6 loss=6.463 Hind=0.59 Hmean=0.97 nproto=888 top=0.01 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 218s
+[gpu0] B29_BS512_SK ep7 loss=6.015 Hind=0.53 Hmean=0.98 nproto=1205 top=0.00 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 254s
+[gpu0] B29_BS512_SK ep8 loss=5.662 Hind=0.48 Hmean=0.99 nproto=1377 top=0.00 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 290s
+[gpu0] B29_BS512_SK ep9 loss=5.399 Hind=0.43 Hmean=0.99 nproto=1503 top=0.00 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 327s
+[gpu0] B29_BS512_SK ep10 loss=5.212 Hind=0.40 Hmean=0.99 nproto=1523 top=0.00 uniqW=4096 tau=0.0400 beta=0.99202 x=1.25 363s
+[gpu0] B29_BS512_SK ep11 loss=5.065 Hind=0.38 Hmean=0.99 nproto=1543 top=0.00 uniqW=4095 tau=0.0400 beta=0.99202 x=1.25 399s
+[gpu0] B29_BS512_SK ep12 loss=4.956 Hind=0.36 Hmean=0.98 nproto=1574 top=0.00 uniqW=4070 tau=0.0400 beta=0.99202 x=1.25 436s
+[gpu0] B29_BS512_SK ep13 loss=4.860 Hind=0.35 Hmean=0.98 nproto=1587 top=0.00 uniqW=4022 tau=0.0400 beta=0.99202 x=1.25 472s
+[gpu0] B29_BS512_SK ep14 loss=4.792 Hind=0.34 Hmean=0.98 nproto=1591 top=0.00 uniqW=3980 tau=0.0400 beta=0.99202 x=1.25 508s
+[gpu0] B29_BS512_SK ep15 loss=4.736 Hind=0.33 Hmean=0.98 nproto=1587 top=0.00 uniqW=3941 tau=0.0400 beta=0.99202 x=1.25 545s
+[gpu0] B29_BS512_SK ep16 loss=4.677 Hind=0.32 Hmean=0.98 nproto=1601 top=0.00 uniqW=3913 tau=0.0400 beta=0.99202 x=1.25 581s
+[gpu0] B29_BS512_SK ep17 loss=4.632 Hind=0.31 Hmean=0.98 nproto=1610 top=0.00 uniqW=3902 tau=0.0400 beta=0.99202 x=1.25 618s
+[gpu0] B29_BS512_SK ep18 loss=4.602 Hind=0.31 Hmean=0.98 nproto=1620 top=0.00 uniqW=3895 tau=0.0400 beta=0.99202 x=1.25 654s
+[gpu0] B29_BS512_SK ep19 loss=4.556 Hind=0.30 Hmean=0.98 nproto=1600 top=0.00 uniqW=3899 tau=0.0400 beta=0.99202 x=1.25 690s
+[gpu0] B29_BS512_SK ep20 loss=4.535 Hind=0.30 Hmean=0.98 nproto=1584 top=0.00 uniqW=3886 tau=0.0400 beta=0.99202 x=1.25 727s
+[gpu0] DONE B29_BS512_SK knn=0.533 lin=0.6200000047683716 rho_init(bb/z)=0.757/0.711 rho_end(bb/z)=0.977/0.975 gamma=None
+worker return codes [0, 0]
+pixel rho: {'c10_0.4_default': 0.8838215527084707}
+name                       knn   lin  Hind  Hmean nproto   top rho0_bb rho0_z rhoE_bb rhoE_z  gamma
+B29_BS512_SK             0.533 0.620  0.30   0.98   1584  0.00   0.757  0.711   0.977  0.975    nan
+B29_BS512_fixedm0.5      0.517 0.612  0.10   0.72    479  0.02   0.757  0.711   0.975  0.973   3.54
+B29_BS512_fixedm0.8      0.510 0.601  0.10   0.72    488  0.02   0.757  0.711   0.974  0.973   2.78
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 407172 bytes to __results__.html

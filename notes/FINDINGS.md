@@ -2155,3 +2155,15 @@ Both pairs consistent with the paper (4/4 each).
   duration (~3.2 h for ViT-S) although these take ~10 min. Not run, not scored. They go into B29b (kaggle_dino_b29b.py,
   md5 51dc9a9a..., the same three configs, budget 2 h) at the next free slot after the Dec 19 reset; F3 and F4 apply unchanged.
 - B29b LAUNCHED at 16:05 UTC Dec 18 as dino-b29b (md5 51dc9a9a; 4.3 h of this week's quota left, budget 2 h, ~40 min expected).
+
+## B29b RESULTS (dino-b29b, Kaggle 2xT4, 16:05 to ~16:45 UTC Dec 18; log kaggle_b29b_stdout.txt)
+| run                  | final nproto | top | Hind | max top | label | kNN  | linear |
+|----------------------|--------------|-----|------|---------|-------|------|--------|
+| B29_BS512_fixedm0.5  | 479          | .02 | .10  | .18     | H     | .517 | .612   |
+| B29_BS512_fixedm0.8  | 488          | .02 | .10  | .20     | H     | .510 | .601   |
+| B29_BS512_SK         | 1584         | .00 | .30  | .10     | H     | .533 | .620   |
+- F3 HELD: all three healthy (>= 130) with top < .9 every epoch (max .20).
+- F4 MISSED for SK: Sinkhorn-Knopp reached .533 against ours .508 (two seeds .490 / .525), +2.5 points, above the
+  pre-registered 1-point bound; fixed .5 (+0.9) and fixed .8 (+0.2) are within it. At 2x from m .99 every alternative
+  is healthy and they all land within a few points of each other; the methods separate only at 16x and 32x. Reported
+  as a miss in the paper's record.
