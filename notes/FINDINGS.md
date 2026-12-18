@@ -1889,3 +1889,12 @@ ImageNet-1k scores (4 of 4 held):
 - I4 HELD: the 1x reference ends H.
 Large-batch cost at 5 epochs: ours reaches 3.0% kNN against 4.8% at the base batch (16x fewer updates).
 The last job, B23_in100_vits16x_ema_ep100, started 22:20:42; at ep7-8 it has 1 prototype with top 1.00.
+
+## B23 RESULT 5: B23_in100_vits16x_ema_ep100 (ImageNet-100, ViT-S/12, 16x, standard rule, 100 epochs; 22:20:42-23:57:03 UTC)
+ep1 3 prototypes (top .60), ep3 6 (top .49), then 1 prototype with top 1.00 at every 10th epoch from ep5 to ep100; Hind
+drifts from .2-.3 to .99 by ep70 (the single winner's distribution flattens). kNN .023, linear .034, rho_end_z .373.
+- L2 HELD: still not healthy at epoch 100 (1 prototype against a cut-off of 179); dominant collapse persists for the
+  whole 100 epochs at constant x = 1.61 (1.07 x*).
+- L3 HELD: kNN ours .076 vs standard .023 (5.3 points); linear .162 vs .034.
+B23 complete: 13 of 13 recorded predictions held (I1-I4, L1-L3 and the probe/prep notes are not predictions). Queue done
+at 23:57:03 UTC; A100 used ~6.3 h (~57 units at 9/h). The user was told to disconnect the runtime.
