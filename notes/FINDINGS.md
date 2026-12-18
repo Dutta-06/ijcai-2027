@@ -1917,3 +1917,27 @@ epoch with Hind < .9 is ep29; nproto falls from 257 (ep1) to 41 (ep15) and then 
 Three-seed means for the ViT-S AdamW 16x row of Table 1: standard kNN 2.2, linear 4.1, prototypes 1, 19 and 5; ours
 kNN 5.2, linear 10.0, prototypes 348; gain 3.0 points (2.3x).
 - 2026-12-18: supplementary appendix written (paper/supplement.tex, 6 pages): proofs (linearisation, Theorems 1-3, discrete-time boundary x > x*/beta via the Jury test, explicit rate), training and measurement details, checker specification, the full prediction record (330 runs, B18 excluded as never run), and additional results. Correction: B19 was reported to the user as 11 of 11; it is 8 of 8 predictions (K1 covers two runs).
+
+## B24: ImageNet-100 ViT-S 16x under DINO's schedules (Colab L4). PRE-REGISTERED 2026-12-18 08:10 UTC, before launch.
+Purpose: the reviewer judge's top remaining request. The ImageNet rows of Table 1 hold beta, m and tau_t constant,
+so the standard rule cannot recover there by construction. This pair uses DINO's schedules: beta rises along a
+cosine from beta0 to 1, tau_t warms up from .04 to .07 over the first 9 of 30 epochs (DINO's 30%), weight decay rises
+.04 -> .4 along a cosine, learning rate cosine after a 2-epoch warm-up. No local crops (the ViT has a fixed input size).
+Worker tpu_worker_in1k.py (md5 36004ed6) on CUDA, bf16 autocast, chunks of 512. ViT-S/12, 96 px, batch 4096, lr 5e-4 x 4,
+AdamW, 30 epochs, K 4096, tau_s .1, seed 0, kNN bank 20k, linear probe 50k subset.
+| run                           | m        | beta0     | x at start | checker |
+|-------------------------------|----------|-----------|------------|---------|
+| B24_in100_vits16x_ema_sched   | .9       | .93788462 | 1.61       | AT RISK |
+| B24_in100_vits16x_ours_sched  | .185302  | .93788462 | 13.1       | STABLE  |
+Theory along the schedule (standard rule): x/x* = 1.07 at epoch 0, 1.23 at epoch 1, 1.42 at epoch 2, 2.26 at epoch 5,
+3.9 at epoch 8, because tau_t warms up and beta rises. The measured fast-teacher margin at beta .938 is between 1.15 and
+1.45 (post hoc fit 1 + 5(1 - beta) = 1.31), so the standard rule should clear the margin at about epoch 1.5.
+Predictions:
+- E1 (onset): the standard rule reaches top >= .4 in some epoch 1-3 (it did at constant settings: top 1.00 in epoch 1).
+- E2 (recovery, the question): the standard rule recovers, meaning prototypes in use start to grow from their minimum
+  by epoch 8 (crossing ~1.5 + the RT1 window of up to +6 epochs), and it ends healthy (>= 92 prototypes, the ImageNet-100
+  tau .04 cut-off). Written beforehand, the other reading: if it stays collapsed past epoch 10 despite x/x* > 2, the
+  measured margin is not what matters on ImageNet and the paper must say so.
+- E3: ours never reaches top >= .9 and ends healthy (>= 92).
+- E4: final kNN ours >= standard rule. The size of the gap is reported, not predicted (CIFAR-10 at 16x under the recipe:
+  +3.1 points with recovery).
