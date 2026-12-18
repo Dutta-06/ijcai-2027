@@ -2136,3 +2136,4 @@ start and recovered under the schedule.
   passed .4 in epoch 1-2 on both (.52, .48) before settling, as ViT-B ours_s0 did in B14 (not a prediction, reported).
 - Q4 HELD (both): kNN ours .754 vs .535 (+21.9 points) and .816 vs .660 (+15.6); linear +15.1 and +14.8.
 Both pairs consistent with the paper (4/4 each).
+- B29 LAUNCHED early on Kaggle 2xT4 as dino-b29 at 12:26 UTC Dec 18 (md5 0308b8e5; user: 7 h of this week's quota left, 37.2 of 45 h used; budget 6 h). Tonight's 00:10 launch now starts B28 and B26 together.
