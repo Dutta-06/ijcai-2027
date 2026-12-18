@@ -2051,3 +2051,7 @@ Order: no scaling, SK, fixed .8, fixed .5. Cut-off 214 prototypes (.4 x the B23 
 Kaggle after the Dec 19 reset (45 h): B29 (5 cells, ~3.5 h) and B28 (8 cells, <= 11.5 h) at 00:10; then B26; then B30
 (4 cells, ~9.3 h); then B27. Whatever does not fit runs after the Dec 26 reset.
 Colab: B31 on a v5e-1 (4 cells, ~7.5 h) when the user connects one; B32 on an A100 (4 cells, ~42 units) if units allow.
+- B31 ready (2026-12-18 ~10:20 UTC; user: "Will connect TPU" after B24 ends on the L4). Same procedure as run3 on Dec 13:
+  setup bundle colab_tpu_setup.py (md5 53886720..., uploaded as setup.b64 in 3 chunks, md5 156d3132...), then
+  b31_queue_cell.py (md5 bf3da9e2...): configs as B14c (vitb96, bs 4096, micro 128, lr_mult 4, 30 ep, tau .04 constant,
+  seed 0), order SK, no scaling, fixed .8, fixed .5; env BACKEND=tpu PREC=medium TPU_MODE=defer SYNC_MICRO=1; log /content/b31/b31.log.
