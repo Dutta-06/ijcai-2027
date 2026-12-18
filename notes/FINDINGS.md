@@ -1970,3 +1970,25 @@ Predictions, for each pair:
 - Reported, not predicted: whether the standard rule recovers under the schedule (B24 tests this on ImageNet-100).
 A pair counts as consistent with the paper if Q1-Q4 all hold. Every miss is reported.
 - B25 launched on Kaggle 2xT4 as dino-b25 at 08:44 UTC Dec 18 (GPU quota 34.4 of 45 h used before launch; session guard 9 h). The three post-reset pairs are split into two sessions: B26 (ConvNeXt on gpu0, Swin on gpu1; md5 98c89312...) and B27 (MaxViT, boundary pair on gpu0 and 16x pair on gpu1; md5 0688f850...). Configs and predictions unchanged.
+
+## B28: fill-in comparisons for Table 1 (Kaggle 2xT4). PRE-REGISTERED 2026-12-18 ~09:00 UTC, before launch (launch after the quota reset, when a session slot is free).
+Purpose: put every alternative next to ours in Table 1 (user request). Script kaggle_dino_b28.py (md5 2c44d5f6...; the B25 worker
+with a new config block). DINO's full recipe as the earlier CIFAR batch-scaling rows (100 epochs, 6 local crops, tau_t
+.04 -> .07 over 30 epochs, cosine beta), base batch 64, lr x sqrt(batch/256). 8 runs, 4 per GPU.
+| run                       | data      | batch | m   | beta0     | x at start | x/x* |
+|---------------------------|-----------|-------|-----|-----------|------------|------|
+| B28_C10_KB16_noscale      | CIFAR-10  | 1024  | .9  | .996      | 25         | 16.7 |
+| B28_C10_KB16_fixedm0.5    | CIFAR-10  | 1024  | .5  | .93788    | 8.05       | 5.37 |
+| B28_C10_KB16_fixedm0.8    | CIFAR-10  | 1024  | .8  | .93788    | 3.22       | 2.15 |
+| B28_C10_KB16_SK           | CIFAR-10  | 1024  | --  | .93788    | (no centre)|      |
+| B28_C100_KB32_noscale     | CIFAR-100 | 2048  | .9  | .996      | 25         | 16.7 |
+| B28_C100_KB32_fixedm0.5   | CIFAR-100 | 2048  | .5  | .87963    | 4.15       | 2.77 |
+| B28_C100_KB32_fixedm0.8   | CIFAR-100 | 2048  | .8  | .87963    | 1.66       | 1.11 |
+| B28_C100_KB32_SK          | CIFAR-100 | 2048  | --  | .87963    | (no centre)|      |
+Cut-offs: CIFAR-10 .4 x 1058 = 423 (as B19 K1); CIFAR-100 .4 x 854 (B19 ours) = 342.
+Predictions:
+- R1: fixed m .5 (both datasets) and fixed m .8 at 16x on CIFAR-10 (x 2.15 x*, above the measured margin) never reach top >= .9 and end healthy.
+- R2: fixed m .8 on CIFAR-100 at 32x (x 1.11 x*, below the margin) reaches top >= .9 or < 20 prototypes in some epoch 1-3, as on CIFAR-10.
+- R3: Sinkhorn-Knopp (both) never reaches top >= .9 and ends healthy.
+- R4: no scaling (both) never reaches top >= .9. Its final state and accuracy are reported, not predicted (on CIFAR-10 at 32x it stayed near uniform).
+- R5: no method beats ours by more than 1 point of kNN on the same row.
