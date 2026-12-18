@@ -1809,7 +1809,7 @@ Predictions:
 | B19_KB32_fixedm0.8            | 6      | D->div| 5          | 1.00    | .308  | .295   | top 1.00 at ep1, loss NaN after ep6 (diverged) |
 | B19_C100_KB32_emarule         | 6      | D->div| 1          | 1.00    | .098  | .126   | top 1.00 from ep1, diverged after ep6 |
 | B19_C100_KB32_ours            | 100    | H     | 854        | .42     | .411  | .534   | onset dip to 9 prototypes, recovered |
-Scores (11 of 11 held):
+Scores (8 of 8 predictions held; K1 covers two runs):
 - V1 HELD (359 >= 92, top <= .29). V2 HELD (final 19 < 92, and top .52 >= .4 at ep2). V3 HELD (.051 > .024).
 - K1 HELD for both (8x: 854, kNN .861; 24x: 942, kNN .843; top < .9 throughout).
 - K2 HELD (778 >= 423, kNN .828 >= .75), despite the teacher being outside the validated range.
@@ -1916,3 +1916,4 @@ epoch with Hind < .9 is ep29; nproto falls from 257 (ep1) to 41 (ep15) and then 
   prototypes; kNN ours .055 > .022.
 Three-seed means for the ViT-S AdamW 16x row of Table 1: standard kNN 2.2, linear 4.1, prototypes 1, 19 and 5; ours
 kNN 5.2, linear 10.0, prototypes 348; gain 3.0 points (2.3x).
+- 2026-12-18: supplementary appendix written (paper/supplement.tex, 6 pages): proofs (linearisation, Theorems 1-3, discrete-time boundary x > x*/beta via the Jury test, explicit rate), training and measurement details, checker specification, the full prediction record (330 runs, B18 excluded as never run), and additional results. Correction: B19 was reported to the user as 11 of 11; it is 8 of 8 predictions (K1 covers two runs).
