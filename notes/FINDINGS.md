@@ -2109,3 +2109,9 @@ ep 1, <= .12 from ep 2, .04 at the end); Hind .73 at the end -> label H. kNN .04
 B24 overall: E1 held, E2 partly held (the standard rule left the onset collapse by epoch 8 but ended near-uniform with 45
 prototypes, not healthy), E3 and E4 held. Under DINO's schedules on ImageNet-100 at 16x, the standard rule does NOT recover
 to a healthy state in 30 epochs, while ours is healthy from the start. Runtime used: L4 08:05-12:06 (user told to disconnect).
+- B31 LAUNCHED 2026-12-18 12:18 UTC on a new Colab v5e-1 (user connected it after B24; the L4 was released). Setup script
+  fetched from the public repo (training/tpu/colab_tpu_setup.py, md5 53886720, same as Dec 13) instead of chunks. The
+  unpinned install pulled torch 2.16.0 + libtpu 0.0.55, which failed to load torch_tpu 0.3.0 (undefined symbol). Fixed
+  before any run by pinning the Dec 13 stack exactly: torch 2.15.0+cpu, torch_tpu 0.3.0, libtpu 0.0.54 (check.py passed:
+  device tpu, n 1). So the numerics match B14c/B14d. ImageNet-100 prepared in 137 s. Queue order SK, no scaling, fixed .8,
+  fixed .5; ~1.9 h per run, all four done ~20:00 UTC if the runtime stays up.
