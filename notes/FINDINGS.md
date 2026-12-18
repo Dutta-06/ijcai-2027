@@ -2168,3 +2168,14 @@ Both pairs consistent with the paper (4/4 each).
   is healthy and they all land within a few points of each other; the methods separate only at 16x and 32x. Reported
   as a miss in the paper's record.
 - B32 kit ready (2026-12-18 ~19:35 UTC; user: Colab units replenished, start after B31): training/a100/b32_launch_cell.py (md5 88b50b8c) fetches tpu_worker_in1k.py (36004ed6) and prep_in1k.py (324e1e8c, the process-pool version used in B23) from the repo, downloads ImageNet-1k with the user's Kaggle token, and runs no scaling, SK, fixed .8, fixed .5 (ViT-S/8 64 px, batch 4096, 5 epochs, bf16, kNN bank 50k). Scripts named to avoid stdlib clashes (b32_jobs.py).
+
+## A100 plan after B31 (user, 2026-12-18 ~19:45 UTC: Colab units replenished to 231). One A100, in this order:
+1. B32, ImageNet-1k alternatives (pre-registered above; ~42 units).
+2. B33 moved to Colab: colab_dino_b33.py (md5 df26f352), the same 20 configs and predictions T1-T3 as the Kaggle B33a/b/c
+   (not launched there), all on one GPU, ordered no scaling and SK for every model first, then fixed .8, then fixed .5;
+   budget 16 h. Same fp16 GPU worker as B25-B27 (numerics as on the T4s; hardware differs). Kaggle B33 is withdrawn.
+3. B34, second seeds of the five 16x pairs: colab_dino_b34.py (md5 74511ca0), seed 1, standard rule and ours per model,
+   same settings as B25-B27; budget 12 h. PRE-REGISTERED here, before launch, per pair: Q2 (standard rule top >= .4 in
+   some epoch 1-3), Q3 (ours never top >= .9 and ends healthy, cut-off .4 x the family's x 2.5 run), Q4 (kNN ours >=
+   standard rule).
+Both Colab scripts run with /kaggle/working and /kaggle/tmp created on the runtime (same paths as on Kaggle).
