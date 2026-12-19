@@ -2250,3 +2250,24 @@ Cut-off 92. Ours on this row .064 (B17), standard rule .025.
 - G3 HELD exactly at its bound: SK .074 against ours .064 is +1.0 point (bound: no more than 1 point); fixed .5 +0.2,
   fixed .8 -0.2, no scaling -1.0. With LAMB, SK is the best method on this row.
 - B34 MOVED to Kaggle (user, Dec 19) and LAUNCHED at 07:50 UTC as dino-b34: kaggle_dino_b34.py (md5 c4cf8e05), the same 10 configs and predictions Q2-Q4 as the pre-registered Colab version, split over 2xT4 with each pair kept on one GPU (GPU0 MaxViT, MobileNetV3, MLP-Mixer; GPU1 ConvNeXt, Swin), budget 11.5 h. Quota 14.3 of 45 h used before launch.
+
+## B35: ImageNet-1k on the Kaggle TPU v5e-8, relaunch of B18 (user, Dec 19: "queue the tpu job too"). PRE-REGISTERED before launch.
+Script kaggle_in1k_b35.py (md5 3972422c): kaggle_in1k_b18.py with (1) both install lines pinned to torch 2.15.0, torch_tpu
+0.3.0, libtpu 0.0.54, the stack that passed on Colab (B18d failed on the unpinned torch 2.16.0), and (2) the three ViT-S
+runs that duplicate B23 replaced by B32's four ViT-S alternatives. ViT-B/8 and ViT-S/8 at 64 px, 5 epochs, batch 4096 (16x)
+or 256 (1x), TPU medium precision, one run per chip:
+| chip | run                     | arch  | m       | beta     | norm   |
+|------|-------------------------|-------|---------|----------|--------|
+| 0    | B35_vitb16x_ours_s0     | ViT-B | .185302 | .93788   | centre |
+| 1    | B35_vitb16x_ema_s0      | ViT-B | .9      | .93788   | centre |
+| 2    | B35_vitb1x_s0           | ViT-B | .9      | .996     | centre |
+| 3    | B35_vitb16x_ours_s1     | ViT-B | .185302 | .93788   | centre |
+| 4    | B35_vits16x_noscale     | ViT-S | .9      | .996     | centre |
+| 5    | B35_vits16x_SK          | ViT-S | --      | .93788   | SK     |
+| 6    | B35_vits16x_fixedm0.8   | ViT-S | .8      | .93788   | centre |
+| 7    | B35_vits16x_fixedm0.5   | ViT-S | .5      | .93788   | centre |
+Predictions (ViT-B, as B18 N1-N4): ours ends H (>= .4 x the ViT-B 1x run) with top < .9 every epoch, both seeds; the
+standard rule is not cleanly healthy (not H, or top >= .4 in some epoch); kNN ours > standard; the 1x reference ends H.
+(ViT-S alternatives, as B32 H1-H3): no run reaches top .9; SK and both fixed-centre runs end H (cut-off 214, the B23 1x
+reference); none beats ours on that row (.030) by more than 1 point. No scaling is reported. B32 on the Colab L4 stays
+queued; whichever of B32 and B35 finishes first fills the ImageNet-1k cells, and if both run, both are reported.
