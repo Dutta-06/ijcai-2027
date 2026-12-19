@@ -2341,3 +2341,28 @@ Seed 1 of the five 16x pairs (standard rule m .9 vs ours m .9^16). Cut-offs: Max
 13 of 15 predictions held. Two-seed kNN means (standard -> ours): MaxViT 4.6 -> 6.1, MobileNetV3 53.2 -> 77.2, Mixer 71.5 -> 83.1,
 ConvNeXt 44.4 -> 50.2, Swin 4.3 -> 6.3. All ten runs with our rule across both seeds end healthy.
 - B35 RELAUNCHED (user, Dec 19) at 16:39 UTC as dino-in1k-b35b (kernel id 153372304), the identical script kaggle_in1k_b35.py (md5 3972422c) and its pre-registered predictions; the first launch never trained. TPU quota 1.7 of ~20 h used before launch. Fallback agreed with the user: if still queued at 20:00 UTC, run the core ViT-B pair on a Colab TPU instead.
+
+## B33 RESULTS (all 20 configs: 12 on the Colab L4, 8 as B33k on Kaggle 2xT4 11:47 to ~18:00 UTC Dec 19; 19 finished, 1 failed)
+B33k log kaggle_b33k_stdout.txt. FAILED: ConvNeXt fixed .8 ran out of GPU memory in the evaluation after epoch 1 (ep1: 21 prototypes,
+top .40), after Swin fixed .8 on the same GPU. Rerun as B33r (kaggle_dino_b33r.py, md5 f7d10809, the same config alone on a
+fresh session), launched 18:03 UTC as dino-b33r.
+kNN % (final prototypes; label with the family cut-offs of Table 1: 68, 97, 170, 208, 128):
+| family     | no scaling   | fixed .5   | fixed .8   | SK           | ours s0 | ours 2-seed mean |
+|------------|--------------|------------|------------|--------------|---------|------------------|
+| MobileNetV3| 62.5 (35, U) | 77.7 (350) | 71.7 (195) | 73.3 (606)   | 75.4    | 77.2             |
+| Mixer      | 75.1 (57, U) | 80.1 (211) | 85.2 (365) | 75.5 (323, U, Hind .815) | 81.6 | 83.1   |
+| ConvNeXt   | 39.2 (281, U)| 51.9 (712) | FAILED     | 48.1 (1288)  | 50.1    | 50.2             |
+| Swin       | 4.1 (354, U) | 6.5 (959)  | 6.2 (925)  | 6.45 (1513)  | 6.4     | 6.3              |
+| MaxViT     | 3.5 (112, U) | 6.5 (787)  | 4.7 (280)  | 7.4 (1553)   | 4.9     | 6.1              |
+Max top share in any epoch stays below .9 for every SK and fixed-centre run (largest .55, Mixer fixed .8).
+- T1 (SK and both fixed centres never reach top .9 and end healthy, cut-off .4 x the family's ours run: 118, 92, 289, 372, 283):
+  HELD for 12 of 14 scored runs. MISSED for Mixer SK (Hind .815 > .8, U) and MaxViT fixed .8 (280 < 283, P; healthy by Table 1's
+  cut-off of 128). ConvNeXt fixed .8 pending (B33r).
+- T2: no scaling ends near uniform (U) on all five families. Reported, not predicted.
+- T3 (no alternative beats ours by more than 1 kNN point, against ours seed 0): HELD only for Swin (SK +0.05, fixed .5 +0.1).
+  MISSED for MobileNetV3 (fixed .5 +2.3), Mixer (fixed .8 +3.6), ConvNeXt (fixed .5 +1.8), MaxViT (SK +2.5, fixed .5 +1.6).
+  Against ours' two-seed mean the margins are fixed .5 +0.5 (MobileNetV3), fixed .8 +2.1 (Mixer), fixed .5 +1.7 (ConvNeXt),
+  SK +1.3 (MaxViT), fixed .5 and SK +0.2 (Swin).
+Reading: on these five families, the alternatives that also scale beta (SK, fixed .5, fixed .8) are as good as ours and sometimes
+a few points better; our rule's clear win is over the standard rule and over leaving the momenta unscaled. Paper text updated
+accordingly (6.1 alternatives paragraph, Discussion "Choosing among the alternatives").
