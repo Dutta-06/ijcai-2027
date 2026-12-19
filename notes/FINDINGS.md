@@ -2216,3 +2216,4 @@ Cut-off 92. Ours on this row .045 (two seeds), standard rule .017.
 - H2 (reported): no scaling ends healthy with 226 prototypes and .038.
 - H3 HELD: SK ties ours (.0446 against .045); fixed .5 (.041), no scaling (.038) and fixed .8 (.032) are below ours.
 The runtime (v5e-1) is no longer needed; the user is told to disconnect it.
+- B33 LAUNCHED on a Colab L4 (the user connected an L4 instead of an A100) at 05:52 UTC Dec 19: colab_dino_b33.py (md5 df26f352, fetched from the repo), all 20 configs on one GPU in the pre-registered order. B32 waits for the user's Kaggle token on this runtime; its data download can run alongside B33.
