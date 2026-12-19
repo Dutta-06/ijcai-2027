@@ -2301,3 +2301,11 @@ Cut-off .4 x the x 2.5 run: 128. *Collapsed at onset (4 prototypes, top .52 at e
 - Q3 HELD: ours never above top .23 and ends healthy (708 prototypes, about twice the standard run's 361).
 - Q4 HELD: kNN .049 vs .044 (+0.5), linear .079 vs .071 (+0.8). The gap is small; absolute accuracy is low after 35 epochs on Food-101.
 Pair consistent with the paper (4/4).
+
+## B33k: hand-off of the Colab B33 tail to the free Kaggle 2xT4 slot. REGISTERED 2026-12-19 ~11:20 UTC, before launch.
+Script kaggle_dino_b33k.py (md5 bdebb154), built from kaggle_dino_b33a.py with only the config list and budget (9.5 h) changed.
+Eight B33 configs, identical settings: fixed m .5 for all five families, and fixed m .8 for ConvNeXt, Swin and MaxViT.
+gpu0 Mixer .5, ConvNeXt .5, MobileNetV3 .5, Swin .8, ConvNeXt .8; gpu1 MaxViT .5, Swin .5, MaxViT .8.
+On the L4, B33 is stopped once its MobileNetV3 and Mixer fixed-.8 runs finish (a watchdog ends the worker when the ConvNeXt
+fixed-.8 run starts, only while the flag /content/b33/handoff exists), so B32 starts about five hours earlier.
+Predictions T1-T3 of B33 apply unchanged to these runs. Hardware differs from the other B33 runs (T4 instead of L4, same fp16 worker).
