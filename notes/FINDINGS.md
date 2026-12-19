@@ -2249,3 +2249,4 @@ Cut-off 92. Ours on this row .064 (B17), standard rule .025.
 - G2 (reported): no scaling ends healthy with 575 prototypes and .054.
 - G3 HELD exactly at its bound: SK .074 against ours .064 is +1.0 point (bound: no more than 1 point); fixed .5 +0.2,
   fixed .8 -0.2, no scaling -1.0. With LAMB, SK is the best method on this row.
+- B34 MOVED to Kaggle (user, Dec 19) and LAUNCHED at 07:50 UTC as dino-b34: kaggle_dino_b34.py (md5 c4cf8e05), the same 10 configs and predictions Q2-Q4 as the pre-registered Colab version, split over 2xT4 with each pair kept on one GPU (GPU0 MaxViT, MobileNetV3, MLP-Mixer; GPU1 ConvNeXt, Swin), budget 11.5 h. Quota 14.3 of 45 h used before launch.
