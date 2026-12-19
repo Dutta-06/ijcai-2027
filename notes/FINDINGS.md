@@ -2195,3 +2195,4 @@ Cut-off 342 prototypes.
 - R4 HELD as written (no scaling never top >= .9, max .19); its final state is U (48 prototypes, Hind .91), as on CIFAR-10 at 32x.
 - R5 MISSED narrowly for SK: .423 against ours .411, +1.2 points against the 1-point bound. Fixed .5 (-2.2), fixed .8 and
   no scaling are below ours. Recorded as a miss in the supplement.
+- B26 (dino-b26, md5 98c89312) and B30 (dino-b30, md5 4990aa9e) LAUNCHED at 00:11 UTC Dec 19 after the quota reset (0 of 45 h used). B27 follows when a slot frees.
