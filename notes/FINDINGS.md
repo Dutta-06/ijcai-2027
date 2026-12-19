@@ -2310,3 +2310,4 @@ On the L4, B33 is stopped once its MobileNetV3 and Mixer fixed-.8 runs finish (a
 fixed-.8 run starts, only while the flag /content/b33/handoff exists), so B32 starts about five hours earlier.
 Predictions T1-T3 of B33 apply unchanged to these runs. Hardware differs from the other B33 runs (T4 instead of L4, same fp16 worker).
 - B35 cancel requested by the user at 11:42 UTC Dec 19 (it had been queued since 07:54, probably holding a session slot ahead of B33k). The Kaggle connection refused the cancel (kernelSessions.cancel denied); the user is asked to stop it in the web UI. B33k (kernel id 153307218) queued since 11:31.
+- B35 stopped by the user in the Kaggle web UI at ~11:44 UTC (status CANCEL_ACKNOWLEDGED; it never started). B33k left the queue and was RUNNING by 11:49 UTC, which confirms the queued TPU job was holding the second session slot. The ViT-B ImageNet-1k runs of B35 wait for the next quota; the ViT-S ImageNet-1k alternatives run as B32 on the L4.
