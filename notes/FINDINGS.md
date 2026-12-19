@@ -2316,3 +2316,27 @@ Predictions T1-T3 of B33 apply unchanged to these runs. Hardware differs from th
   14:43 to 15:42. Fixed by treating state Z as dead in b32_jobs.py and restarting the job runner; B32 noscale started 15:41:54 UTC.
   L4 results so far (kNN): MaxViT SK .074 (1553, H); MobileNetV3 fixed .8 .717 (195, H; max top .45); Mixer fixed .8 .852 (365, H;
   max top .55, above ours .816). Mixer SK ends with Hind .815 > .8, U by the label rule (a T1 miss unless rescored otherwise).
+
+## B34 RESULTS (dino-b34, Kaggle 2xT4, 07:50 to ~16:00 UTC Dec 19; 10/10 runs finished, 0 skipped, 0 failed; log kaggle_b34_stdout.txt)
+Seed 1 of the five 16x pairs (standard rule m .9 vs ours m .9^16). Cut-offs: MaxViT 128, MobileNetV3 68, Mixer 97, ConvNeXt 170, Swin 208.
+| run (seed 1)               | ep  | final nproto | top | Hind | max top ep1-3 | min nproto | label | kNN  | linear |
+|----------------------------|-----|--------------|-----|------|---------------|------------|-------|------|--------|
+| maxvit_food standard       | 35  | 407          | .03 | .54  | .21           | 12         | H     | .048 | .075   |
+| maxvit_food ours           | 35  | 995          | .01 | .35  | .19           | 30         | H     | .073 | .114   |
+| mbv3_path standard         | 30  | 13           | .56 | 1.00 | .99           | 1          | U     | .529 | .445   |
+| mbv3_path ours             | 30  | 393          | .08 | .44  | .43           | 10         | H     | .789 | .801   |
+| mixer_eurosat standard     | 100 | 178          | .16 | .73  | .64           | 2          | H*    | .770 | .761   |
+| mixer_eurosat ours         | 100 | 326          | .17 | .56  | .48           | 3          | H     | .846 | .834   |
+| convnext_stl standard      | 25  | 211          | .09 | .60  | .52           | 3          | H*    | .431 | .457   |
+| convnext_stl ours          | 25  | 749          | .03 | .47  | .26           | 73         | H     | .503 | .528   |
+| swin_tin standard          | 25  | 756          | .01 | .48  | .53           | 19         | H*    | .063 | .191   |
+| swin_tin ours              | 25  | 945          | .01 | .47  | .13           | 94         | H     | .062 | .200   |
+*Collapsed at onset and recovered.
+- Q2 (standard rule top >= .4 in epochs 1-3): HELD 4/5 (MobileNetV3 .99, Mixer .64, ConvNeXt .52, Swin .53). MISSED for MaxViT
+  (max .21 in epochs 1-3; seed 0 reached .52). Its prototypes still fell to 12 at the start.
+- Q3 (ours never top >= .9, ends healthy): HELD 5/5 (max top .48 at most; 326 to 995 prototypes).
+- Q4 (ours kNN >= standard): HELD 4/5 (+2.5 MaxViT, +26.0 MobileNetV3, +7.6 Mixer, +7.2 ConvNeXt). MISSED narrowly for Swin
+  (.062 vs .063, -0.1 kNN; linear .200 vs .191 favours ours). In seed 1 the Swin standard run recovered fully (756 prototypes)
+  while in seed 0 it stayed partial (184), so the Swin gain in Table 1 shrinks from +4.2 (one seed) to +2.1 (two-seed mean).
+13 of 15 predictions held. Two-seed kNN means (standard -> ours): MaxViT 4.6 -> 6.1, MobileNetV3 53.2 -> 77.2, Mixer 71.5 -> 83.1,
+ConvNeXt 44.4 -> 50.2, Swin 4.3 -> 6.3. All ten runs with our rule across both seeds end healthy.
