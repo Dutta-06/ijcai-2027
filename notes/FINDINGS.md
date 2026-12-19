@@ -2271,3 +2271,19 @@ standard rule is not cleanly healthy (not H, or top >= .4 in some epoch); kNN ou
 (ViT-S alternatives, as B32 H1-H3): no run reaches top .9; SK and both fixed-centre runs end H (cut-off 214, the B23 1x
 reference); none beats ours on that row (.030) by more than 1 point. No scaling is reported. B32 on the Colab L4 stays
 queued; whichever of B32 and B35 finishes first fills the ImageNet-1k cells, and if both run, both are reported.
+
+## Independent audit of the paper against this log and the raw logs (2026-12-19 ~08:10 UTC; user: "run the audit now")
+A fresh agent with no session memory checked ~210 numbers and claims in the paper and supplement against FINDINGS.md and
+results/; ~190 matched. Verified and fixed (paper main_v48, supplement_v16; the paper is not in the repo):
+- Supplement App. B: strong augmentation s_min is 0.08 (and weak 0.9), not 0.14. Boundary runs 10-30 epochs, not "20".
+  B23 used a cosine learning rate.
+- Body: "more than twice the accuracy" on ImageNet is now "one and a half to two and a half times" (ImageNet-1k 1.6x).
+- Table 1: ViT-S AdamW standard rule letter C -> P (seeds 1 and 2 end partial).
+- Body: "conclusions do not depend on the cut-off" replaced; accuracy changes little up to .4 and drops at .5 (C-5).
+- Supplement: the excluded ImageNet-1k TPU round left the queue and failed its software check (not "never left").
+- Body: SK "level with or just above ours" -> "close to ours, sometimes above and sometimes below".
+- Supplement record: B1 "4 of 6 held, P4 in part"; B2 "4 held, T1 and VC2 in part"; both added to the misses list;
+  B6 KB1 now says the predicted recovery (not persistence) was untested.
+- Table 1: the R (recovered) marker was applied unevenly; dropped, superscripts now give the final state only.
+- Minor: "almost every image" for the 100-epoch run; "one in six and one in four"; "more than sixtyfold"; Fig. 1 reference
+  moved; nine backbones (ten once MaxViT lands); x/x* 1.67 at 2x; LaSalle cited; "several log entries corrected".
