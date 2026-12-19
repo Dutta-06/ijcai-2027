@@ -2367,3 +2367,8 @@ Reading: on these five families, the alternatives that also scale beta (SK, fixe
 a few points better; our rule's clear win is over the standard rule and over leaving the momenta unscaled. Paper text updated
 accordingly (6.1 alternatives paragraph, Discussion "Choosing among the alternatives").
 - B32 noscale DONE 18:56 UTC (11,664 s on the L4, ~38 min/epoch): kNN .0188, linear .0427, 738 prototypes (H, cut-off 214), max top .12. Healthy but no more accurate than the standard rule (1.9) and below ours (3.0). SK started 18:56.
+- B33r COMPLETE (dino-b33r, 18:03 to ~20:30 UTC Dec 19; log kaggle_b33r_stdout.txt). ConvNeXt fixed .8: kNN .501, linear .526,
+  606 prototypes at the end (H; T1 cut-off 289), max top .40 at epoch 1, fewest prototypes 21 at epoch 1, then recovered.
+  T1 HELD for it (13 of 15 overall). T3 HELD for it (50.1 vs ours 50.1 seed 0); the ConvNeXt row still misses T3 through fixed .5 (+1.8).
+  (The traceback at the top of the log is the idle second worker, which had no config.) Table 1 now has every cell filled except
+  the four ImageNet-1k alternatives, which B32 is producing on the L4.
