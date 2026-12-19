@@ -2236,3 +2236,16 @@ Cut-offs .4 x the x 2.5 run: ConvNeXt 170, Swin 208. *Collapsed at onset (13 pro
 - Q3 HELD (both): ours never above top .15 and ends healthy (722, 930).
 - Q4 HELD (both): kNN .501 vs .456 (+4.5) and .064 vs .022 (+4.2, 2.9x).
 Both pairs consistent with the paper (4/4 each). B27 (MaxViT) launched into the free slot at 06:17 UTC (md5 0688f850).
+
+## B30 RESULTS (dino-b30, Kaggle 2xT4, 00:11 to ~07:30 UTC Dec 19; 4/4 runs finished; log kaggle_b30_stdout.txt)
+| run                         | final nproto | top | Hind | max top | label | kNN  | linear |
+|-----------------------------|--------------|-----|------|---------|-------|------|--------|
+| B30_vits16x_noscale_lamb    | 575          | .02 | .29  | .19     | H     | .054 | .107   |
+| B30_vits16x_SK_lamb         | 1533         | .00 | .43  | .04     | H     | .074 | .138   |
+| B30_vits16x_fixedm0.8_lamb  | 209          | .03 | .10  | .52     | H     | .062 | .129   |
+| B30_vits16x_fixedm0.5_lamb  | 241          | .03 | .10  | .39     | H     | .066 | .130   |
+Cut-off 92. Ours on this row .064 (B17), standard rule .025.
+- G1 HELD: no run reached top .9 (max .52); SK and both fixed-centre runs healthy.
+- G2 (reported): no scaling ends healthy with 575 prototypes and .054.
+- G3 HELD exactly at its bound: SK .074 against ours .064 is +1.0 point (bound: no more than 1 point); fixed .5 +0.2,
+  fixed .8 -0.2, no scaling -1.0. With LAMB, SK is the best method on this row.
