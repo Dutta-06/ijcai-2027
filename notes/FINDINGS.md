@@ -2287,3 +2287,17 @@ results/; ~190 matched. Verified and fixed (paper main_v48, supplement_v16; the 
 - Table 1: the R (recovered) marker was applied unevenly; dropped, superscripts now give the final state only.
 - Minor: "almost every image" for the 100-epoch run; "one in six and one in four"; "more than sixtyfold"; Fig. 1 reference
   moved; nine backbones (ten once MaxViT lands); x/x* 1.67 at 2x; LaSalle cited; "several log entries corrected".
+
+## B27 RESULTS (dino-b27, Kaggle 2xT4, 06:17 to ~10:15 UTC Dec 19; 4/4 runs finished, 0 failed; log kaggle_b27_stdout.txt)
+| run                        | ep | final nproto | top | Hind | max top ep1-3 | label | kNN  | linear |
+|----------------------------|----|--------------|-----|------|---------------|-------|------|--------|
+| maxvit_food x1.25          | 10 | 57           | .16 | .07  | .45           | P     | .067 | .124   |
+| maxvit_food x2.5           | 10 | 319          | .02 | .11  | .16           | H     | .075 | .128   |
+| maxvit_food 16x standard   | 35 | 361          | .04 | .55  | .52           | H*    | .044 | .071   |
+| maxvit_food 16x ours       | 35 | 708          | .02 | .50  | .23           | H     | .049 | .079   |
+Cut-off .4 x the x 2.5 run: 128. *Collapsed at onset (4 prototypes, top .52 at epoch 1; 8 at epoch 2) and recovered.
+- Q1 HELD: x 1.25 partial (57 < 128), x 2.5 healthy.
+- Q2 HELD: standard rule top .52 at epoch 1.
+- Q3 HELD: ours never above top .23 and ends healthy (708 prototypes, about twice the standard run's 361).
+- Q4 HELD: kNN .049 vs .044 (+0.5), linear .079 vs .071 (+0.8). The gap is small; absolute accuracy is low after 35 epochs on Food-101.
+Pair consistent with the paper (4/4).
