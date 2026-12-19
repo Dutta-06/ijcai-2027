@@ -1,60 +1,87 @@
 {
- "backup_utc": "2026-12-19T10:51",
+ "backup_utc": "2026-12-19T13:19",
  "done": [
   {
-   "name": "B33_mobilenet_path_16x_noscale",
-   "knn": 0.6249303621169916,
-   "lin": 0.6357938647270203,
+   "name": "B33_mbv3_path_16x_noscale",
+   "knn": 0.6249,
+   "lin": 0.6358,
    "nproto": 35,
-   "top": 0.1767578125,
-   "Hind": 0.8208599090576172,
-   "maxtop": 0.28564453125
+   "top": 0.177,
+   "Hind": 0.821,
+   "maxtop": 0.286
   },
   {
    "name": "B33_mixer_eurosat_16x_noscale",
-   "knn": 0.7511111111111111,
-   "lin": 0.7211111187934875,
+   "knn": 0.7511,
+   "lin": 0.7211,
    "nproto": 57,
-   "top": 0.30419921875,
-   "Hind": 0.8577864170074463,
-   "maxtop": 0.42724609375
+   "top": 0.304,
+   "Hind": 0.858,
+   "maxtop": 0.427
   },
   {
    "name": "B33_convnext_stl_16x_noscale",
    "knn": 0.3915,
-   "lin": 0.45250001549720764,
+   "lin": 0.4525,
    "nproto": 281,
-   "top": 0.03857421875,
-   "Hind": 0.8425948619842529,
-   "maxtop": 0.15576171875
+   "top": 0.039,
+   "Hind": 0.843,
+   "maxtop": 0.156
   },
   {
    "name": "B33_swin_tin_16x_noscale",
    "knn": 0.0412,
-   "lin": 0.13660000264644623,
+   "lin": 0.1366,
    "nproto": 354,
-   "top": 0.0361328125,
-   "Hind": 0.8187928795814514,
-   "maxtop": 0.11572265625
+   "top": 0.036,
+   "Hind": 0.819,
+   "maxtop": 0.116
   },
   {
    "name": "B33_maxvit_food_16x_noscale",
-   "knn": 0.034772277227722775,
-   "lin": 0.07223762571811676,
+   "knn": 0.0348,
+   "lin": 0.0722,
    "nproto": 112,
-   "top": 0.12353515625,
-   "Hind": 0.8336791396141052,
-   "maxtop": 0.27392578125
+   "top": 0.124,
+   "Hind": 0.834,
+   "maxtop": 0.274
   },
   {
-   "name": "B33_mobilenet_path_16x_SK",
-   "knn": 0.7332869080779945,
-   "lin": 0.7427576780319214,
+   "name": "B33_mbv3_path_16x_SK",
+   "knn": 0.7333,
+   "lin": 0.7428,
    "nproto": 606,
-   "top": 0.05615234375,
-   "Hind": 0.7295300364494324,
-   "maxtop": 0.25439453125
+   "top": 0.056,
+   "Hind": 0.73,
+   "maxtop": 0.254
+  },
+  {
+   "name": "B33_mixer_eurosat_16x_SK",
+   "knn": 0.7552,
+   "lin": 0.735,
+   "nproto": 323,
+   "top": 0.062,
+   "Hind": 0.815,
+   "maxtop": 0.292
+  },
+  {
+   "name": "B33_convnext_stl_16x_SK",
+   "knn": 0.4806,
+   "lin": 0.4974,
+   "nproto": 1288,
+   "top": 0.004,
+   "Hind": 0.7,
+   "maxtop": 0.034
+  },
+  {
+   "name": "B33_swin_tin_16x_SK",
+   "knn": 0.0645,
+   "lin": 0.2026,
+   "nproto": 1513,
+   "top": 0.003,
+   "Hind": 0.652,
+   "maxtop": 0.013
   }
  ],
- "running": "B33_mixer_eurosat_16x_SK ep65/100"
+ "running": "B33_maxvit_food_16x_SK ep9/35"
 }
