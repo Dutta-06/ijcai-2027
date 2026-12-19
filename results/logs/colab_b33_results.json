@@ -1,5 +1,5 @@
 {
- "backup_utc": "2026-12-19T13:19",
+ "backup_utc": "2026-12-19T15:41",
  "done": [
   {
    "name": "B33_mbv3_path_16x_noscale",
@@ -81,7 +81,34 @@
    "top": 0.003,
    "Hind": 0.652,
    "maxtop": 0.013
+  },
+  {
+   "name": "B33_maxvit_food_16x_SK",
+   "knn": 0.0739,
+   "lin": 0.1031,
+   "nproto": 1553,
+   "top": 0.002,
+   "Hind": 0.557,
+   "maxtop": 0.024
+  },
+  {
+   "name": "B33_mbv3_path_16x_fixedm0.8",
+   "knn": 0.7171,
+   "lin": 0.7442,
+   "nproto": 195,
+   "top": 0.126,
+   "Hind": 0.487,
+   "maxtop": 0.454
+  },
+  {
+   "name": "B33_mixer_eurosat_16x_fixedm0.8",
+   "knn": 0.852,
+   "lin": 0.8498,
+   "nproto": 365,
+   "top": 0.169,
+   "Hind": 0.565,
+   "maxtop": 0.552
   }
  ],
- "running": "B33_maxvit_food_16x_SK ep9/35"
+ "running": "L4 share complete (12/12); watchdog stopped the worker at 14:43 at ConvNeXt fixed .8 (handed to B33k)"
 }

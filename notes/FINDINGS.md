@@ -2311,3 +2311,8 @@ fixed-.8 run starts, only while the flag /content/b33/handoff exists), so B32 st
 Predictions T1-T3 of B33 apply unchanged to these runs. Hardware differs from the other B33 runs (T4 instead of L4, same fp16 worker).
 - B35 cancel requested by the user at 11:42 UTC Dec 19 (it had been queued since 07:54, probably holding a session slot ahead of B33k). The Kaggle connection refused the cancel (kernelSessions.cancel denied); the user is asked to stop it in the web UI. B33k (kernel id 153307218) queued since 11:31.
 - B35 stopped by the user in the Kaggle web UI at ~11:44 UTC (status CANCEL_ACKNOWLEDGED; it never started). B33k left the queue and was RUNNING by 11:49 UTC, which confirms the queued TPU job was holding the second session slot. The ViT-B ImageNet-1k runs of B35 wait for the next quota; the ViT-S ImageNet-1k alternatives run as B32 on the L4.
+- B33 L4 share COMPLETE (12/12) at 14:43 UTC; the watchdog stopped the worker at ConvNeXt fixed .8 as planned (8 configs are on Kaggle B33k).
+  B32 did NOT start then: its wait loop used os.kill(pid, 0), which succeeds on the defunct (zombie) B33 parent, so the L4 sat idle
+  14:43 to 15:42. Fixed by treating state Z as dead in b32_jobs.py and restarting the job runner; B32 noscale started 15:41:54 UTC.
+  L4 results so far (kNN): MaxViT SK .074 (1553, H); MobileNetV3 fixed .8 .717 (195, H; max top .45); Mixer fixed .8 .852 (365, H;
+  max top .55, above ours .816). Mixer SK ends with Hind .815 > .8, U by the label rule (a T1 miss unless rescored otherwise).
