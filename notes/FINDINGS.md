@@ -2340,3 +2340,4 @@ Seed 1 of the five 16x pairs (standard rule m .9 vs ours m .9^16). Cut-offs: Max
   while in seed 0 it stayed partial (184), so the Swin gain in Table 1 shrinks from +4.2 (one seed) to +2.1 (two-seed mean).
 13 of 15 predictions held. Two-seed kNN means (standard -> ours): MaxViT 4.6 -> 6.1, MobileNetV3 53.2 -> 77.2, Mixer 71.5 -> 83.1,
 ConvNeXt 44.4 -> 50.2, Swin 4.3 -> 6.3. All ten runs with our rule across both seeds end healthy.
+- B35 RELAUNCHED (user, Dec 19) at 16:39 UTC as dino-in1k-b35b (kernel id 153372304), the identical script kaggle_in1k_b35.py (md5 3972422c) and its pre-registered predictions; the first launch never trained. TPU quota 1.7 of ~20 h used before launch. Fallback agreed with the user: if still queued at 20:00 UTC, run the core ViT-B pair on a Colab TPU instead.
