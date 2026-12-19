@@ -2309,3 +2309,4 @@ gpu0 Mixer .5, ConvNeXt .5, MobileNetV3 .5, Swin .8, ConvNeXt .8; gpu1 MaxViT .5
 On the L4, B33 is stopped once its MobileNetV3 and Mixer fixed-.8 runs finish (a watchdog ends the worker when the ConvNeXt
 fixed-.8 run starts, only while the flag /content/b33/handoff exists), so B32 starts about five hours earlier.
 Predictions T1-T3 of B33 apply unchanged to these runs. Hardware differs from the other B33 runs (T4 instead of L4, same fp16 worker).
+- B35 cancel requested by the user at 11:42 UTC Dec 19 (it had been queued since 07:54, probably holding a session slot ahead of B33k). The Kaggle connection refused the cancel (kernelSessions.cancel denied); the user is asked to stop it in the web UI. B33k (kernel id 153307218) queued since 11:31.
