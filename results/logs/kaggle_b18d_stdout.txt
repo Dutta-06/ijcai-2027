@@ -1,0 +1,248 @@
+[      0s] python 3.12.16 cpus 224 
+[      0s] $ free -g | head -2 
+               total        used        free      shared  buff/cache   available
+Mem:             377           5         367           0           6         372
+
+[      0s] $ df -h /kaggle/working /kaggle/tmp 2>/dev/null | tail -2 
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  328K   20G   1% /kaggle/working
+
+[      0s] $ ls /dev | grep -i -E 'accel|vfio' | head -12 
+vfio
+
+[      4s] $ /usr/local/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|torchvision|jax|jaxlib|libtpu|libtpu-nightly|torch.xla|torch.tpu|numpy|pandas|pyarrow|pillow) ' 
+jax                          0.11.0
+jaxlib                       0.11.0
+libtpu                       0.0.17
+numpy                        2.5.5
+pandas                       3.1.1
+pillow                       13.0.0
+pyarrow                      26.0.1
+torch                        2.8.0+cpu
+torch_xla                    2.8.0
+torchvision                  0.23.0+cpu
+
+[      4s] data dir candidate /kaggle/tmp/data free GB 2653.4
+[      4s] DATA /kaggle/tmp/data
+[      7s] pip uv rc 0 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[      7s] uv venv rc 0  Using CPython 3.12.16 interpreter at: /usr/local/bin/python
+Creating virtual environment with seed packages at: /kaggle/tmp/venv
+ + pip==26.3.1
+
+[     30s] install rc 0 
+
+Using Python 3.12.16 environment at: /kaggle/tmp/venv
+Resolved 27 packages in 806ms
+Downloading torch (212.7MiB)
+Downloading networkx (2.0MiB)
+Downloading torch-tpu (94.1MiB)
+Downloading pillow (6.8MiB)
+Downloading tensorboard-data-server (6.3MiB)
+Downloading numpy (15.0MiB)
+Downloading grpcio (7.0MiB)
+Downloading sympy (6.0MiB)
+Downloading libtpu (139.4MiB)
+Downloading tensorboard (5.3MiB)
+ Downloaded networkx
+ Downloaded tensorboard
+ Downloaded sympy
+ Downloaded tensorboard-data-server
+ Downloaded pillow
+ Downloaded grpcio
+ Downloaded numpy
+ Downloaded torch-tpu
+ Downloaded libtpu
+ Downloaded torch
+Prepared 27 packages in 19.53s
+Installed 27 packages in 2.05s
+ + absl-py==2.5.1
+ + filelock==4.7.0
+ + frozendict==2.5.1
+ + fsspec==2026.9.0
+ + grpcio==1.86.1
+ + immutabledict==4.3.1
+ + jinja2==3.1.6
+ + libtpu==0.0.55
+ + markdown==3.11.4
+ + markupsafe==3.0.4
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.5.5
+ + packaging==26.4
+ + pillow==13.0.0
+ + portpicker==1.6.0
+ + protobuf==7.37.1
+ + psutil==7.2.2
+ + pyzmq==27.3.0
+ + setuptools==84.2.1
+ + sympy==1.14.0
+ + tensorboard==2.22.0
+ + tensorboard-data-server==0.7.2
+ + torch==2.16.0+cpu
+ + torch-tpu==0.3.0
+ + typing-extensions==4.16.0
+ + werkzeug==3.1.9
+
+[     40s] check rc 1  Tip: For better libtpu host performance, consider installing google-perftools and preloading libtcmalloc via LD_PRELOAD.
+Traceback (most recent call last):
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/kaggle/working/tpu_out/check.py", line 2, in <module>
+    import json, torch
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+
+[     41s] install rc 0 
+ackages (from tensorboard>=2.20->torch_tpu) (84.2.1)
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /kaggle/tmp/venv/lib/python3.12/site-packages (from tensorboard>=2.20->torch_tpu) (0.7.2)
+Requirement already satisfied: werkzeug>=1.0.1 in /kaggle/tmp/venv/lib/python3.12/site-packages (from tensorboard>=2.20->torch_tpu) (3.1.9)
+Requirement already satisfied: typing-extensions~=4.12 in /kaggle/tmp/venv/lib/python3.12/site-packages (from grpcio<2.0,>=1.74.0->tensorboard>=2.20->torch_tpu) (4.16.0)
+Requirement already satisfied: filelock in /kaggle/tmp/venv/lib/python3.12/site-packages (from torch>=2.11.0->torch_tpu) (4.7.0)
+Requirement already satisfied: sympy>=1.13.3 in /kaggle/tmp/venv/lib/python3.12/site-packages (from torch>=2.11.0->torch_tpu) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /kaggle/tmp/venv/lib/python3.12/site-packages (from torch>=2.11.0->torch_tpu) (3.7)
+Requirement already satisfied: jinja2 in /kaggle/tmp/venv/lib/python3.12/site-packages (from torch>=2.11.0->torch_tpu) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /kaggle/tmp/venv/lib/python3.12/site-packages (from torch>=2.11.0->torch_tpu) (2026.9.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /kaggle/tmp/venv/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2.11.0->torch_tpu) (1.3.0)
+Requirement already satisfied: markupsafe>=2.1.1 in /kaggle/tmp/venv/lib/python3.12/site-packages (from werkzeug>=1.0.1->tensorboard>=2.20->torch_tpu) (3.0.4)
+
+
+[     44s] check rc 1  Tip: For better libtpu host performance, consider installing google-perftools and preloading libtcmalloc via LD_PRELOAD.
+Traceback (most recent call last):
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/kaggle/working/tpu_out/check.py", line 2, in <module>
+    import json, torch
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/kaggle/tmp/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+
+[     44s] venv packages:
+libtpu                  0.0.55
+numpy                   2.5.5
+torch                   2.16.0+cpu
+torch-tpu               0.3.0
+
+[     66s] torch_xla fallback check rc 0 2.8.0+cpu 2.8.0
+ /usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\_'
+  * **h_n**: tensor of shape :math:`(D * \text{num\_layers}, H_{out})` or
+/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+  warnings.warn(
+
+[     66s] BACKEND xla PY /usr/local/bin/python None
+[    106s] PROBE {"torch": "2.8.0+cpu", "python": "3.12.16", "tflops_medium": ["ok", 5.404, 56.25], "tflops_high": ["ok", 3.013, 193.0], "tflops_highest": ["ok", 3.013, 192.99], "relerr_medium": ["ok", 0.232, 0.0022536264072516334], "relerr_high": ["ok", 0.004, 0.0022536264072516334], "relerr_highest": ["ok", 0.004, 0.0022536264072516334], "uint8_h2d_float": ["ok", 0.02, 393.85882568359375], "rand_default_gen": ["ok", 0.039, 2.511334180831909], "rand_custom_gen": ["ERR", 0.0, "RuntimeError('XLA device type not an accelerator.')"], "grid_sample": ["ok", 0.057, 178.60948181152344], "foreach_mul_tensor": ["ok", 0.017, 6.0], "foreach_div_tensor": ["ok", 0.016, 1.5], "foreach_lerp": ["ok", 0.017, 1.5], "pow_scalar_tensor": ["ok", 0.015, 0.7290008664131165], "int32_onehot": ["ok", 0.018, 1.0], "mha_fwd_bwd": ["ok", 0.11, 393.257080078125], "mha_eval_fastpath": ["ok", 0.079, 6.8018293380737305], "float64": ["ok", 1.003, -0.9887676790327227], "bincount": ["ok", 0.029, 2], "unique": ["ok", 0.001, 2], "logsumexp": ["ok", 0.042, 9.15444564819336], "clip_grad_norm": ["ok", 0.048, 21.018630981445312], "autocast_bf16_matmul_dtype": ["ok", 0.001, "torch.bfloat16"], "compile_fwd_bwd": ["ok", 0.613, 0.0]}
+[    133s] PIN TEST {"recipe": "visible_devices", "dist_init": false, "n": 2, "rc": [0, 0], "ok": 2, "tflops": [123.41, 123.15], "single": 56.25, "distinct": true}
+[    171s] PIN TEST {"recipe": "visible_devices", "dist_init": false, "n": 8, "rc": [0, 0, 0, 0, 0, 0, 0, 0], "ok": 8, "tflops": [116.71, 112.16, 119.79, 117.48, 121.58, 120.88, 120.39, 120.24], "single": 56.25, "distinct": true}
+[    171s] PIN CHOSEN ('visible_devices', False)
+[    191s] prep progress: listed 1281167 train images in 174s
+[    491s] prep progress: train: 384500/1281167 in 235s (0 bad)
+[    791s] prep progress: train: 1089000/1281167 in 571s (0 bad)
+[    911s] prep rc 0 
+root /kaggle/input/competitions/imagenet-object-localization-challenge cpus 224
+listed 1281167 train images in 174s
+val: 2500/50000 in 35s (0 bad)
+val: 5000/50000 in 36s (0 bad)
+val: 8000/50000 in 36s (0 bad)
+val: 10000/50000 in 36s (0 bad)
+val: 12500/50000 in 36s (0 bad)
+val: 15000/50000 in 36s (0 bad)
+val: 17500/50000 in 36s (0 bad)
+val: 20000/50000 in 36s (0 bad)
+val: 22500/50000 in 36s (0 bad)
+val: 25000/50000 in 36s (0 bad)
+val: 27500/50000 in 37s (0 bad)
+val: 30000/50000 in 37s (0 bad)
+val: 32500/50000 in 37s (0 bad)
+val: 35500/50000 in 37s (0 bad)
+val: 38000/50000 in 37s (0 bad)
+val: 40500/50000 in 37s (0 bad)
+val: 43000/50000 in 38s (0 bad)
+val: 45500/50000 in 38s (0 bad)
+val: 48000/50000 in 38s (0 bad)
+train: 64500/1281167 in 56s (0 bad)
+train: 128500/1281167 in 114s (0 bad)
+train: 192500/1281167 in 117s (0 bad)
+train: 256500/1281167 in 173s (0 bad)
+train: 320500/1281167 in 178s (0 bad)
+train: 384500/1281167 in 235s (0 bad)
+train: 448500/1281167 in 286s (0 bad)
+train: 512500/1281167 in 294s (0 bad)
+train: 577000/1281167 in 346s (0 bad)
+train: 641000/1281167 in 351s (0 bad)
+train: 705000/1281167 in 403s (0 bad)
+train: 769000/1281167 in 408s (0 bad)
+train: 833000/1281167 in 457s (0 bad)
+train: 897000/1281167 in 503s (0 bad)
+train: 961000/1281167 in 512s (0 bad)
+train: 1025000/1281167 in 564s (0 bad)
+train: 1089000/1281167 in 571s (0 bad)
+train: 1153500/1281167 in 624s (0 bad)
+train: 1217500/1281167 in 633s (0 bad)
+ImageNet-1k prepared: train (1281167, 3, 64, 64), val (50000, 3, 64, 64); bad 0/0; 894s
+
+[    911s] RUNS launch pinned [('B18_vitb16x_ours_s0', 0), ('B18_vitb16x_ema_s0', 1), ('B18_vitb16x_ours_s1', 2), ('B18_vitb16x_ema_s1', 3), ('B18_vitb1x_s0', 4), ('B18_vits16x_ours_s0', 5), ('B18_vits16x_ema_s0', 6), ('B18_vits1x_s0', 7)]

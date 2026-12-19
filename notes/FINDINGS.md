@@ -2196,3 +2196,8 @@ Cut-off 342 prototypes.
 - R5 MISSED narrowly for SK: .423 against ours .411, +1.2 points against the 1-point bound. Fixed .5 (-2.2), fixed .8 and
   no scaling are below ours. Recorded as a miss in the supplement.
 - B26 (dino-b26, md5 98c89312) and B30 (dino-b30, md5 4990aa9e) LAUNCHED at 00:11 UTC Dec 19 after the quota reset (0 of 45 h used). B27 follows when a slot frees.
+- B18d (Kaggle TPU v5e-8, ImageNet-1k): left the queue and ran from ~01:40 UTC Dec 19 after ~58 h queued; by 03:18 its
+  status was CANCEL_ACKNOWLEDGED (not cancelled by me). Log kaggle_b18d_stdout.txt: the TorchTPU check FAILED, the same
+  version clash as on Colab on Dec 18 (unpinned install pulled torch 2.16.0 with torch-tpu 0.3.0), so no training run
+  started; the ImageNet-1k data prep itself succeeded (1,281,167 train images, 0 bad). No results, N1-N4 not scored.
+  A relaunch would need the pin torch 2.15.0 / libtpu 0.0.54 in the install step (user go-ahead needed; the queue was ~58 h).
