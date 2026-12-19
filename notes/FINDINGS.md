@@ -2201,3 +2201,18 @@ Cut-off 342 prototypes.
   version clash as on Colab on Dec 18 (unpinned install pulled torch 2.16.0 with torch-tpu 0.3.0), so no training run
   started; the ImageNet-1k data prep itself succeeded (1,281,167 train images, 0 bad). No results, N1-N4 not scored.
   A relaunch would need the pin torch 2.15.0 / libtpu 0.0.54 in the install step (user go-ahead needed; the queue was ~58 h).
+
+## B31 RESULTS (ViT-B/12 ImageNet-100 16x alternatives, Colab TPU v5e-1, relaunch 14:39-~22:25 UTC Dec 18; saved 05:46 Dec 19)
+Summary saved as colab_b31_summary.json (final metrics and prototypes per epoch; the full TPU log stayed on the runtime).
+| run                      | m  | beta0  | final nproto | top | Hind | max top | label | kNN  | linear |
+|--------------------------|----|--------|--------------|-----|------|---------|-------|------|--------|
+| B31_vitb16x_SK           | -- | .93788 | 1392         | .00 | .56  | .08     | H     | .045 | .080   |
+| B31_vitb16x_noscale      | .9 | .996   | 226          | .06 | .57  | .16     | H     | .038 | .071   |
+| B31_vitb16x_fixedm0.8    | .8 | .93788 | 135          | .08 | .58  | .39     | H     | .032 | .060   |
+| B31_vitb16x_fixedm0.5    | .5 | .93788 | 282          | .04 | .21  | .23     | H     | .041 | .079   |
+Cut-off 92. Ours on this row .045 (two seeds), standard rule .017.
+- H1 HELD: no run reached top .9 (max .39); SK and both fixed-centre runs end healthy (fixed .8 dipped to 13-46 prototypes
+  for the first 19 epochs before recovering to 135).
+- H2 (reported): no scaling ends healthy with 226 prototypes and .038.
+- H3 HELD: SK ties ours (.0446 against .045); fixed .5 (.041), no scaling (.038) and fixed .8 (.032) are below ours.
+The runtime (v5e-1) is no longer needed; the user is told to disconnect it.
