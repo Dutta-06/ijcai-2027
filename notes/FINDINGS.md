@@ -2218,3 +2218,21 @@ Cut-off 92. Ours on this row .045 (two seeds), standard rule .017.
 The runtime (v5e-1) is no longer needed; the user is told to disconnect it.
 - B33 LAUNCHED on a Colab L4 (the user connected an L4 instead of an A100) at 05:52 UTC Dec 19: colab_dino_b33.py (md5 df26f352, fetched from the repo), all 20 configs on one GPU in the pre-registered order. B32 waits for the user's Kaggle token on this runtime; its data download can run alongside B33.
 - B32 data download started 05:55 UTC Dec 19 on the same L4 (user ran the Kaggle-token cell); worker 36004ed6 and prep 324e1e8c fetched from the repo and checked. Its job loop (b32_jobs.py) waits for the data and for B33 to finish, then runs no scaling, SK, fixed .8, fixed .5.
+
+## B26 RESULTS (dino-b26, Kaggle 2xT4, 00:11 to ~05:50 UTC Dec 19; 8/8 runs finished, 0 failed; log kaggle_b26_stdout.txt)
+| run                        | ep | final nproto | top | Hind | max top ep1-3 | label | kNN  | linear |
+|----------------------------|----|--------------|-----|------|---------------|-------|------|--------|
+| convnext_stl x1.25         | 10 | 55           | .23 | .08  | .23           | P     | .414 | .452   |
+| convnext_stl x2.5          | 10 | 426          | .04 | .14  | .15           | H     | .439 | .468   |
+| convnext_stl 16x standard  | 25 | 278          | .06 | .58  | .55           | H*    | .456 | .488   |
+| convnext_stl 16x ours      | 25 | 722          | .05 | .48  | .15           | H     | .501 | .512   |
+| swin_tin x1.25             | 10 | 85           | .14 | .09  | .36           | P     | .040 | .118   |
+| swin_tin x2.5              | 10 | 519          | .02 | .13  | .17           | H     | .045 | .144   |
+| swin_tin 16x standard      | 25 | 184          | .06 | .67  | .64           | P     | .022 | .080   |
+| swin_tin 16x ours          | 25 | 930          | .01 | .47  | .10           | H     | .064 | .194   |
+Cut-offs .4 x the x 2.5 run: ConvNeXt 170, Swin 208. *Collapsed at onset (13 prototypes, top .55) and recovered.
+- Q1 HELD (both): x 1.25 partial, x 2.5 healthy.
+- Q2 HELD (both): standard rule top .55 and .64 in epochs 1-3.
+- Q3 HELD (both): ours never above top .15 and ends healthy (722, 930).
+- Q4 HELD (both): kNN .501 vs .456 (+4.5) and .064 vs .022 (+4.2, 2.9x).
+Both pairs consistent with the paper (4/4 each). B27 (MaxViT) launched into the free slot at 06:17 UTC (md5 0688f850).
