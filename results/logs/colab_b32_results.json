@@ -1,0 +1,22 @@
+{
+ "backup_utc": "2026-12-19T19:08",
+ "done": [
+  {
+   "name": "B32_in1k_vits16x_noscale",
+   "knn": 0.01884,
+   "lin": 0.0427,
+   "nproto": 738,
+   "top": 0.013,
+   "Hind": 0.195,
+   "maxtop": 0.119,
+   "np": [
+    179,
+    245,
+    424,
+    625,
+    738
+   ]
+  }
+ ],
+ "running": "B32_in1k_vits16x_SK started 18:56:18 UTC (~3.2 h per run on the L4)"
+}

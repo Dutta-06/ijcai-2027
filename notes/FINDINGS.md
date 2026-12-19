@@ -2366,3 +2366,4 @@ Max top share in any epoch stays below .9 for every SK and fixed-centre run (lar
 Reading: on these five families, the alternatives that also scale beta (SK, fixed .5, fixed .8) are as good as ours and sometimes
 a few points better; our rule's clear win is over the standard rule and over leaving the momenta unscaled. Paper text updated
 accordingly (6.1 alternatives paragraph, Discussion "Choosing among the alternatives").
+- B32 noscale DONE 18:56 UTC (11,664 s on the L4, ~38 min/epoch): kNN .0188, linear .0427, 738 prototypes (H, cut-off 214), max top .12. Healthy but no more accurate than the standard rule (1.9) and below ours (3.0). SK started 18:56.
