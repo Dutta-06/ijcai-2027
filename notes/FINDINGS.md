@@ -2483,3 +2483,29 @@ Theory bounds X/x* at beta .88: 1.14 (b1 0), 1.99 (b1 .9), 5.5 (b1 .95).
 - M2 (direction; needs the student's gain inside the unstable window): at x/x* = 1.15, 1.45 and 2.0 the prototypes in use do not
   increase from b1 = 0 to .9 to .95, and the lowest healthy x/x* does not decrease with b1.
 - M3 (decisive): at x/x* = 1.45, b1 = 0 is healthy and b1 = .95 is not. If both have the same outcome, the mechanism is not supported here.
+
+## One student gain reproduces the measured crossings (2026-12-20 ~16:50 UTC; post hoc, ONE fitted parameter; theory/one_gain.py)
+All 31 fast-teacher runs with constant beta (16 boundary runs at beta .95/.97 and 15 runs of the B21 margin sweep at beta .95/.938/.88)
+are ResNet-18 on CIFAR-10 at batch 256 with AdamW at lr 5e-4, so one peak student gain is expected. With b1 = .9 the momentum model's
+critical x/x* at gain kappa is, for beta = .88/.938/.95/.97: kappa .15: 1.09/1.14/1.12/1.06; .20: 1.30/1.21/1.16/1.08;
+.25: 1.47/1.25/1.18/1.08; .28: 1.55/1.26/1.18/1.08; .35: 1.70/1.26/1.18/1.08; .5: 1.90/1.25/1.16/1.07; 1.0: 1.96/1.18/1.12/1.05.
+- A single gain kappa in [0.25, 0.29] classifies 30/31 runs (worst-case bound, no fit: 28/31; calibrated 1.35 margin: 24/31; Eq. 1: 23/31).
+  It puts the crossing at beta .88 between 1.47 and 1.55, inside the measured bracket 1.45-1.6, which the worst-case bound (1.99) overshoots.
+- Reading: the gain that fits is close to the worst-case gain for beta >= .938 (kappa* ~ 0.25-0.35), which is why the worst-case bound is
+  tight at 8x and 16x and conservative only at 32x (kappa* ~ 0.7 there).
+- Status: a one-parameter fit on the same runs it is scored on. It becomes evidence only if an independent measurement of the student's
+  gain lands near it (B39, S2 below) or the b1 intervention moves the boundary (B40m).
+
+## B39 additional analysis S2. REGISTERED 2026-12-20 ~17:00 UTC, before any B39 output was read (session still running).
+Fit to each KICKRAW trace, on deviations from the mean of the 200 pre-kick steps: du_{t+1} = du_t - kappa mom_t,
+mom_t = b1 mom_{t-1} + (1-b1)(du_t - a r d(v-c)_t), free-running over the 300 post-kick steps with the recorded v_t - c_t as input,
+least squares on du. Free: kappa (log grid .002 to 2) and the DC gain a (linear). Models: b1 = .9 fixed, b1 = 0 (first order), b1 free.
+- The kick is at epoch 10 of 12, where the cosine schedule has brought the learning rate to 0.0955 of its peak. If the gain scales with
+  the learning rate (Adam), the peak gain 0.27 that fits the crossings predicts kappa_kick ~ 0.026 for the two ResNet-18 AdamW runs.
+- S2a: fitted kappa (b1 = .9 model) in the two ResNet-18 AdamW runs lies in [0.013, 0.052] (factor two around 0.026).
+- S2b (weak, near critical damping): the b1 = .9 model fits no worse than the first-order model (RSS ratio <= 1) in at least 3 of 4 runs.
+- Stated in advance: B4's kicks showed that the trained state has saturated softmax outputs and neutral directions, so the DC gain a may
+  differ from one and S2 can fail for reasons other than momentum. S2 is supporting evidence either way; the decisive test is the b1
+  intervention (B40m on CPU, then on the paper's ResNet-18 setting when GPU quota allows).
+- Consequence for S1 (g_s >= 10 (1-beta) at the kick): if kappa_kick ~ 0.026, S1 FAILS at both beta .99 (needs .1) and .996 (needs .04).
+  S1 was written for the peak learning rate and the kick sits at 10% of it. Noted before the results; S1 is scored as registered.
