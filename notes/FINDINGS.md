@@ -2380,3 +2380,14 @@ accordingly (6.1 alternatives paragraph, Discussion "Choosing among the alternat
 - B32b registered (2026-12-20 ~06:10 UTC, user chose to rerun on a new Colab L4): training/a100/b32b_launch_cell.py, identical to b32_launch_cell.py except JOBS = SK, fixed .5, fixed .8 (same configs, seed 0, worker md5 36004ed6). Predictions of B32 unchanged. Each run is backed up off the runtime as soon as it ends.
 - B32b DROPPED by the user (2026-12-20 ~06:10 UTC) before launch. The ImageNet-1k row of Table 1 keeps three empty alternative cells (SK, fixed .8, fixed .5); no scaling is filled. B35b stays queued on Kaggle and would fill them if it runs.
 - 2026-12-20: fitted-line check requested by a simulated reviewer. On the 148 boundary runs a threshold on x/x* (LOO) and the best line x > a x* + b (in-sample grid) both reach 0.959, the same as Eq. (1); Eq. (1) (a=1, b=0) is among 365 tied (a, b) pairs (a from 0.62 to 1.38), so the data confirm Eq. (1) but do not pin the slope. Script results/analysis/fitted_line.py, output fitted_line_out.txt.
+
+## B36: random-initialisation baselines (Kaggle 2xT4). REGISTERED 2026-12-20 ~11:15 UTC, before launch (user approved).
+Purpose: a simulated reviewer asked whether "healthy" runs at 2-7% nearest-neighbour accuracy beat an untrained network.
+Script kaggle_dino_b36.py (md5 a02222e0), built from kaggle_dino_b33a.py: epochs = 0, so the same evaluation (k-NN with 20
+neighbours, linear probe, rho) runs on the untrained teacher (a copy of the randomly initialised student). Adds a ViT-B/12 at
+96 px built like the ViT-S/12. Seeds 0 and 1 for each Table 1 setting except ImageNet-1k (no data on this worker):
+ResNet-18 on CIFAR-10 and CIFAR-100, ViT-S/12 and ViT-B/12 on ImageNet-100, MobileNetV3/PathMNIST, MLP-Mixer/EuroSAT,
+ConvNeXt-T/STL-10, Swin-T/Tiny-ImageNet, MaxViT-T/Food-101. Budget 5 h.
+No prediction about the values. Reported: how far each trained run in Table 1 (standard rule, ours, alternatives) lies above
+its random-initialisation value. If a row's trained values are within about a point of random initialisation, that row is
+presented as a collapse test, not as evidence of feature quality.
