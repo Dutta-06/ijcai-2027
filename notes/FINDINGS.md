@@ -2398,3 +2398,4 @@ B33 (seed 1 instead of 0), built from kaggle_dino_b33k.py; gpu0 Mixer, MobileNet
 Predictions T1-T3 of B33 apply unchanged (T1: SK and fixed centres never reach top .9 and end healthy against .4 x ours; T3: no
 alternative beats ours by more than one kNN point), scored per seed and on the two-seed means.
 Queued behind B36 and the waiting TPU job B35b (the user keeps B35b queued).
+- 2026-12-20: partial vs healthy accuracy in the 148 boundary runs (requested by a simulated reviewer). In all 11 settings that contain both outcomes, healthy runs have higher k-NN than partial runs, by 0.7 to 8.2 points (mean 3.3; ResNet-18/CIFAR-10 near-boundary slow-teacher: 53.4% healthy, n=25, vs 49.5% partial, n=25). Labels: 82 healthy, 60 partial, 4 dominant, 2 uniform. Script results/analysis/partial_knn.py.
