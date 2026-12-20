@@ -2625,3 +2625,28 @@ numerically. The one-dimensional computation of X matches its own brute-force se
   b1 free gives 0.00 (optimiser b1 0, R2 .85), 0.97 (b1 .9, R2 .76) and 0.00 (b1 .95, R2 .62): 2 of 3 in the registered ranges. But the
   fitted DC gains are 24, -5 and 4 instead of about 1, so these traces do not follow the linear model at the trained state. M4 is
   UNINFORMATIVE and is not used as evidence in either direction.
+
+## B40m RESULTS (CPU, 12/12 runs, 16:40 to 18:20 UTC Dec 20; theory/b40m_score.py; data margin/b40m.jsonl)
+Prototypes in use at epoch 14 (beta .88, x/x* = 1.15 / 1.45 / 2.0 / 3.0):
+  b1 0:   113 / 171 / 164 / 197      b1 .9:  14 / 31 / 82 / 133      b1 .95:  4 / 28 / 32 / 37
+- M1 (b1 0 healthy at x/x* 1.45 and 2.0): HOLDS (171 and 164 against a cut-off of 78.8). b1 0 is also healthy at 1.15 (113).
+- M2 (direction): prototypes fall with b1 at all three settings (113 > 14 > 4, 171 > 31 > 28, 164 > 82 > 32): HOLDS. "The lowest
+  healthy x/x* does not decrease with b1", scored against the same-b1 reference as registered: 1.15 (b1 0), 2.0 (b1 .9), 1.45 (b1 .95):
+  FAILS by its letter at b1 .95, because the b1 .95 reference at x/x* 3 itself uses only 37 prototypes, so its cut-off is 14.8.
+- M3 (decisive: at 1.45, b1 0 healthy and b1 .95 not): FAILS by its letter for the same reason (28 prototypes against a cut-off of 14.8).
+  Against the b1 0 reference (78.8) all four b1 .95 runs are not healthy. I did not register what to do when a reference does not train
+  (B40 on GPU has G0 for this; B40m did not), so M3 is scored as FAILED. The theory predicts the degenerate reference (X/x* = 5.5 at
+  b1 .95, above x/x* 3), but an optimiser that is simply worse at b1 .95 would give the same picture. Control B40m-3 below.
+- b1 .9: healthy at 2.0 (82 against 53.2), not at 1.45 or 1.15. The worst-case X/x* is 1.99. b1 0: healthy at every x/x* tested,
+  including 1.15, where X/x* = 1.15.
+- M4: uninformative (see the independent-check entry).
+B40m-2 so far: b1 .8 at x/x* 1.45 healthy (126 against 72.8; its reference 182): D1 HOLDS. Seed 1 of b1 0 at 1.45 healthy (140): first half of D3 holds.
+So at beta .88 and x/x* 1.45 the outcome changes between b1 .8 (healthy, X/x* = 1.39) and b1 .9 (not, X/x* = 1.99), where the
+parameter-free bound puts the change.
+
+## B40m-3: control, is b1 .95 simply a bad optimiser setting here? REGISTERED 2026-12-20 18:24 UTC, before launch.
+Same script, beta .97 (a teacher 2.5 times slower than at .88), x/x* 3, seed 0, b1 in {0, 0.9, 0.95}. Theory: X/x* = 1.03, 1.08, 1.19 and
+R > r for all three, so all three are above the required ratio with a wide gap.
+- C1: b1 .95 at beta .97 uses at least 0.4 x the prototypes of b1 0 at beta .97 (healthy by the b1 0 reference). If it fails, b1 .95 is
+  intrinsically poor on this network and the b1 .95 arm of B40m is confounded; the b1 .8 / .9 contrast then carries the evidence.
+- C2: the same for b1 .9.
