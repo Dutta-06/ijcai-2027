@@ -1,0 +1,4 @@
+boundary runs 148 fast-teacher 16 betas among fast [np.float64(0.95), np.float64(0.97)]
+Eq.(1) x > x*                all 0.959   slow 0.977 (n=132)   fast 0.812 (n=16, right 13)
+discrete x > x*/beta         all 0.959   slow 0.977 (n=132)   fast 0.812 (n=16, right 13)
+checker margin x > 1.35 x*   all 0.818   slow 0.818 (n=132)   fast 0.812 (n=16, right 13)
