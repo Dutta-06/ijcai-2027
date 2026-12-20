@@ -2438,3 +2438,15 @@ the teacher's v and the centre c (KICKRAW line, 200 steps before and 300 after).
 x = 2.5, tau_t .04: beta .99 (AdamW), beta .996 (AdamW), beta .996 (LAMB); ViT-S/12 ImageNet-100, beta .996 (AdamW). Analysis:
 fit u_{t+1} - u_t = g_s (r (v_t - c_t) - u_t) + const over the first steps after the kick (r = tau_s/tau_t); compare g_s with 1-beta.
 Prediction S1: g_s exceeds 1-beta by at least a factor of ten in all four runs (the fast-student regime). If not, it is reported.
+
+## B36 RESULTS (dino-b36, Kaggle 2xT4, ~14:00 to ~15:35 UTC Dec 20; 18/18 evaluations, log kaggle_b36_stdout.txt)
+Untrained network (random initialisation), kNN % mean of seeds 0 and 1 (linear probe in brackets; ViT-B linear probe not returned):
+ResNet-18 CIFAR-10 37.8 (42.9); ResNet-18 CIFAR-100 15.1 (19.9); ViT-B/12 IN-100 3.8; ViT-S/12 IN-100 4.1 (7.0);
+MobileNetV3 PathMNIST 36.4 (34.5); MLP-Mixer EuroSAT 64.8 (63.5); ConvNeXt-T STL-10 25.7 (27.2); Swin-T Tiny-IN 2.4 (6.6);
+MaxViT-T Food-101 2.9 (6.1). ImageNet-1k not measured (no data on this worker).
+- Our rule is above the untrained network on every measured row: +45.7 (CIFAR-10), +26.0 (CIFAR-100), +40.8 (PathMNIST),
+  +24.6 (STL-10), +18.3 (EuroSAT), +3.9 (Tiny-IN), +3.2 (Food-101), +2.3 (ViT-S LAMB), +1.1 (ViT-S AdamW), +0.7 (ViT-B).
+- The standard rule falls BELOW the untrained network on five rows (CIFAR-10, CIFAR-100, ViT-B, ViT-S AdamW, ViT-S LAMB): collapse
+  destroys the features. Fixed m .8 is below it on CIFAR-10, CIFAR-100 and ViT-B; no scaling on CIFAR-100 and ViT-S AdamW.
+- Pre-registered rule applied: ViT-B (+0.7) and ViT-S AdamW (+1.1) lie within about a point of the untrained network, so these two
+  rows are evidence about collapse, not about feature quality.
