@@ -2,7 +2,7 @@
 # Built by build_b25.py from kaggle_dino_b22.py. Gradient accumulation (cfg 'micro'); one update per full batch.
 import os, sys, json, subprocess, time
 PART = "__PART__"
-SESSION_T0 = time.time(); SESSION_BUDGET = 9.0 * 3600   # skip a run that would push this session past the budget
+SESSION_T0 = time.time(); SESSION_BUDGET = 10.0 * 3600   # skip a run that would push this session past the budget
 
 WORKER_SRC = r'''
 import os, sys, json, math, time, copy
@@ -520,14 +520,16 @@ def ALT(tag, arch, data, kind, ep, micro, gpu):
     return G(f'B33_{tag}_16x_{kind}', 0.07, m, beta, ep, arch=arch, data=data, bs=1024, micro=micro, norm=norm,
              lr_mult=2.0, tau0=0.04, warm_ep=round(0.3 * ep), recipe=True, n_local=0, gpu=gpu)
 configs = []
-def KBL(k, m, name, seed=0, gpu=0):
+def KBL(k, m, name, seed=0, gpu=0, lr_mult=None):
     bs = 256 * k   # real batch: base 256, so 16x = 4,096 and 32x = 8,192 images per step
-    return G(name, 0.07, m, round(0.996 ** k, 8), 100, seed=seed, bs=bs, micro=512, lr_mult=(bs / 256) ** 0.5, gpu=gpu, **REC)
+    return G(name, 0.07, m, round(0.996 ** k, 8), 100, seed=seed, bs=bs, micro=512, lr_mult=((bs / 256) ** 0.5 if lr_mult is None else lr_mult), gpu=gpu, **REC)
 configs += [KBL(1, 0.9, 'B38_L1_ref', 0, 0),
             KBL(32, 0.9, 'B38_L32_standard_s0', 0, 0), KBL(32, round(0.9 ** 32, 8), 'B38_L32_ours_s0', 0, 0),
-            KBL(32, 0.9, 'B38_L32_standard_s1', 1, 0), KBL(32, round(0.9 ** 32, 8), 'B38_L32_ours_s1', 1, 0)]
+            KBL(32, 0.9, 'B38_L32_standard_s1', 1, 0), KBL(32, round(0.9 ** 32, 8), 'B38_L32_ours_s1', 1, 0),
+            KBL(32, 0.9, 'B38_L32_standard_baselr_s0', 0, 0, lr_mult=1.0)]
 configs += [KBL(16, 0.9, 'B38_L16_standard_s0', 0, 1), KBL(16, round(0.9 ** 16, 8), 'B38_L16_ours_s0', 0, 1),
-            KBL(16, 0.9, 'B38_L16_standard_s1', 1, 1), KBL(16, round(0.9 ** 16, 8), 'B38_L16_ours_s1', 1, 1)]
+            KBL(16, 0.9, 'B38_L16_standard_s1', 1, 1), KBL(16, round(0.9 ** 16, 8), 'B38_L16_ours_s1', 1, 1),
+            KBL(16, 0.9, 'B38_L16_standard_baselr_s0', 0, 1, lr_mult=1.0)]
 def cost(c): return c["epochs"] * (1.4 if c.get("recipe") else 1.0) * (1.05 if c.get("micro") else 1.0)
 print("configs:", [(c["name"], c["gpu"]) for c in configs], flush=True)
 if SMOKE: configs = [dict(c, epochs=1) for c in configs[:2]]

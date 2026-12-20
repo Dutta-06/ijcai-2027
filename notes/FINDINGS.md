@@ -2414,3 +2414,9 @@ Predictions:
   Its final state is reported, not predicted (it recovered under the schedule at base batch 64).
 - L3: ours at 16x and 32x never reaches top >= .9 and ends healthy, all four runs.
 - L4: ours reaches at least the standard rule's kNN at each k and seed.
+- B38 AMENDED before launch (user, 2026-12-20 ~15:10 UTC): kaggle_dino_b38.py now md5 2983fdfa. Two runs added, the standard rule at the
+  base learning rate (lr_mult 1.0, i.e. not scaled, 4x lower at 16x and 5.7x lower at 32x), seed 0: B38_L16_standard_baselr_s0 (gpu1),
+  B38_L32_standard_baselr_s0 (gpu0). Purpose (a simulated reviewer): is the 32x gain only about avoiding divergence? Gradient clipping
+  at norm 3 (DINO's default) is already on in every run. Budget 10 h. Prediction L5: the standard rule at the base learning rate still
+  collapses at the start (top >= .4 or fewer than 20 prototypes in some epoch 1-3) at both k, since the learning rate does not enter x;
+  whether it diverges or recovers is reported, not predicted.
