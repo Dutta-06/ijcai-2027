@@ -2450,3 +2450,4 @@ MaxViT-T Food-101 2.9 (6.1). ImageNet-1k not measured (no data on this worker).
   destroys the features. Fixed m .8 is below it on CIFAR-10, CIFAR-100 and ViT-B; no scaling on CIFAR-100 and ViT-S AdamW.
 - Pre-registered rule applied: ViT-B (+0.7) and ViT-S AdamW (+1.1) lie within about a point of the untrained network, so these two
   rows are evidence about collapse, not about feature quality.
+- 2026-12-20 ~16:05 UTC: B38 (md5 0d388800, budget cut to 9.5 h) and B39 (md5 66665b1f, budget cut to 2 h) LAUNCHED on Kaggle (user: run now). Only the session budgets changed, to keep both inside the 11.7 GPU-hours left this week (pay_to_scale is on). B37a/b wait for the Dec 26 reset.

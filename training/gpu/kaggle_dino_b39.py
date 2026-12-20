@@ -2,7 +2,7 @@
 # Built by build_b25.py from kaggle_dino_b22.py. Gradient accumulation (cfg 'micro'); one update per full batch.
 import os, sys, json, subprocess, time
 PART = "__PART__"
-SESSION_T0 = time.time(); SESSION_BUDGET = 6.0 * 3600   # skip a run that would push this session past the budget
+SESSION_T0 = time.time(); SESSION_BUDGET = 2.0 * 3600   # skip a run that would push this session past the budget
 
 WORKER_SRC = r'''
 import os, sys, json, math, time, copy
