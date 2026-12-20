@@ -2514,3 +2514,34 @@ least squares on du. Free: kappa (log grid .002 to 2) and the DC gain a (linear)
   recovers a b1 that follows the optimiser's: fitted b1 <= 0.5 in the b1 = 0 run, in [0.8, 0.97] in the b1 = .9 run and >= 0.9 in the
   b1 = .95 run, in at least 4 of the 6 kicks. Caveat stated in advance: the kicks probe the trained state (B4's lesson), so a poor fit
   (R2 < 0.3) makes a kick uninformative, and it is then reported as such, not counted.
+
+## Momentum margin: corrections, closed forms and consequences (2026-12-20 ~17:20 UTC)
+- CORRECTION to the entry above. The leading-order coefficient is Q = 1/(4(1-b1)^2) = 25 for b1 = .9 (not ((1+b1)/(4(1-b1)))^2 = 22.6), and
+  the worst gain for slow teachers is 2(1-b1) = 0.2 (not 4(1-b1)/(1+b1)). So X ~ x*/(beta - r ((1-beta)/(2(1-b1)))^2). Checked by
+  theory/lead_check.py: the implied Q tends to 25.0, 6.25 and 1.00 for b1 = .9, .8 and .5 as 1-beta -> 0.
+- Symbolic checks (theory/sym_checks.py, all pass): the quartic is the characteristic polynomial of the four-state map; without momentum the
+  Jury condition 1 - c0^2 - c1 + c0 c2 > 0 equals F = (1-bm)(1-ba)(1-ma) - eb g r (1-bma) > 0, the other Jury conditions hold for all rates
+  in (0,1], F is convex in m, F(m=1) < 0 and F at x = x*/beta equals r(r-1) eb^3 (1-g)/beta >= 0, so x > x*/beta suffices for every gain
+  up to one and is exact at gain one; Gamma = Re H - tan(w/2) Im H in closed form; its maximum over the gain sits at
+  g = (mu-1) chi/(1-sigma) and equals (mu-1)(1+sigma)/(2(mu sigma - 1)) = 1 + w^2/(4(1-b1)^2) + O(w^4).
+- One-dimensional form (theory/xscan.py): the characteristic polynomial is D(z) + k N(z), so a root sits on the unit circle for some gain
+  exactly when -D/N is real and positive, and "real" is a quadratic in m. X is the maximum of an explicit function of the frequency.
+  It reproduces the two-dimensional search to four digits and is what the candidate checker uses (pure Python, 0.03 s).
+- Table (b1 = .9, tau_t .04, beta = .996^k): X/x* = 1.005, 1.012, 1.030, 1.086, 1.264, 1.550, 2.001 at k = 1, 2, 4, 8, 16, 24, 32. At tau_t .07:
+  1.005, 1.010, 1.025, 1.066, 1.196, 1.403, 1.719. Without momentum (all gains below two): 1.004 ... 1.069, 1.108, 1.151.
+  Standard rule (m .9): x/x* = 2.11, 1.07, 0.73, 0.55 at k = 8, 16, 24, 32. Fixed .8: 2.15 at 16x (clears 1.26), 1.11 at 32x (below 2.00).
+  Fixed .5: 5.37 and 2.77 (clears both). Ours: 8.74 and 5.35. So the margin also explains why fixed .8 trains at 16x and diverges at 32x,
+  which Eq. (1) alone does not (1.11 > 1).
+- NEW CONSEQUENCE (not yet tested): very fast teachers have no safe centre momentum for every gain. With b1 = .9 and tau_t .04 our rule is
+  stable for every gain up to k = 40 (1-beta .148). At k = 48, 64, 100 it is unstable for gains above 1.48, 0.73, 0.50, and so is an
+  instant-follow centre (m = 0), while the same loop without momentum is stable (rho .67 to .87). Direct simulation of the four-state
+  recursion agrees with the roots (growth +0.005 to +0.009 per step). At tau_t .07 the every-gain range reaches k = 48. In the model SK
+  (centre equal to the same step's batch mean) has no loop at all, so it stays safe. The paper's sentence that our rule "reaches scale-ups
+  of roughly a hundred" came from x > x* with the calibrated margin and must change: every gain up to about 40x, gains below one half up to
+  about 100x.
+- Candidate checker with the derived margin (scratch checker_cand/, the repo's checker is unchanged so far), same 20% NEAR band:
+  148 boundary runs 145/148 (was 142), close to boundary 64/67 (was 62), confident verdicts 130/131 (same); 28 held-out centring runs
+  26/28 (same), confident verdicts 22/23 (was 21/21: the ViT-B 16x run from m .99 base, x/x* 1.59, moves from NEAR to STABLE and its
+  seed 1 ended partial); margin sweep (17 runs): confident 6/6, NEAR healthy in 4 of 5, AT RISK not healthy in 4 of 6 (was 6/6, 3/4, 4/7).
+  Crossover epochs of the recipe runs are unchanged (9.4, 15.6, 23.5, 44.7). 16x standard rule under DINO's schedule: required ratio
+  cleared from epoch ~3.6.
