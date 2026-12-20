@@ -1,0 +1,63 @@
+
+148 boundary runs: n = 148 (82 healthy)
+  Eq.(1)  x > x*                       142/148 = 0.959
+  discrete  x > x*/beta                142/148 = 0.959
+  calibrated  1.35 x* if 1-beta>.03    142/148 = 0.959
+  derived  x > X(beta; b1=.9)          145/148 = 0.980
+
+  slow teacher (1-beta <= .03): n = 132 (72 healthy)
+  Eq.(1)  x > x*                       129/132 = 0.977
+  discrete  x > x*/beta                129/132 = 0.977
+  calibrated  1.35 x* if 1-beta>.03    129/132 = 0.977
+  derived  x > X(beta; b1=.9)          129/132 = 0.977
+
+  fast teacher (1-beta > .03): n = 16 (10 healthy)
+  Eq.(1)  x > x*                        13/16 = 0.812
+  discrete  x > x*/beta                 13/16 = 0.812
+  calibrated  1.35 x* if 1-beta>.03     13/16 = 0.812
+  derived  x > X(beta; b1=.9)           16/16 = 1.000
+
+margin sweep B21 (not in the 148): n = 15 (8 healthy)
+  Eq.(1)  x > x*                        10/15 = 0.667
+  discrete  x > x*/beta                 10/15 = 0.667
+  calibrated  1.35 x* if 1-beta>.03     11/15 = 0.733
+  derived  x > X(beta; b1=.9)           12/15 = 0.800
+
+all fast-teacher runs (boundary + sweep): n = 31 (18 healthy)
+  Eq.(1)  x > x*                        23/31 = 0.742
+  discrete  x > x*/beta                 23/31 = 0.742
+  calibrated  1.35 x* if 1-beta>.03     24/31 = 0.774
+  derived  x > X(beta; b1=.9)           28/31 = 0.903
+
+fast-teacher runs in detail (x/x*, derived bound X/x*, outcome):
+  sweep    B21_F_b0.880_r1.0            beta=0.880 x/x*= 1.00  X/x*=2.001  not H  eq1 ok  calib ok  derived ok 
+  sweep    B21_F_b0.880_r1.15           beta=0.880 x/x*= 1.15  X/x*=2.001  not H  eq1 MISS calib ok  derived ok 
+  sweep    B21_F_b0.880_r1.3            beta=0.880 x/x*= 1.30  X/x*=2.001  not H  eq1 MISS calib ok  derived ok 
+  sweep    B21_F_b0.880_r1.45           beta=0.880 x/x*= 1.45  X/x*=2.001  not H  eq1 MISS calib MISS derived ok 
+  sweep    B21_F_b0.880_r1.6            beta=0.880 x/x*= 1.60  X/x*=2.001  H      eq1 ok  calib ok  derived MISS
+  sweep    B21_F_b0.880_r2.0            beta=0.880 x/x*= 2.00  X/x*=2.001  H      eq1 ok  calib ok  derived MISS
+  sweep    B21_F_b0.938_r1.0            beta=0.938 x/x*= 1.00  X/x*=1.264  not H  eq1 ok  calib ok  derived ok 
+  sweep    B21_F_b0.938_r1.15           beta=0.938 x/x*= 1.15  X/x*=1.264  not H  eq1 MISS calib ok  derived ok 
+  sweep    B21_F_b0.938_r1.3            beta=0.938 x/x*= 1.30  X/x*=1.264  H      eq1 ok  calib MISS derived ok 
+  sweep    B21_F_b0.938_r1.45           beta=0.938 x/x*= 1.45  X/x*=1.264  H      eq1 ok  calib ok  derived ok 
+  sweep    B21_F_b0.938_r1.6            beta=0.938 x/x*= 1.60  X/x*=1.264  H      eq1 ok  calib ok  derived ok 
+  sweep    B21_F_b0.938_r2.0            beta=0.938 x/x*= 2.00  X/x*=1.264  H      eq1 ok  calib ok  derived ok 
+  boundary F_b0.95_x1.25                beta=0.950 x/x*= 0.83  X/x*=1.181  not H  eq1 ok  calib ok  derived ok 
+  boundary F_b0.95_x1.75                beta=0.950 x/x*= 1.17  X/x*=1.181  not H  eq1 MISS calib ok  derived ok 
+  boundary F_b0.95_x1.75_seed2          beta=0.950 x/x*= 1.17  X/x*=1.181  not H  eq1 MISS calib ok  derived ok 
+  boundary F_b0.95_x1.75_seed1          beta=0.950 x/x*= 1.17  X/x*=1.181  not H  eq1 MISS calib ok  derived ok 
+  sweep    B21_F_b0.95_r1.25            beta=0.950 x/x*= 1.25  X/x*=1.181  not H  eq1 MISS calib ok  derived MISS
+  sweep    B21_F_b0.95_r1.3333_seed1    beta=0.950 x/x*= 1.33  X/x*=1.181  H      eq1 ok  calib MISS derived ok 
+  sweep    B21_F_b0.95_r1.3333_seed2    beta=0.950 x/x*= 1.33  X/x*=1.181  H      eq1 ok  calib MISS derived ok 
+  boundary F_b0.95_x2.0                 beta=0.950 x/x*= 1.33  X/x*=1.181  H      eq1 ok  calib MISS derived ok 
+  boundary F_b0.95_x2.5                 beta=0.950 x/x*= 1.67  X/x*=1.181  H      eq1 ok  calib ok  derived ok 
+  boundary F_b0.95_x2.5_seed1           beta=0.950 x/x*= 1.67  X/x*=1.181  H      eq1 ok  calib ok  derived ok 
+  boundary F_b0.95_x2.5_seed2           beta=0.950 x/x*= 1.67  X/x*=1.181  H      eq1 ok  calib ok  derived ok 
+  boundary F_b0.95_x4.0                 beta=0.950 x/x*= 2.67  X/x*=1.181  H      eq1 ok  calib ok  derived ok 
+  boundary F_b0.95_x4.0_seed1           beta=0.950 x/x*= 2.67  X/x*=1.181  H      eq1 ok  calib ok  derived ok 
+  boundary F_b0.97_x1.25                beta=0.970 x/x*= 0.83  X/x*=1.079  not H  eq1 ok  calib ok  derived ok 
+  boundary F_b0.97_x1.25_seed1          beta=0.970 x/x*= 0.83  X/x*=1.079  not H  eq1 ok  calib ok  derived ok 
+  boundary F_b0.97_x1.75                beta=0.970 x/x*= 1.17  X/x*=1.079  H      eq1 ok  calib MISS derived ok 
+  boundary F_b0.97_x1.75_seed1          beta=0.970 x/x*= 1.17  X/x*=1.079  H      eq1 ok  calib MISS derived ok 
+  boundary F_b0.97_x2.5                 beta=0.970 x/x*= 1.67  X/x*=1.079  H      eq1 ok  calib ok  derived ok 
+  boundary F_b0.97_x4.0                 beta=0.970 x/x*= 2.67  X/x*=1.079  H      eq1 ok  calib ok  derived ok 

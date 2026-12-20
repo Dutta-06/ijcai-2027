@@ -2451,3 +2451,35 @@ MaxViT-T Food-101 2.9 (6.1). ImageNet-1k not measured (no data on this worker).
 - Pre-registered rule applied: ViT-B (+0.7) and ViT-S AdamW (+1.1) lie within about a point of the untrained network, so these two
   rows are evidence about collapse, not about feature quality.
 - 2026-12-20 ~16:05 UTC: B38 (md5 0d388800, budget cut to 9.5 h) and B39 (md5 66665b1f, budget cut to 2 h) LAUNCHED on Kaggle (user: run now). Only the session budgets changed, to keep both inside the 11.7 GPU-hours left this week (pay_to_scale is on). B37a/b wait for the Dec 26 reset.
+
+## Fast-teacher margin from theory: momentum in the student's optimiser (2026-12-20, user request "try deriving the fast-teacher margin")
+MODEL. Discrete-time common part with the worker's update order and a student that follows its gradient with gain kappa and Adam's
+first-moment momentum b1 (second moment frozen): mom_t = b1 mom_{t-1} + (1-b1)(u_t - r(v_t - c_t)); u_{t+1} = u_t - kappa mom_t;
+v_{t+1} = beta v_t + (1-beta) u_{t+1}; c_{t+1} = m c_t + (1-m) v_t. Characteristic polynomial
+(z-beta)(z-m)[(z-1)(z-b1) + k z] - (1-beta) r k z^2 (z-1), k = kappa(1-b1). Scripts theory/margin_theory.py (roots and direct
+simulation agree), theory/fastbound.py (frequency-domain boundary, cross-checked against the roots).
+RESULT. X(beta; b1) = sup over student gains of the critical x. Without momentum (b1 = 0, gains up to one full step) X = x*/beta
+exactly (the known discrete bound). With b1 = 0.9, X/x* = 1.005, 1.016, 1.043, 1.079, 1.125, 1.181, 1.263, 1.421, 1.658, 1.994 at
+1-beta = .004, .01, .02, .03, .04, .05, .062, .08, .10, .12 (tau_t .04). Leading order: X ~ x*/(beta (1 - r Q (1-beta)^2)),
+Q = ((1+b1)/(4(1-b1)))^2 = 22.6, accurate up to 1-beta ~ .03; the worst gain is kappa ~ 4(1-b1)/(1+b1) = 0.21 there. Mechanism: the
+momentum student's in-phase response to an oscillating target exceeds one below its resonance, so the loop sees a gain above r once
+its oscillation period (87 steps at 16x, 36 at 32x) approaches the momentum memory 1/(1-b1).
+The 16x standard rule (beta .9379, m .9, x/x* 1.073) is unstable for every student gain in [0.126, 18.3] with b1 = .9 and stable for
+every gain without momentum.
+DATA (no fitted constant; results/analysis/momentum_margin_eval_out.txt): the rule x > X(beta; .9) is right on 145/148 boundary runs
+(Eq. 1: 142), on 16/16 fast-teacher boundary runs (Eq. 1: 13, calibrated 1.35 margin: 13), on 12/15 runs of the B21 margin sweep
+(Eq. 1: 10, calibrated: 11) and on 28/31 fast-teacher runs overall (Eq. 1: 23, calibrated: 24). Its three misses: beta .88 at
+x/x* 1.6 and 2.0 (healthy, bound 2.0 is conservative there) and beta .95 at 1.25 (partial, 37 vs cut-off 48; bound 1.18).
+CAVEATS. A worst case over the unknown student gain, so a bound, not a point prediction; not yet tested by intervention.
+
+## B40m: CPU mini-experiment, does the optimiser's b1 move the collapse boundary? REGISTERED before launch (2026-12-20 ~17:00 UTC).
+Script theory/mini_dino.py (md5 4b09f517): real CIFAR-10 (first 12,800 training images), small CNN (3 conv stages, width 16), the DINO head
+(MLP 1024-1024-256, 4,096 normalised prototypes), same loss and per-step update order as the GPU worker, AdamW lr 5e-4 (2 warm-up
+epochs, then constant), batch 128, 14 epochs (1,400 steps), tau_t .04, tau_s .1, constant beta = .88, x/x* in {1.15, 1.45, 2.0, 3.0},
+AdamW b1 in {0, 0.9, 0.95}. 12 runs, CPU. A kick to the centre at steps 700 and 1100 in the x/x* = 3 runs records the student's response.
+Healthy: top < .9, Hind <= .8 and prototypes in use >= 0.4 x the x/x* = 3 run of the same b1.
+Theory bounds X/x* at beta .88: 1.14 (b1 0), 1.99 (b1 .9), 5.5 (b1 .95).
+- M1 (holds for every student gain): with b1 = 0 the runs at x/x* = 1.45 and 2.0 are healthy.
+- M2 (direction; needs the student's gain inside the unstable window): at x/x* = 1.15, 1.45 and 2.0 the prototypes in use do not
+  increase from b1 = 0 to .9 to .95, and the lowest healthy x/x* does not decrease with b1.
+- M3 (decisive): at x/x* = 1.45, b1 = 0 is healthy and b1 = .95 is not. If both have the same outcome, the mechanism is not supported here.
