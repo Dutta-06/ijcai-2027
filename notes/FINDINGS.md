@@ -2400,3 +2400,17 @@ alternative beats ours by more than one kNN point), scored per seed and on the t
 Queued behind B36 and the waiting TPU job B35b (the user keeps B35b queued).
 - 2026-12-20: partial vs healthy accuracy in the 148 boundary runs (requested by a simulated reviewer). In all 11 settings that contain both outcomes, healthy runs have higher k-NN than partial runs, by 0.7 to 8.2 points (mean 3.3; ResNet-18/CIFAR-10 near-boundary slow-teacher: 53.4% healthy, n=25, vs 49.5% partial, n=25). Labels: 82 healthy, 60 partial, 4 dominant, 2 uniform. Script results/analysis/partial_knn.py.
 - 2026-12-20: fast-teacher check requested by a simulated reviewer. Of the 148 boundary runs, 16 have 1-beta > 0.03 (beta .95/.97). Eq. (1) is right on 13 of 16 (0.81) vs 129/132 (0.98) for slow teachers; the discrete-time form x > x*/beta gives the same 13/16, so it does not explain the fast-teacher margin. Not added to the paper (which already states the margin is measured, not derived). Script results/analysis/fast_teacher.py.
+
+## B38: real large batches (Kaggle 2xT4). REGISTERED 2026-12-20 ~15:00 UTC, before launch (user approved).
+Purpose: five of six simulated reviewers objected that no batch is ever really enlarged. Script kaggle_dino_b38.py (md5 251eb818),
+built from kaggle_dino_b33a.py: ResNet-18/CIFAR-10, DINO's recipe (REC: 100 epochs, tau .04 -> .07 over 30 epochs, 6 local crops),
+from a base batch of 256: 1x reference (256), 16x (4,096) and 32x (8,192) images per step, lr scaled by sqrt(batch/256) as in all
+CIFAR batch runs; standard rule (m .9, beta .996^k) vs ours (m .9^k), seeds 0 and 1. x: 1x 25; 16x standard 1.61 (x* 1.5, fast
+teacher 1-beta .062, inside the 1.35 x* margin), ours 13.1; 32x standard 0.83, ours 8.0. gpu0: reference and the 32x runs;
+gpu1: the 16x runs. Budget 9 h. Healthy cut-off: .4 x the reference run's final prototypes.
+Predictions:
+- L1: the 32x standard rule collapses at the start (top >= .9 in some epoch 1-3) and does not end healthy (or diverges), both seeds.
+- L2: the 16x standard rule collapses at the start (top >= .4 or fewer than 20 prototypes in some epoch 1-3), both seeds.
+  Its final state is reported, not predicted (it recovered under the schedule at base batch 64).
+- L3: ours at 16x and 32x never reaches top >= .9 and ends healthy, all four runs.
+- L4: ours reaches at least the standard rule's kNN at each k and seed.
