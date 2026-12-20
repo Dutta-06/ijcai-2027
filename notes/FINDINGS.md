@@ -2509,3 +2509,8 @@ least squares on du. Free: kappa (log grid .002 to 2) and the DC gain a (linear)
   intervention (B40m on CPU, then on the paper's ResNet-18 setting when GPU quota allows).
 - Consequence for S1 (g_s >= 10 (1-beta) at the kick): if kappa_kick ~ 0.026, S1 FAILS at both beta .99 (needs .1) and .996 (needs .04).
   S1 was written for the peak learning rate and the kick sits at 10% of it. Noted before the results; S1 is scored as registered.
+- M4 (added 2026-12-20 17:00 UTC, when only the first run, x/x* 1.45 with b1 0, had finished and no kick run had started): fitting the
+  momentum model with b1 free to the kick traces of the three x/x* = 3 runs (theory/kick_mom_fit.py, self-tested on synthetic traces)
+  recovers a b1 that follows the optimiser's: fitted b1 <= 0.5 in the b1 = 0 run, in [0.8, 0.97] in the b1 = .9 run and >= 0.9 in the
+  b1 = .95 run, in at least 4 of the 6 kicks. Caveat stated in advance: the kicks probe the trained state (B4's lesson), so a poor fit
+  (R2 < 0.3) makes a kick uninformative, and it is then reported as such, not counted.
