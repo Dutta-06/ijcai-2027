@@ -2663,7 +2663,8 @@ b1 .8: 126 (182); b1 .9: 31 and 29 (two seeds; 133); b1 .95: 28 (37).
 Reading. At x/x* 1.45 the outcome switches between b1 .8 and .9 in two seeds, where the parameter-free X/x* passes 1.45 (1.39 to 1.99).
 Without momentum every run trains well at beta .88 down to x/x* 1.15. The b1 .95 optimiser trains well at a slower teacher (247 at
 beta .97) but not at beta .88 at any x/x* tested, as the lemma predicts (X/x* = 5.5, close to the largest possible x/x* of 5.55). So the
-failure is the interaction of a fast teacher and a slow student, not a poor optimiser. Over B40m, B40m-2 and B40m-3: 12 predictions,
-9 held, 2 failed by their letter (M2 second half, M3: the same-b1 reference for b1 .95 did not train), 1 uninformative (M4).
+failure is the interaction of a fast teacher and a slow student, not a poor optimiser. Over B40m, B40m-2 and B40m-3: 11 predictions
+(M1, both halves of M2, M3, M4, D0 to D3, C1, C2), 8 held, 2 failed by their letter (M2 second half, M3: the same-b1 reference for
+b1 .95 did not train), 1 uninformative (M4). [Count corrected 18:50 UTC; first written as 12 and 9.]
 Limits: one small CNN on 12,800 CIFAR-10 images, 14 epochs, one seed for most cells, CPU. B40 (GPU, ResNet-18, the paper's sweep
 setting) is registered and waits for quota.
