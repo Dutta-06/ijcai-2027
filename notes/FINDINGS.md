@@ -2668,3 +2668,6 @@ failure is the interaction of a fast teacher and a slow student, not a poor opti
 b1 .95 did not train), 1 uninformative (M4). [Count corrected 18:50 UTC; first written as 12 and 9.]
 Limits: one small CNN on 12,800 CIFAR-10 images, 14 epochs, one seed for most cells, CPU. B40 (GPU, ResNet-18, the paper's sweep
 setting) is registered and waits for quota.
+
+## Derived margin APPLIED (user: "Apply derived margin", 2026-12-20 ~18:50 UTC)
+Paper main_v85 and supplement_v33 now use the required ratio X of Lemma 1 (Appendix A.5); the repo checker uses momentum_bound with the closed-form limit R (README updated). Backups: paper/*_pre_margin.*, checker_pre_margin.py in scratch.
