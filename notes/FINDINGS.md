@@ -2391,3 +2391,10 @@ ConvNeXt-T/STL-10, Swin-T/Tiny-ImageNet, MaxViT-T/Food-101. Budget 5 h.
 No prediction about the values. Reported: how far each trained run in Table 1 (standard rule, ours, alternatives) lies above
 its random-initialisation value. If a row's trained values are within about a point of random initialisation, that row is
 presented as a collapse test, not as evidence of feature quality.
+
+## B37a / B37b: second seeds (seed 1) of the B33 alternatives for the five further families (Kaggle 2xT4). REGISTERED 2026-12-20 ~14:45 UTC (user: bring single-seed cells to two seeds).
+kaggle_dino_b37a.py (md5 dbbe9115): SK and fixed m .5; kaggle_dino_b37b.py (md5 475220a1): no scaling and fixed m .8. Same configs as
+B33 (seed 1 instead of 0), built from kaggle_dino_b33k.py; gpu0 Mixer, MobileNetV3, ConvNeXt, gpu1 Swin, MaxViT; budget 9 h each.
+Predictions T1-T3 of B33 apply unchanged (T1: SK and fixed centres never reach top .9 and end healthy against .4 x ours; T3: no
+alternative beats ours by more than one kNN point), scored per seed and on the two-seed means.
+Queued behind B36 and the waiting TPU job B35b (the user keeps B35b queued).
