@@ -2372,3 +2372,8 @@ accordingly (6.1 alternatives paragraph, Discussion "Choosing among the alternat
   T1 HELD for it (13 of 15 overall). T3 HELD for it (50.1 vs ours 50.1 seed 0); the ConvNeXt row still misses T3 through fixed .5 (+1.8).
   (The traceback at the top of the log is the idle second worker, which had no config.) Table 1 now has every cell filled except
   the four ImageNet-1k alternatives, which B32 is producing on the L4.
+- 2026-12-20 ~06:00 UTC: the Colab L4 runtime is GONE (list_runtimes empty; the session returns not found). B32 noscale was backed up
+  (kNN .0188, 738 prototypes, H) and is now in Table 1. B32 SK finished ~22:10 UTC Dec 19 but was NOT backed up: the 22:20 backup
+  call was interrupted waiting for approval and not retried before the runtime disappeared. Fixed .8 and fixed .5 are lost too.
+  Three ImageNet-1k alternative cells (SK, fixed .8, fixed .5) remain empty. B35b (Kaggle TPU, which includes these four ViT-S runs)
+  is still queued after 13.4 h. Kaggle GPU quota 32.2 of 45 h used (resets Dec 26).
