@@ -2545,3 +2545,4 @@ least squares on du. Free: kappa (log grid .002 to 2) and the DC gain a (linear)
   seed 1 ended partial); margin sweep (17 runs): confident 6/6, NEAR healthy in 4 of 5, AT RISK not healthy in 4 of 6 (was 6/6, 3/4, 4/7).
   Crossover epochs of the recipe runs are unchanged (9.4, 15.6, 23.5, 44.7). 16x standard rule under DINO's schedule: required ratio
   cleared from epoch ~3.6.
+- 2026-12-20 16:49 UTC: B38 and B39 both RUNNING on Kaggle (launched 16:05, exact start not logged). Result checks scheduled: B39 at 18:25 UTC, B38 at 01:50 UTC Dec 21. The TPU job dino-in1k-b35b is still queued and did not block them.
