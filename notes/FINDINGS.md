@@ -2377,3 +2377,4 @@ accordingly (6.1 alternatives paragraph, Discussion "Choosing among the alternat
   call was interrupted waiting for approval and not retried before the runtime disappeared. Fixed .8 and fixed .5 are lost too.
   Three ImageNet-1k alternative cells (SK, fixed .8, fixed .5) remain empty. B35b (Kaggle TPU, which includes these four ViT-S runs)
   is still queued after 13.4 h. Kaggle GPU quota 32.2 of 45 h used (resets Dec 26).
+- B32b registered (2026-12-20 ~06:10 UTC, user chose to rerun on a new Colab L4): training/a100/b32b_launch_cell.py, identical to b32_launch_cell.py except JOBS = SK, fixed .5, fixed .8 (same configs, seed 0, worker md5 36004ed6). Predictions of B32 unchanged. Each run is backed up off the runtime as soon as it ends.
