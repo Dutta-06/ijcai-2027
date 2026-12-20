@@ -1,0 +1,36 @@
+
+== all m-beta runs: n=148 (71 healthy, 77 not); tau_t values [0.03, 0.04, 0.05, 0.06, 0.07]
+  majority class                                 77/148 = 0.52   (no fitting)
+  DINO default centre momentum (m <= .9)         76/148 = 0.51   (no fitting)
+  centre faster than teacher (x > 1)             90/148 = 0.61   (no fitting)
+  checker core verdict (x > x*)                 129/148 = 0.87   (no fitting)
+  best threshold on m alone                     100/148 = 0.68 in-sample (thr 0.9942),  LOO 0.68
+  best threshold on beta alone                   90/148 = 0.61 in-sample (thr 0.993),  LOO 0.61
+  best threshold on x (ignores temperatures)    112/148 = 0.76 in-sample (thr 1.5),  LOO 0.69
+
+== in scope (beta >= .97): n=138 (70 healthy, 68 not); tau_t values [0.03, 0.04, 0.05, 0.06, 0.07]
+  majority class                                 70/138 = 0.51   (no fitting)
+  DINO default centre momentum (m <= .9)         71/138 = 0.51   (no fitting)
+  centre faster than teacher (x > 1)             89/138 = 0.64   (no fitting)
+  checker core verdict (x > x*)                 127/138 = 0.92   (no fitting)
+  best threshold on m alone                      99/138 = 0.72 in-sample (thr 0.9942),  LOO 0.72
+  best threshold on beta alone                   81/138 = 0.59 in-sample (thr 0.993),  LOO 0.59
+  best threshold on x (ignores temperatures)    110/138 = 0.80 in-sample (thr 1.5),  LOO 0.80
+
+== in scope, near boundary: n=67 (25 healthy, 42 not); tau_t values [0.03, 0.04, 0.05, 0.06, 0.07]
+  majority class                                 42/67 = 0.63   (no fitting)
+  DINO default centre momentum (m <= .9)         42/67 = 0.63   (no fitting)
+  centre faster than teacher (x > 1)             20/67 = 0.30   (no fitting)
+  checker core verdict (x > x*)                  58/67 = 0.87   (no fitting)
+  best threshold on m alone                      42/67 = 0.63 in-sample (thr -1e+09),  LOO 0.63
+  best threshold on beta alone                   42/67 = 0.63 in-sample (thr 0.9975),  LOO 0.58
+  best threshold on x (ignores temperatures)     43/67 = 0.64 in-sample (thr 1.5),  LOO 0.64
+
+== tau_t != .04 only (where x* differs from 1.5): n=42 (22 healthy, 20 not); tau_t values [0.03, 0.05, 0.06, 0.07]
+  majority class                                 22/42 = 0.52   (no fitting)
+  DINO default centre momentum (m <= .9)         20/42 = 0.48   (no fitting)
+  centre faster than teacher (x > 1)             25/42 = 0.60   (no fitting)
+  checker core verdict (x > x*)                  37/42 = 0.88   (no fitting)
+  best threshold on m alone                      32/42 = 0.76 in-sample (thr 0.9968),  LOO 0.76
+  best threshold on beta alone                   24/42 = 0.57 in-sample (thr 0.993),  LOO 0.57
+  best threshold on x (ignores temperatures)     33/42 = 0.79 in-sample (thr 0.475),  LOO 0.69

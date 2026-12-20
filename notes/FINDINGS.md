@@ -2420,3 +2420,21 @@ Predictions:
   at norm 3 (DINO's default) is already on in every run. Budget 10 h. Prediction L5: the standard rule at the base learning rate still
   collapses at the start (top >= .4 or fewer than 20 prototypes in some epoch 1-3) at both k, since the learning rate does not enter x;
   whether it diverges or recovers is reported, not predicted.
+
+- 2026-12-20 Table 2 under the ORIGINAL label (absolute cut-off of 150 prototypes; requested by simulated reviewers). 148 runs,
+  71 healthy (82 under the relative label). Eq. (1): all .87, in scope (beta >= .97) .92, near boundary .87. No-training rules
+  (all runs, LOO where fitted): m <= .9 .51, x > 1 .61, threshold on m .68, threshold on x .69; Eq. (1) still far ahead of them.
+  Training statistics (LOO): epoch-10 mean entropy .92 (all), .91 (in scope); epoch-5 mean entropy .96 near the boundary. Under the
+  absolute label, statistics read after 5-10 epochs therefore overtake Eq. (1); the main text's claim that no statistic from the
+  first ten epochs does as well holds only under the relative label. Why the relative label: an absolute 150 ignores that settings
+  differ in how many prototypes even their best run uses (reference runs use 121 to 501 at beta .95 to .999), so it labels near-best
+  runs of fast-teacher settings as failures. Scripts results/analysis/baselines_abs150.py, simple_rules_abs150.py (+ _out.txt).
+
+## B39: student-gain measurement (Kaggle 2xT4). REGISTERED 2026-12-20 ~15:45 UTC, before launch (user approved).
+Purpose: every simulated reviewer said the fast-student assumption (g_s >> 1-beta) is never measured. Script kaggle_dino_b39.py
+(md5 22c1ade9), built from kaggle_dino_b33a.py with one change: during the existing centre kick (frac .4 of tau_t on a zero-mean
++-1 pattern over the 256 most-used prototypes) it also records the student's mean logit u along the kick direction per step, with
+the teacher's v and the centre c (KICKRAW line, 200 steps before and 300 after). Runs: ResNet-18/CIFAR-10, constant schedules,
+x = 2.5, tau_t .04: beta .99 (AdamW), beta .996 (AdamW), beta .996 (LAMB); ViT-S/12 ImageNet-100, beta .996 (AdamW). Analysis:
+fit u_{t+1} - u_t = g_s (r (v_t - c_t) - u_t) + const over the first steps after the kick (r = tau_s/tau_t); compare g_s with 1-beta.
+Prediction S1: g_s exceeds 1-beta by at least a factor of ten in all four runs (the fast-student regime). If not, it is reported.
