@@ -2564,3 +2564,29 @@ Healthy: top < .9, Hind <= .8 and prototypes >= 0.4 x the x/x* = 3 run of the sa
   beta .88 is not healthy at 1.6 (healthy with b1 .9).
 - G3 (direction, weaker): in each of the five non-reference settings the ratio prototypes/reference moves in the predicted direction relative to b1 .9.
 If G1 and G2 both fail the momentum mechanism is not the explanation of the margin on this setting, and the paper keeps the measured margin.
+
+## B39 RESULTS (dino-b39, Kaggle 2xT4, complete by 17:29 UTC Dec 20; 4/4 runs healthy, log kaggle_b39_stdout.txt; scripts theory/b39_score.py, theory/kick_mom_fit.py)
+All four runs ended healthy (ResNet-18: 277, 305 and 183 prototypes; ViT-S: 468). The kick sits at 0.0955 of the peak learning rate for
+ResNet-18 (epoch 10 of 12) and 0.3455 for ViT-S (epoch 5 of 7). The KICKRAW line holds 200 post-kick steps.
+- S1 (registered: g_s >= 10 (1-beta) in all four runs, first-order fit over the first steps after the kick): FAILS in 4 of 4.
+  The window was not fixed in advance, so three are given. g_s over the first 20 / 50 / 100 steps:
+  ResNet-18 beta .99 AdamW:  0.014 / 0.020 / 0.016 (s.e. 0.03 / 0.011 / 0.008) = 1.4 to 2.0 x (1-beta); needed 0.10.
+  ResNet-18 beta .996 AdamW: -0.028 / 0.019 / 0.023 (s.e. 0.022 / 0.011 / 0.007) = up to 5.7 x (1-beta); needed 0.04.
+  ResNet-18 beta .996 LAMB:  -0.002 / 0.015 / 0.014 (s.e. 0.017 / 0.006 / 0.004) = up to 3.8 x (1-beta); needed 0.04.
+  ViT-S beta .996 AdamW:     -0.075 / -0.019 / -0.004: no measurable response of the student along the kick direction (its mean logit
+  moved by +0.002 where the target moved by -0.04 to -0.07; all fits R2 < 0.25). Uninformative, not a measurement of a slow student.
+  So late in training, at a tenth of the peak learning rate, the ResNet-18 student is 1.4 to 6 times faster than its teacher, not ten
+  times. I had noted before reading the results that S1 was likely to fail for this reason; it is scored as registered, as a FAIL.
+  In Theorem 2 these gains put the exact boundary at x* - Delta with Delta = 0.10 to 0.42 (7 to 28 % of x*); at ten times the gain,
+  which is what a gain proportional to the learning rate would give at the peak, Delta is below 0.01. The peak gain is not measured.
+- S2a (registered: momentum-model gain of the two ResNet-18 AdamW runs in [0.013, 0.052], predicted 0.026 from the gain that fits the
+  fast-teacher crossings): HOLDS. Fitted gain 0.039 in both runs (R2 0.79 and 0.85). If the gain scales with the learning rate this is 0.41
+  at the peak, against 0.25 to 0.29 from the crossings: the two independent estimates agree within a factor of 1.5.
+- S2b (registered as weak: the b1 = .9 model fits no worse than the first-order model in at least 3 of 4 runs): FAILS, 1 of 4
+  (RSS ratios 0.99, 1.06, 1.64, 1.01). At this gain the response is close to critically damped, so the two models are nearly
+  indistinguishable, as stated in advance. With b1 free the two AdamW ResNet-18 runs give b1 = 0.82 and 0.80 (R2 0.80 and 0.87),
+  LAMB gives 0.20 (R2 0.95, first order fits best) and ViT-S is uninformative.
+- The fitted DC gain a is 0.30 to 0.60, not 1: at the trained state the student's mean logit follows only a third to a half of the
+  linearised target, as B4's kicks already suggested (saturated softmax). The kicks measure the trained state, not the start of training.
+- Reading. B39 does not confirm the fast-student assumption as registered. It does give an independent, order-of-magnitude check of the
+  student gain that the momentum model needs to reproduce the fast-teacher crossings. It says nothing decisive about momentum itself.
