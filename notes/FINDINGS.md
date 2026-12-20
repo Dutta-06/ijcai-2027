@@ -2603,3 +2603,25 @@ Healthy: top < .9, Hind <= .8 and prototypes >= 0.4 x the x/x* = 3 run of the sa
 - D2: b1 = 0.5 at x/x* 1.45 is healthy.
 - D3 (seeds): seed 1 at x/x* 1.45 is healthy with b1 0 and not healthy with b1 .9 (against the seed-0 references).
 - D0 (validity): the references for b1 .5 and .8 at x/x* 3 end with at least 80 prototypes.
+
+## Independent check of the margin lemma (2026-12-20 ~18:00 UTC; a fresh agent with its own code, scripts in scratch lemma_check/)
+Brief: find errors in paper/app_momentum.tex without using any of my scripts. Verdicts: the quartic, the no-momentum condition (600,000 random
+draws, 0 mismatches), the boundary relation (14,000 unit-circle roots) and the worst-gain formula are CORRECT, checked symbolically and
+numerically. The one-dimensional computation of X matches its own brute-force search to 6e-10. Problems it found, all fixed in the draft:
+- Three table cells were rounded wrongly by me: X/x* at k = 1 is 1.00, not 1.01 (tau_t .04 and .07, b1 .9), and 1.02, not 1.03, at k = 4, tau_t .07.
+- The step "stable for every gain when x > X" rests on the fastest centre (m = 0) being stable for every gain, which I had only checked
+  numerically at three temperatures. It is FALSE for large temperature ratios. Exact criterion (Jury at m = 0, re-derived by hand and
+  checked on 300 random cases here): m = 0 is stable for every gain in (0, 2 mu) iff r <= R = (1+b b1)(1+b)(1-b1) / (2(1+b1)(1-b)(1-b b1)).
+  With b1 = .9 this holds on the standard rule up to k = 39 at tau_t .04, k = 56 at .07, k = 33 at .03. The lemma is now stated for r <= R.
+  For r > R an instant-follow centre is unstable for the largest gains, slightly slower centres can still be stable for every gain
+  (beta .85: m in [0.005, 0.34]), and at still faster teachers no m is (beta .80). Our rule: stable for every gain up to k = 41 at
+  tau_t .04 (k = 57 at .07); at k = 42 unstable for gains in [4.8, 27.6]; at k = 48, 64, 100 for gains above 1.5, 0.7, 0.5.
+- Wording: "real and positive" needed the upper limit on the gain; k was used for two things (now q = g_s(1-b1)); X depends on r as well;
+  the Adam second-moment horizon (1,000 steps) is NOT long against the loop period for slow teachers (1,300 steps at k = 1), only for fast
+  ones; "the in-phase response exceeds one" was imprecise (Gamma combines overshoot and lag; without momentum Re H < 1); the leading-order
+  formula is within 2% only up to 1-beta = .03 for b1 = .9, tau_t = .04 (it has a pole at .119), which the text now says.
+- Not checked by anyone: gains that vary in time, the frozen second moment of Adam, and a proof that there is a single unstable band for r <= R.
+- M4 of B40m (kick fits on the three reference runs; a logging bug in mini_dino.py lost the first of the two kicks in each run, so 3 kicks, not 6):
+  b1 free gives 0.00 (optimiser b1 0, R2 .85), 0.97 (b1 .9, R2 .76) and 0.00 (b1 .95, R2 .62): 2 of 3 in the registered ranges. But the
+  fitted DC gains are 24, -5 and 4 instead of about 1, so these traces do not follow the linear model at the trained state. M4 is
+  UNINFORMATIVE and is not used as evidence in either direction.
