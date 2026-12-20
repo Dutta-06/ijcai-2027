@@ -2590,3 +2590,16 @@ ResNet-18 (epoch 10 of 12) and 0.3455 for ViT-S (epoch 5 of 7). The KICKRAW line
   linearised target, as B4's kicks already suggested (saturated softmax). The kicks measure the trained state, not the start of training.
 - Reading. B39 does not confirm the fast-student assumption as registered. It does give an independent, order-of-magnitude check of the
   student gain that the momentum model needs to reproduce the fast-teacher crossings. It says nothing decisive about momentum itself.
+
+## B40m-2: dose-response in b1 at x/x* = 1.45, and second seeds (CPU). REGISTERED 2026-12-20 17:56 UTC, before launch.
+Known when this was written: B40m runs 1 to 9 (prototypes at epoch 14: b1 0: 171, 164, 197 at x/x* 1.45, 2.0, 3.0; b1 .9: 31, 82, 133;
+b1 .95: 28, 32, 37). The three runs at x/x* 1.15 are still running.
+Same script and settings as B40m (theory/mini_dino.py, beta .88, 14 epochs). Six runs: b1 = 0.8 and 0.5 at x/x* 1.45 and 3.0 (seed 0),
+and seed 1 of b1 = 0 and b1 = 0.9 at x/x* 1.45.
+Theory: at beta .88 the worst-case required ratio is X/x* = 1.15 (b1 0), 1.19 (.5), 1.39 (.8), 2.00 (.9). So x/x* = 1.45 is above the
+required ratio for b1 <= 0.8 (stable for EVERY student gain) and below it for b1 = 0.9. This is a parameter-free prediction that can fail.
+Healthy: top < .9, Hind <= .8 and prototypes >= 0.4 x the x/x* = 3 run of the same b1 (seed 0 references: 197 for b1 0, 133 for b1 .9).
+- D1 (falsifiable): b1 = 0.8 at x/x* 1.45 is healthy. If it is not, the lemma's "stable for every gain above X" fails on this network.
+- D2: b1 = 0.5 at x/x* 1.45 is healthy.
+- D3 (seeds): seed 1 at x/x* 1.45 is healthy with b1 0 and not healthy with b1 .9 (against the seed-0 references).
+- D0 (validity): the references for b1 .5 and .8 at x/x* 3 end with at least 80 prototypes.
