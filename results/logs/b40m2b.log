@@ -1,0 +1,46 @@
+/tmp/claude-0/-home-user-lyapunov-convergence-kernels-showcase/5f26c8e3-b5f3-5f31-ab30-aeb1804cebe4/scratchpad/margin/mini_dino.py:104: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+b=0.88 r=1.45 b1=0.5 s0 ep1 loss=5.797 Hind=0.62 nproto=19 top=0.36 31s
+b=0.88 r=1.45 b1=0.5 s0 ep2 loss=5.106 Hind=0.52 nproto=36 top=0.29 59s
+b=0.88 r=1.45 b1=0.5 s0 ep3 loss=4.601 Hind=0.42 nproto=76 top=0.18 91s
+b=0.88 r=1.45 b1=0.5 s0 ep4 loss=4.045 Hind=0.34 nproto=89 top=0.19 119s
+b=0.88 r=1.45 b1=0.5 s0 ep5 loss=3.682 Hind=0.29 nproto=141 top=0.15 147s
+b=0.88 r=1.45 b1=0.5 s0 ep6 loss=3.621 Hind=0.27 nproto=206 top=0.15 173s
+b=0.88 r=1.45 b1=0.5 s0 ep7 loss=3.304 Hind=0.23 nproto=188 top=0.21 203s
+b=0.88 r=1.45 b1=0.5 s0 ep8 loss=2.722 Hind=0.18 nproto=160 top=0.21 233s
+b=0.88 r=1.45 b1=0.5 s0 ep9 loss=2.608 Hind=0.16 nproto=161 top=0.15 264s
+b=0.88 r=1.45 b1=0.5 s0 ep10 loss=2.718 Hind=0.17 nproto=168 top=0.16 293s
+b=0.88 r=1.45 b1=0.5 s0 ep11 loss=2.992 Hind=0.16 nproto=164 top=0.15 323s
+b=0.88 r=1.45 b1=0.5 s0 ep12 loss=2.524 Hind=0.15 nproto=163 top=0.10 352s
+b=0.88 r=1.45 b1=0.5 s0 ep13 loss=2.303 Hind=0.14 nproto=152 top=0.11 384s
+b=0.88 r=1.45 b1=0.5 s0 ep14 loss=2.380 Hind=0.14 nproto=154 top=0.06 418s
+/tmp/claude-0/-home-user-lyapunov-convergence-kernels-showcase/5f26c8e3-b5f3-5f31-ab30-aeb1804cebe4/scratchpad/margin/mini_dino.py:104: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+b=0.88 r=3.0 b1=0.5 s0 ep1 loss=7.002 Hind=0.77 nproto=26 top=0.27 34s
+b=0.88 r=3.0 b1=0.5 s0 ep2 loss=5.855 Hind=0.56 nproto=78 top=0.09 65s
+b=0.88 r=3.0 b1=0.5 s0 ep3 loss=4.628 Hind=0.40 nproto=109 top=0.04 98s
+b=0.88 r=3.0 b1=0.5 s0 ep4 loss=4.444 Hind=0.34 nproto=167 top=0.08 133s
+b=0.88 r=3.0 b1=0.5 s0 ep5 loss=3.870 Hind=0.29 nproto=220 top=0.10 162s
+b=0.88 r=3.0 b1=0.5 s0 ep6 loss=3.780 Hind=0.27 nproto=244 top=0.12 193s
+b=0.88 r=3.0 b1=0.5 s0 ep7 loss=3.571 Hind=0.24 nproto=249 top=0.06 223s
+b=0.88 r=3.0 b1=0.5 s0 ep8 loss=3.080 Hind=0.21 nproto=239 top=0.08 251s
+b=0.88 r=3.0 b1=0.5 s0 ep9 loss=3.044 Hind=0.19 nproto=230 top=0.08 284s
+b=0.88 r=3.0 b1=0.5 s0 ep10 loss=2.963 Hind=0.18 nproto=237 top=0.07 317s
+b=0.88 r=3.0 b1=0.5 s0 ep11 loss=3.225 Hind=0.17 nproto=234 top=0.06 349s
+b=0.88 r=3.0 b1=0.5 s0 ep12 loss=2.866 Hind=0.16 nproto=225 top=0.04 385s
+b=0.88 r=3.0 b1=0.5 s0 ep13 loss=2.771 Hind=0.15 nproto=228 top=0.04 412s
+b=0.88 r=3.0 b1=0.5 s0 ep14 loss=2.676 Hind=0.15 nproto=228 top=0.04 444s
+/tmp/claude-0/-home-user-lyapunov-convergence-kernels-showcase/5f26c8e3-b5f3-5f31-ab30-aeb1804cebe4/scratchpad/margin/mini_dino.py:104: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+b=0.88 r=1.45 b1=0.9 s1 ep1 loss=5.642 Hind=0.66 nproto=6 top=0.38 35s
+b=0.88 r=1.45 b1=0.9 s1 ep2 loss=3.437 Hind=0.25 nproto=16 top=0.36 63s
+b=0.88 r=1.45 b1=0.9 s1 ep3 loss=6.823 Hind=0.79 nproto=17 top=0.30 91s
+b=0.88 r=1.45 b1=0.9 s1 ep4 loss=4.390 Hind=0.39 nproto=19 top=0.18 120s
+b=0.88 r=1.45 b1=0.9 s1 ep5 loss=2.835 Hind=0.22 nproto=17 top=0.17 147s
+b=0.88 r=1.45 b1=0.9 s1 ep6 loss=3.531 Hind=0.33 nproto=17 top=0.25 176s
+b=0.88 r=1.45 b1=0.9 s1 ep7 loss=3.727 Hind=0.31 nproto=40 top=0.22 205s
+b=0.88 r=1.45 b1=0.9 s1 ep8 loss=3.943 Hind=0.32 nproto=35 top=0.14 235s
+b=0.88 r=1.45 b1=0.9 s1 ep9 loss=2.782 Hind=0.18 nproto=37 top=0.25 263s
+b=0.88 r=1.45 b1=0.9 s1 ep10 loss=2.499 Hind=0.19 nproto=26 top=0.20 291s
+b=0.88 r=1.45 b1=0.9 s1 ep11 loss=2.154 Hind=0.15 nproto=31 top=0.24 322s
+b=0.88 r=1.45 b1=0.9 s1 ep12 loss=2.106 Hind=0.14 nproto=41 top=0.19 350s
+b=0.88 r=1.45 b1=0.9 s1 ep13 loss=2.985 Hind=0.28 nproto=32 top=0.23 382s
+b=0.88 r=1.45 b1=0.9 s1 ep14 loss=2.229 Hind=0.18 nproto=29 top=0.26 415s
+ALLDONE

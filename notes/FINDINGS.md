@@ -2650,3 +2650,20 @@ R > r for all three, so all three are above the required ratio with a wide gap.
 - C1: b1 .95 at beta .97 uses at least 0.4 x the prototypes of b1 0 at beta .97 (healthy by the b1 0 reference). If it fails, b1 .95 is
   intrinsically poor on this network and the b1 .95 arm of B40m is confounded; the b1 .8 / .9 contrast then carries the evidence.
 - C2: the same for b1 .9.
+
+## B40m-2 and B40m-3 RESULTS (CPU, 18:00 to 18:43 UTC Dec 20; data margin/b40m2.jsonl, b40m3.jsonl)
+Prototypes at epoch 14, beta .88, x/x* 1.45 (reference at 3.0 in brackets): b1 0: 171 and 140 (two seeds; 197); b1 .5: 154 (228);
+b1 .8: 126 (182); b1 .9: 31 and 29 (two seeds; 133); b1 .95: 28 (37).
+- D0 (references for b1 .5 and .8 >= 80): HOLDS (228, 182).
+- D1 (falsifiable, b1 .8 at 1.45 healthy, X/x* = 1.39 < 1.45): HOLDS (126 against 72.8).
+- D2 (b1 .5 at 1.45 healthy): HOLDS (154 against 91.2).
+- D3 (seed 1: b1 0 healthy, b1 .9 not, at 1.45): HOLDS (140 against 78.8; 29 against 53.2).
+- C1 (b1 .95 at beta .97, x/x* 3, at least 0.4 x the b1 0 run): HOLDS (247 against 0.4 x 311 = 124.4).
+- C2 (the same for b1 .9): HOLDS (288).
+Reading. At x/x* 1.45 the outcome switches between b1 .8 and .9 in two seeds, where the parameter-free X/x* passes 1.45 (1.39 to 1.99).
+Without momentum every run trains well at beta .88 down to x/x* 1.15. The b1 .95 optimiser trains well at a slower teacher (247 at
+beta .97) but not at beta .88 at any x/x* tested, as the lemma predicts (X/x* = 5.5, close to the largest possible x/x* of 5.55). So the
+failure is the interaction of a fast teacher and a slow student, not a poor optimiser. Over B40m, B40m-2 and B40m-3: 12 predictions,
+9 held, 2 failed by their letter (M2 second half, M3: the same-b1 reference for b1 .95 did not train), 1 uninformative (M4).
+Limits: one small CNN on 12,800 CIFAR-10 images, 14 epochs, one seed for most cells, CPU. B40 (GPU, ResNet-18, the paper's sweep
+setting) is registered and waits for quota.
