@@ -2546,3 +2546,21 @@ least squares on du. Free: kappa (log grid .002 to 2) and the DC gain a (linear)
   Crossover epochs of the recipe runs are unchanged (9.4, 15.6, 23.5, 44.7). 16x standard rule under DINO's schedule: required ratio
   cleared from epoch ~3.6.
 - 2026-12-20 16:49 UTC: B38 and B39 both RUNNING on Kaggle (launched 16:05, exact start not logged). Result checks scheduled: B39 at 18:25 UTC, B38 at 01:50 UTC Dec 21. The TPU job dino-in1k-b35b is still queued and did not block them.
+
+## B40: the optimiser's momentum on the paper's own sweep setting (Kaggle 2xT4). REGISTERED 2026-12-20 ~17:30 UTC, NOT launched (no quota until Dec 26).
+Script kaggle_dino_b40.py (md5 dd591aad), built from kaggle_dino_b39.py with one change to the worker: AdamW and LAMB take betas = (cfg b1, 0.999),
+default 0.9. Ten runs, ResNet-18 on CIFAR-10, exactly the B21 sweep recipe (20 epochs, constant beta, tau_t .04, batch 256, AdamW lr 5e-4), about
+13 minutes each, session budget 1.6 h. Known when this was written: the first four CPU runs of B40m (small CNN, beta .88, x/x* 1.45: 171 prototypes
+with b1 0, 31 with .9, 28 with .95; x/x* 2.0 with b1 0: 164).
+Runs: beta .88 (32x) with b1 0 at x/x* 3.0, 1.15, 1.45 and with b1 .95 at 3.0, 1.6; beta .938 (16x) with b1 0 at 3.0, 1.15 and with b1 .95 at 3.0, 1.45, 2.0.
+B21 with b1 .9, for comparison: beta .88: 26, 26, 38, 60, 71 prototypes at 1.15, 1.45, 1.6, 2.0, 3.0; beta .938: 43, 84, 97, 108 at 1.15, 1.45, 2.0, 3.0.
+Theory. Worst case over gains, X/x*: beta .88: 1.15 (b1 0), 2.00 (.9), none (.95); beta .938: 1.07 (b1 0), 1.26 (.9), 1.71 (.95).
+At the single gain that fits B21 (0.25 to 0.29) the crossing is at 0.92-0.96, 1.47-1.58, 1.97-2.17 for beta .88 and 0.99-1.01, 1.25-1.26, 1.68-1.71 for beta .938.
+Healthy: top < .9, Hind <= .8 and prototypes >= 0.4 x the x/x* = 3 run of the same beta and b1.
+- G0 (validity): each of the four references ends with at least 40 prototypes and top < .9. A group whose reference fails is reported as uninformative.
+- G1 (no momentum removes the margin): with b1 0, beta .88 is healthy at x/x* 1.45 and at 1.15 (with b1 .9 both were not), and beta .938 at 1.15
+  reaches at least 0.6 x its reference (with b1 .9 it reached 0.40).
+- G2 (more momentum widens it): with b1 .95, beta .938 is not healthy at x/x* 1.45 (healthy with b1 .9, 0.78 of its reference) and healthy at 2.0;
+  beta .88 is not healthy at 1.6 (healthy with b1 .9).
+- G3 (direction, weaker): in each of the five non-reference settings the ratio prototypes/reference moves in the predicted direction relative to b1 .9.
+If G1 and G2 both fail the momentum mechanism is not the explanation of the margin on this setting, and the paper keeps the measured margin.
