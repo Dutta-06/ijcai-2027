@@ -1,0 +1,6 @@
+n 148 healthy 82 distinct x* [np.float64(0.429), np.float64(0.667), np.float64(1.0), np.float64(1.5), np.float64(2.333)]
+Eq1 acc 0.9594594594594594
+best threshold on x/x* (in-sample) 0.833 0.959
+LOO 0.959
+best line x > a x* + b [np.float64(0.959), np.float64(0.62), np.float64(0.32)]
+ties 365 [(np.float64(0.62), np.float64(0.32)), (np.float64(0.64), np.float64(0.3)), (np.float64(0.64), np.float64(0.32)), (np.float64(0.66), np.float64(0.26)), (np.float64(0.66), np.float64(0.28)), (np.float64(0.66), np.float64(0.3))] [(np.float64(1.36), np.float64(-0.32)), (np.float64(1.36), np.float64(-0.3)), (np.float64(1.38), np.float64(-0.34))]
