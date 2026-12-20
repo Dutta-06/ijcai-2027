@@ -2671,3 +2671,4 @@ setting) is registered and waits for quota.
 
 ## Derived margin APPLIED (user: "Apply derived margin", 2026-12-20 ~18:50 UTC)
 Paper main_v85 and supplement_v33 now use the required ratio X of Lemma 1 (Appendix A.5); the repo checker uses momentum_bound with the closed-form limit R (README updated). Backups: paper/*_pre_margin.*, checker_pre_margin.py in scratch.
+- B39 S1 wording (user, 2026-12-20 ~19:00 UTC): the student is faster than the teacher in all three ResNet-18 runs (1.6 to 5.7 times), so S1 held in direction and failed only in size (pass mark ten times). The supplement now says so. Future pre-registrations state a direction test and a size test separately, each scored on its own.
