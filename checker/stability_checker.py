@@ -8,10 +8,13 @@ Given a DINO-style self-distillation configuration, report before training:
 
 Core verdict (parameter-free, from the analysis):
     centring loop stable  iff  x > x*,   x = (1 - m) / (1 - beta),   x* = tau_s / tau_t - 1.
+Margin for fast teachers (derived, no fitted constant): the momentum beta_1 of the student's optimiser delays the
+student, and the loop is stable for every student step size only when x > X(beta, beta_1) >= x*. X is the largest
+x at which the characteristic polynomial of the discrete-time loop with a momentum student has a root on the unit
+circle for some step size (momentum_bound below). X/x* is 1.005 at beta = .996 and 1.09, 1.26 and 2.00 at
+beta = .996^8, .996^16 and .996^32 (beta_1 = .9, tau_t = .04).
 Empirical guidance (calibrated post hoc on pre-registered runs; flagged as such in the output):
-  - near the boundary (x* < x < 1.2 x*) convergence is slow and outcomes are seed-dependent;
-  - fast teachers (1 - beta > 0.03) make the real boundary stricter (observed up to ~1.35 x*), and a collapse
-    there can be permanent;
+  - near the boundary (X < x < 1.2 X) convergence is slow and outcomes are seed-dependent;
   - temperature ratio tau_t / tau_s: <= 0.6 escapes quickly, 0.6-0.85 escapes slowly (critical slowing down),
     > 0.85 may never escape (depends on the excitation ratio rho, lowered by strong augmentation).
 
@@ -23,12 +26,13 @@ Usage:
 """
 from __future__ import annotations
 import argparse
+import cmath
+import functools
 import math
 from dataclasses import dataclass, field, replace
 
-NEAR_BAND = 1.2          # empirical: x in (x*, 1.2 x*) is slow / seed-dependent
-FAST_KAPPA = 0.03        # empirical: validated scope of the core verdict is 1 - beta <= 0.03
-FAST_FACTOR = 1.35       # empirical: required x / x* when 1 - beta > 0.03
+NEAR_BAND = 1.2          # empirical: x in (X, 1.2 X) is slow / seed-dependent
+FAST_KAPPA = 0.03        # only used for a note: 1 - beta above this is a fast teacher
 RATIO_FAST, RATIO_RISK = 0.6, 0.85   # empirical temperature-ratio bands
 
 
@@ -45,6 +49,7 @@ class Config:
     epochs: float = 100.0
     batch_scale: float = 1.0          # kappa = new batch / reference batch
     scale_rule: str = "ema"           # "ema": beta -> beta^kappa only; "ema+centring": also m -> m^kappa; "none"
+    beta1: float = 0.9                # momentum of the student's optimiser (Adam / LAMB beta_1, or SGD momentum)
 
 
 @dataclass
@@ -59,6 +64,7 @@ class Report:
     crossover_epoch: float | None = None
     temp_band: str = ""
     max_safe_m: float | None = None
+    need0: float | None = None
 
 
 def scaled(cfg: Config) -> tuple[float, float]:
@@ -89,6 +95,64 @@ def xstar_of(tau_t: float, tau_s: float) -> float:
     return tau_s / tau_t - 1
 
 
+@functools.lru_cache(maxsize=None)
+def momentum_bound(beta: float, r: float, beta1: float = 0.9, n: int = 6000) -> float:
+    """Required speed ratio X: the loop is stable for every student step size when x > X.
+
+    The discrete-time common part with a student that follows a running mean of its gradients (momentum beta1) has
+    the characteristic polynomial D(z) + k N(z), with k proportional to the student's step size,
+        D = (z - beta)(z - m)(z - 1)(z - beta1),   N = z [(z - beta)(z - m) - (1 - beta) r z (z - 1)],   r = tau_s / tau_t.
+    A root sits at z = exp(j w) for some k > 0 exactly when -D/N is real and positive there, and "real" is a quadratic
+    in m. X is the largest x = (1 - m)/(1 - beta) over all frequencies w and all step sizes for which the student
+    alone is stable (0 < k < 2 (1 + beta1)). Returns x* when the teacher does not move.
+    """
+    eb = 1 - beta
+    if eb <= 0:
+        return r - 1
+    best = (r - 1) / beta if beta > 0 else float("inf")      # no-momentum discrete bound; the scan can only raise it
+    klim = 2 * (1 + beta1)
+    for i in range(1, n):
+        w = math.pi * (i / n) ** 2                             # denser at low frequency, where the worst case sits
+        cw = math.cos(w); c = 1 - cw; z = cmath.exp(1j * w)
+        a = (1 - beta1) * (1 - 2 * beta * cw + beta * beta)
+        b = 2 * c * eb * r * ((beta + beta1) - 2 * beta * beta1 * cw) - 2 * a * cw
+        cc = a - 2 * c * eb * r * (1 - beta * beta1)
+        disc = b * b - 4 * a * cc
+        if disc < 0:
+            continue
+        for sgn in (1, -1):
+            m = (-b + sgn * math.sqrt(disc)) / (2 * a)
+            if not (0 <= m < 1) or (1 - m) / eb <= best:
+                continue
+            d = (z - beta) * (z - m) * (z - 1) * (z - beta1)
+            nn = z * ((z - beta) * (z - m) - eb * r * z * (z - 1))
+            if 0 < (-d / nn).real < klim:
+                best = (1 - m) / eb
+    return best
+
+
+def instant_centre_limit(beta: float, beta1: float = 0.9) -> float:
+    """Largest temperature ratio tau_s / tau_t at which a centre that follows the teacher within one step (m = 0) is
+    stable for every student step size. Above it no guarantee for every step size exists near m = 0, and for still
+    faster teachers no centring momentum is safe for every step size (Sinkhorn-Knopp has no such loop)."""
+    if beta >= 1:
+        return float("inf")
+    return (1 + beta * beta1) * (1 + beta) * (1 - beta1) / (2 * (1 + beta1) * (1 - beta) * (1 - beta * beta1))
+
+
+def required_x(cfg: Config, beta: float, tau_t: float) -> float:
+    return momentum_bound(round(beta, 8), round(cfg.tau_s / tau_t, 8), cfg.beta1)
+
+
+def within_limit(cfg: Config, beta: float, tau_t: float) -> bool:
+    """True when the lemma applies: a centre that follows the teacher within one step is stable for every step size."""
+    return cfg.tau_s / tau_t <= instant_centre_limit(beta, cfg.beta1)
+
+
+def safe_for_every_step(cfg: Config, m: float, beta: float, tau_t: float) -> bool:
+    return within_limit(cfg, beta, tau_t) and x_of(m, beta) > required_x(cfg, beta, tau_t)
+
+
 def check(cfg: Config) -> Report:
     beta0, m = scaled(cfg)
     tau0 = tau_t_at(cfg, 0.0)
@@ -116,21 +180,49 @@ def check(cfg: Config) -> Report:
         return r
 
     kappa0 = 1 - beta0
-    need = xs0 * (FAST_FACTOR if kappa0 > FAST_KAPPA else 1.0)
-    if x0 > need * NEAR_BAND:
+    need = required_x(cfg, beta0, tau0)
+    r.need0 = need
+    inside = within_limit(cfg, beta0, tau0)
+    if inside and x0 > need * NEAR_BAND:
         r.verdict = "STABLE"
-    elif x0 > need:
+    elif inside and x0 > need:
         r.verdict = "STABLE (near boundary: slow convergence, seed-dependent) [empirical band]"
+    elif x0 > xs0 and not inside:
+        r.verdict = ("AT RISK (teacher too fast: no centring momentum is guaranteed for every student step size with "
+                     f"optimiser momentum {cfg.beta1:g})")
     elif x0 > xs0:
-        r.verdict = "AT RISK (fast teacher: boundary stricter than x*) [empirical]"
+        r.verdict = (f"AT RISK (x* < x < X = {need / xs0:.2f} x*: unstable for a range of student step sizes with "
+                     f"optimiser momentum {cfg.beta1:g})")
     else:
         r.verdict = "UNSTABLE at onset (x < x*): partial or dominant collapse"
-    if kappa0 > FAST_KAPPA:
-        r.notes.append(f"fast teacher (1-beta = {kappa0:.3f} > {FAST_KAPPA}): outside the validated scope of the core "
-                       "verdict; a collapse here can be permanent (observed at 1-beta >= 0.09) [empirical]")
+    if not inside:
+        r.notes.append(f"tau_s/tau_t = {cfg.tau_s / tau0:.2f} exceeds the limit {instant_centre_limit(beta0, cfg.beta1):.2f} below which a "
+                       "centre that follows the teacher within one step is stable for every student step size; centring can "
+                       "still work for small step sizes, and Sinkhorn-Knopp normalisation avoids the loop")
+    if kappa0 > FAST_KAPPA and inside:
+        r.notes.append(f"fast teacher (1-beta = {kappa0:.3f}): the optimiser's momentum raises the required ratio to "
+                       f"X = {need / xs0:.2f} x*; a collapse here can be permanent (observed at 1-beta >= 0.09) [empirical]")
 
     # schedules: first epoch at which x(t) > x*(t)
     scheduled = cfg.beta_schedule == "cosine" or (cfg.tau_t_end is not None and cfg.warmup_epochs > 0)
+    if not r.verdict.startswith("STABLE") and scheduled and x0 > xs0:
+        ok = lambda ep: safe_for_every_step(cfg, m, beta_at(cfg, beta0, ep), tau_t_at(cfg, ep))
+        lo = None
+        for i in range(401):                                   # coarse scan, then bisection
+            ep = cfg.epochs * i / 400
+            if ok(ep):
+                lo = (cfg.epochs * (i - 1) / 400, ep)
+                break
+        if lo is not None:
+            a_, b_ = lo
+            for _ in range(12):
+                mid = 0.5 * (a_ + b_)
+                if ok(mid):
+                    b_ = mid
+                else:
+                    a_ = mid
+            r.crossover_epoch = b_
+            r.notes.append(f"schedules lift x above the required ratio from epoch ~{b_:.1f}")
     if x0 <= xs0 and scheduled:
         n = 20000
         for i in range(n + 1):
@@ -145,11 +237,13 @@ def check(cfg: Config) -> Report:
             r.notes.append("the loop never becomes stable within the run")
 
     # fix: largest m with x > NEAR_BAND * need over the whole run (worst case is the start)
-    worst_xs = max(xstar_of(tau_t_at(cfg, e), cfg.tau_s) for e in (0.0, cfg.warmup_epochs, cfg.epochs))
-    worst_need = worst_xs * (FAST_FACTOR if kappa0 > FAST_KAPPA else 1.0) * NEAR_BAND
+    worst_need = max(required_x(cfg, beta0, tau_t_at(cfg, e)) for e in (0.0, cfg.warmup_epochs, cfg.epochs)) * NEAR_BAND
     r.max_safe_m = 1 - kappa0 * worst_need
+    if not inside or r.max_safe_m <= 0:
+        r.max_safe_m = None
     if not r.verdict.startswith("STABLE"):
-        fixes = [f"lower the centring momentum to m <= {r.max_safe_m:.4f}"]
+        fixes = ([f"lower the centring momentum to m <= {r.max_safe_m:.4f}"] if r.max_safe_m is not None
+                 else ["no centring momentum is safe for every student step size at this teacher speed"])
         if cfg.batch_scale != 1 and cfg.scale_rule == "ema":
             fixes.append(f"scale the centring momentum with the batch: m -> m^kappa = {cfg.m ** cfg.batch_scale:.4f}")
         fixes.append("or raise tau_t, or use Sinkhorn-Knopp normalisation")
@@ -162,7 +256,8 @@ def format_report(r: Report) -> str:
     lines = [f"normalizer={c.normalizer}  m={r.m:.6g}  beta={r.beta0:.6g}  tau_t={tau_t_at(c, 0):.4g}  tau_s={c.tau_s:.4g}"
              + (f"  (batch x{c.batch_scale:g}, rule={c.scale_rule})" if c.batch_scale != 1 else "")]
     if c.normalizer != "sinkhorn":
-        lines.append(f"x = (1-m)/(1-beta) = {r.x0:.3f}   x* = tau_s/tau_t - 1 = {r.xstar0:.3f}   margin x/x* = {r.x0 / r.xstar0:.2f}")
+        lines.append(f"x = (1-m)/(1-beta) = {r.x0:.3f}   x* = tau_s/tau_t - 1 = {r.xstar0:.3f}   x/x* = {r.x0 / r.xstar0:.2f}"
+                     + (f"   required X/x* = {r.need0 / r.xstar0:.2f} (optimiser momentum {c.beta1:g})" if r.need0 else ""))
     lines.append(f"centring loop: {r.verdict}")
     lines.append(f"temperature:   {r.temp_band}")
     lines += [f"  - {n}" for n in r.notes]
@@ -188,13 +283,14 @@ def main():
     p.add_argument("--beta-schedule", choices=["constant", "cosine"], default="constant")
     p.add_argument("--epochs", type=float, default=100); p.add_argument("--batch-scale", type=float, default=1.0)
     p.add_argument("--scale-rule", choices=["ema", "ema+centring", "none"], default="ema")
+    p.add_argument("--beta1", type=float, default=0.9, help="momentum of the student's optimiser (default 0.9)")
     p.add_argument("--table", action="store_true", help="print the safe-m table and exit")
     a = p.parse_args()
     if a.table:
         print(safe_m_table()); return
     cfg = Config(m=a.m, beta=a.beta, tau_t=a.tau_t, tau_s=a.tau_s, normalizer=a.normalizer, tau_t_end=a.tau_t_end,
                  warmup_epochs=a.warmup_epochs, beta_schedule=a.beta_schedule, epochs=a.epochs,
-                 batch_scale=a.batch_scale, scale_rule=a.scale_rule)
+                 batch_scale=a.batch_scale, scale_rule=a.scale_rule, beta1=a.beta1)
     print(format_report(check(cfg)))
 
 

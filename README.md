@@ -17,7 +17,9 @@ sharpening and the EMA teacher), treated as one feedback loop. The paper itself 
 - **Batch scaling.** When the teacher momentum is scaled with the batch (`beta -> beta^kappa`), scale the centre
   momentum too (`m -> m^kappa`). Scaling only the teacher fails at 16× and is catastrophic at 24–32× from DINO's
   defaults; the coupled rule stays healthy.
-- **A stability checker** (`checker/stability_checker.py`) makes these calls before training.
+- **A stability checker** (`checker/stability_checker.py`) makes these calls before training. For fast teachers it uses the required ratio
+  `X(beta, beta1)` derived from the momentum of the student's optimiser (Lemma 1 of the supplement; `--beta1`, default 0.9),
+  which replaces an earlier margin of 1.35 x* that had been calibrated on the runs.
 
 About 290 real-scale runs test these predictions: six backbones (ResNet-18 to ViT-B), four datasets (CIFAR-10/100,
 Tiny-ImageNet, ImageNet-100), AdamW and LAMB, batch scale-ups of 1× to 32×. **Every batch was pre-registered**:
@@ -26,7 +28,8 @@ predictions and pass rules were written into `notes/FINDINGS.md` before launch, 
 | Claim | Outcome |
 |---|---|
 | m–β condition, no fitted constants | 96% of 148 runs (98% with slow teachers, `1 - beta <= 0.03`) |
-| Checker, held out (batches 12–17) | confident verdicts 24/24 correct |
+| Required ratio for fast teachers, derived from the optimiser's momentum (no fitted constant) | 98% of 148 runs, all 16 fast-teacher runs; 26/28 held out |
+| Checker, held out (batches 12–17) | confident verdicts 25/26 correct (centring and Sinkhorn–Knopp runs) |
 | Batch scaling, CIFAR-10 32× | teacher-only rule kNN .301 / .301; coupled rule .834 / .836 |
 | Batch scaling, ViT-B ImageNet-100 16× | teacher-only rule collapses to 1 prototype (2/2 seeds); coupled rule healthy (2/2) |
 | Sinkhorn–Knopp temperature threshold | in (.07, .085] on two seeds; predicted ≈ .0775 |
