@@ -1,0 +1,8 @@
+x-blind label: 99 of 148 healthy; agrees with the relative label on 0.885
+  Eq. (1) x > x*         0.885
+  x > X                  0.905
+  DINO default m <= .9   0.392
+  x > 1                  0.770
+  threshold on m (LOO)   0.655
+  threshold on x (LOO)   0.845
+  threshold on x/x* (LOO) 0.885
