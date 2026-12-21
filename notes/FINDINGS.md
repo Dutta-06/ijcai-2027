@@ -2752,3 +2752,4 @@ Reading.
   gain 0.13 the critical x/x* is 1.09 (standard rule at 16x: 1.07, so just unstable); with b1 free (0.5, 0.083) it is 0.75. So the measured
   gain does not by itself predict the 16x collapse; the worst-case X (1.26) does, without a measured gain. The gains were measured in a
   healthy run at x/x* 1.67, whose state differs from a collapsing run's.
+- B41 ADDED to the paper (user: "Add B41 to paper", 2026-12-21 ~15:00 UTC): Section 4 now says the student is 11-53 times faster than a slow teacher just after warm-up but only 1.3 times faster than the 16x teacher, so fast teachers need Lemma 1; supplement paragraph "The student s gain at the start of training" (G4 miss included), record-table rows for B39 and B41 and their misses listed; run count 420. Paper main_v92, supplement_v39.
