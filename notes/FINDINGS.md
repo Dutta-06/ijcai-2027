@@ -2705,3 +2705,4 @@ Reading.
   constraint is the temperature condition and the step count, not the centring loop, and the paper's emulated 32x rows (base batch 64,
   2,400 steps) do not carry over to a real batch of 8,192 on CIFAR-10.
 - For the paper: Table 1's batch rows are emulated (stated in Setup). B38 should be reported, including the 32x failure.
+- B38 ADDED to the paper (user: "yes add B38 to both", 2026-12-21 ~07:00 UTC): main text Section 6.1 (two sentences: +35 points over the standard rule at a real 4,096 batch, 14 below the base batch; uniform at 8,192 with 600 steps, as Theorem 1 predicts from rho), supplement paragraph "Real large batches", record-table row and the L3 and L4 misses. "Keeps it healthy at no cost" in the Discussion changed to "prevents that collapse at no extra cost". Paper main_v88, supplement_v36.
