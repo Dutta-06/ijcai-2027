@@ -2727,3 +2727,28 @@ theory/kick_mom_fit.py adapted to pre = 60). Predictions, with direction and siz
 - G5 (larger than late): each ResNet-18 gain (both fits) is larger than the B39 value of the same run type.
 ViT-S: reported, not predicted (its late-training kick was uninformative).
 - Small fixes after r19 (user: "Apply small fixes", 2026-12-21 ~09:00 UTC): Table 1 caption now says the standard rule, no scaling and ours start from m = 0.9 (the fixed-m columns did not); Fig. 1 and Fig. 3 captions say which grey band is which (extra margin X in 1(c), the checker NEAR band just above X in Fig. 3). The bias-free-head point was already in Section 3 ("DINO itself normalises its prototypes and uses no bias ... we assume zero-mean features"), so no change. Paper main_v91. User: no more reviewer rounds.
+
+## B41 RESULTS (dino-b41, Kaggle 2xT4, ~08:45 to ~10:15 UTC Dec 21; 5/5 runs; log kaggle_b41_stdout.txt)
+Kick at step 468 (epoch 2.4, lr ~99% of peak). First-order gain g_s over the first 50 / 100 post-kick steps, as a multiple of 1-beta:
+  ResNet-18 beta .99 AdamW: 0.163 / 0.121 = 16.3 / 12.1 x (1-beta)       (B39 late: 0.020 / 0.016)
+  ResNet-18 beta .996 AdamW: 0.211 / 0.214 = 53 / 53 x                    (B39 late: 0.019 / 0.023)
+  ResNet-18 beta .996 LAMB: 0.044 / 0.049 = 11.0 / 12.3 x                 (B39 late: 0.015 / 0.014)
+  ResNet-18 beta .938 AdamW (16x teacher): 0.082 / 0.079 = 1.3 / 1.3 x
+  ViT-S beta .996: uninformative again (no response for ~60 steps, then a large one; first-order gains negative or ~0).
+Momentum-model fits (b1 .9 / b1 free): beta .99: kappa 0.74 (R2 .91) / b1 .80, kappa .41; beta .996: 1.28 (R2 .95) / b1 .88, 1.10, and the
+b1 .9 model fits far better than first order (RSS ratio 0.26); beta .938: 0.13 (R2 .62) / b1 .50, 0.083; LAMB: 0.046 / b1 .85.
+Scores (direction and size separately):
+- G1 (direction, gain > 1-beta in all four ResNet runs): HOLDS 4/4 (at beta .938 only 1.3x).
+- G2 (size, >= 10 (1-beta) in the three slow-teacher runs): HOLDS 3/3 in both windows (12-16x, 53x, 11-12x).
+- G3 (beta .938 above 1-beta but below 10 (1-beta)): HOLDS (1.3x).
+- G4 (b1 .9 gain of the AdamW ResNet runs in [0.13, 0.55]): FAILS, 1 of 3 (0.13 at beta .938 on the edge; 0.74 and 1.28 at the slow teachers).
+  The gain is not one number: it is much larger with a slow teacher than with the 16x teacher at the same x.
+- G5 (each gain larger than B39's late value, both fits): HOLDS 3/3 comparable runs (6-11x larger).
+Reading.
+- The fast-student assumption of Theorem 2 HOLDS at the start of training for slow teachers (11 to 53 times 1-beta), the regime where
+  Eq. (1) is used and scores 129/132. B39's small late values reflect the lr schedule (10% of peak).
+- With the 16x teacher the student is only 1.3 times faster, so Theorem 2's continuous-time necessity does not apply there (Delta = 1.42 at
+  g_s .08, x 2.5). This is exactly the case where the paper uses the worst case X instead of any measured gain. At the measured momentum-model
+  gain 0.13 the critical x/x* is 1.09 (standard rule at 16x: 1.07, so just unstable); with b1 free (0.5, 0.083) it is 0.75. So the measured
+  gain does not by itself predict the 16x collapse; the worst-case X (1.26) does, without a measured gain. The gains were measured in a
+  healthy run at x/x* 1.67, whose state differs from a collapsing run's.
