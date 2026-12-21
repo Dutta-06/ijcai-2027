@@ -2770,3 +2770,20 @@ Predictions (direction and size scored separately):
 - C2 (direction): at epochs 1-3, R in the beta .938 x 2.5 run exceeds R in the beta .996 run (the kick fit was 72% vs 93-96%).
 - C3 (direction): R rises from init to epoch 3 in every run, as the features spread and ||mu||^2 falls.
 - Reported, not predicted: R for MobileNetV3, Mixer and ViT-S, and for the collapsing x/x* 1.07 run.
+
+## B42 RESULTS (dino-b42, Kaggle 2xT4, 15:58 to ~16:50 UTC Dec 21; 6/6 runs, 24 checkpoints; log kaggle_b42_stdout.txt)
+R = ||neglected coupling|| / ||kept term|| for the response to a push of the centre (Rd: along the push), at init and after epochs 1, 2, 3:
+  ResNet-18 beta .996 x2.5:   R .0015 .011 .145 .023     Rd .000 .000 -.042 -.002
+  ResNet-18 beta .938 x2.5:   R .0015 .053 .101 .058     Rd .000 -.009 .003 .044
+  ResNet-18 beta .938 x1.61:  R .0015 .040 .025 .069     Rd .000 -.003 .010 .027   (the collapsing 16x standard-rule ratio)
+  MobileNetV3 PathMNIST:      R .026 .017 .179 .178      Rd .017 -.004 -.084 -.029
+  MLP-Mixer EuroSAT:          R .107 .058 .026 .020      Rd .040 .007 .028 .002
+  ViT-S ImageNet-100:         R .041 .018 .092 .086      Rd .006 -.005 .000 .007
+Over all 24 checkpoints: R at most 0.18 (median 0.04); along the push |Rd| at most 0.084.
+- C1 (size, R < 0.3 at every checkpoint of the slow-teacher ResNet run): HOLDS (max 0.145). It also holds in all six runs.
+- C2 (direction, R larger with the 16x teacher at epochs 1-3): FAILS, 2 of 3 (ep1 .053 vs .011, ep3 .058 vs .023; ep2 .101 vs .145).
+  The coupling is not systematically larger with the fast teacher, so it does not explain the weaker kick fit (72%) there.
+- C3 (direction, R rises from init to epoch 3 in every run): FAILS, 5 of 6 (MLP-Mixer falls from .107 to .020).
+Reading: in every backbone and data set tested, the neglected coupling is at most a fifth of the kept term in size and under a tenth
+along the pushed direction, in the first epochs where the analysis applies. This bounds the term reviewers asked about empirically
+(not analytically). The weaker kick fit with the 16x teacher has another cause, probably the student's low gain there (1.3x).
