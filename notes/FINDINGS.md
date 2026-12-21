@@ -2726,3 +2726,4 @@ theory/kick_mom_fit.py adapted to pre = 60). Predictions, with direction and siz
   fast-teacher crossings (B39 late-training value 0.039 scaled by 1/0.0955 = 0.41 is inside).
 - G5 (larger than late): each ResNet-18 gain (both fits) is larger than the B39 value of the same run type.
 ViT-S: reported, not predicted (its late-training kick was uninformative).
+- Small fixes after r19 (user: "Apply small fixes", 2026-12-21 ~09:00 UTC): Table 1 caption now says the standard rule, no scaling and ours start from m = 0.9 (the fixed-m columns did not); Fig. 1 and Fig. 3 captions say which grey band is which (extra margin X in 1(c), the checker NEAR band just above X in Fig. 3). The bias-free-head point was already in Section 3 ("DINO itself normalises its prototypes and uses no bias ... we assume zero-mean features"), so no change. Paper main_v91. User: no more reviewer rounds.
