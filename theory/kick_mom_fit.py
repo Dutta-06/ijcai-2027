@@ -44,16 +44,18 @@ if __name__ == "__main__":
                 mom = b1 * mom + (1 - b1) * (u[t] - R * (v[t] - c[t])); u[t + 1] = u[t] - kap * mom
                 v[t + 1] = beta * v[t] + (1 - beta) * u[t + 1]; c[t + 1] = m * c[t] + (1 - m) * v[t]
             report(f"true kappa {kap} b1 {b1} beta {beta}", u + noise * rng.standard_normal(n), v + 0.3 * noise * rng.standard_normal(n), c, 0.0)
-    elif mode == "b39":
+    elif mode in ("b39", "b41"):
+        PRE = 200 if mode == "b39" else 60
         for l in open(sys.argv[2]):
             if " KICKRAW " not in l: continue
             name = re.search(r"KICKRAW (\S+)", l).group(1); d = json.loads(l[l.index("{"):])
-            u, v, c = map(np.array, (d["u"], d["v"], d["c"])); pre = 200; delta = 0.4 * 0.04
+            u, v, c = map(np.array, (d["u"], d["v"], d["c"])); pre = PRE; delta = 0.4 * 0.04
             cu = np.concatenate([[c[0]], c[:-1]]); cu[pre] += delta      # c is logged after each step's update; the kick is added before step `pre`
             n = min(len(u), len(v), len(cu)); u, v, cu = u[:n], v[:n], cu[:n]
-            i_pre = float(R * (v[20:pre] - cu[20:pre]).mean())
-            sd = float(u[20:pre].std())
-            report(name, u[pre:], v[pre:], cu[pre:], i_pre, extra=f"| pre-kick sd(u) {sd:.5f}, expected DC step {-R * delta:+.4f}, u shift {u[pre + 100:pre + 200].mean() - u[20:pre].mean():+.4f}")
+            lo = 20 if pre > 40 else 5
+            i_pre = float(R * (v[lo:pre] - cu[lo:pre]).mean())
+            sd = float(u[lo:pre].std())
+            report(name, u[pre:], v[pre:], cu[pre:], i_pre, extra=f"| pre-kick sd(u) {sd:.5f}, expected DC step {-R * delta:+.4f}, u shift {u[pre + 100:pre + 200].mean() - u[lo:pre].mean():+.4f}")
     elif mode == "mini":
         for l in open(sys.argv[2]):
             rec = json.loads(l); cfg = rec["cfg"]
