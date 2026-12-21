@@ -2708,3 +2708,21 @@ Reading.
 - B38 ADDED to the paper (user: "yes add B38 to both", 2026-12-21 ~07:00 UTC): main text Section 6.1 (two sentences: +35 points over the standard rule at a real 4,096 batch, 14 below the base batch; uniform at 8,192 with 600 steps, as Theorem 1 predicts from rho), supplement paragraph "Real large batches", record-table row and the L3 and L4 misses. "Keeps it healthy at no cost" in the Discussion changed to "prevents that collapse at no extra cost". Paper main_v88, supplement_v36.
 - Reviewer r17 (main paper only, 2026-12-21 ~07:30 UTC): 6 weak accept leaning borderline, confidence 4. Fixes (user: "make all the fixes" plus the analyses that need no new runs): batches stated as real up to 8,192; X written X(beta, b1, r) with its one-dimensional search; the 8,192 failure explained through the features rho; rho named the excitation ratio in Fig. 1; Fig. 3 redrawn (X in colour, legend with x* and X); seed-noise caveat in 6.1. New analyses from existing logs: (a) x-blind label (per-setting Otsu split of log prototypes, analysis/xblind_label.py): Eq. 1 0.885, X 0.905, best no-training rule 0.845; (b) partial runs begin dominant (median top share 0.93 at epoch 1 vs 0.28 healthy; 38/60 runs below x* reach top 0.9 within 5 epochs vs 14/88 above); (c) seed spread of Table 1 (ours 0.2-3.5 points, standard up to 11). Main text 6.1/6.2 and supplement Appendix E updated; Discussion condensed to keep 7 pages. Paper main_v89, supplement_v37.
 - Reviewer r18 (main paper only, 2026-12-21 ~08:30 UTC): 5 borderline, confidence 4 (r16 and r17 gave 6 on nearly the same text). Fixes (user: "make all the fixes"): base-batch accuracies in the Table 1 caption (81.8 CIFAR-10, 8.6 ViT-B, 4.8 IN-1k; other rows have none); "38 of the 60 runs below x*" reworded; introduction qualifies the 16x collapse ("on most backbones, sometimes only for a few epochs"); supplement notes the finite-sample bias of rho (simulated: <0.02 for rho >= 0.8, 0.03-0.07 at 0.5, 0.2-0.3 at independence); Fig. 3 y-label unclipped; internal-file comments stripped from the .tex sources; Scope states the base batches (64, 256) are below DINO s 1,024. Results roadmap sentence and a few phrases trimmed for 7 pages. Paper main_v90, supplement_v38.
+
+## B41: student gain at the START of training (Kaggle 2xT4). REGISTERED 2026-12-21 ~08:55 UTC, before launch (user: "launch the gain measurement now").
+Script kaggle_dino_b41.py (md5 b33fc464), built from kaggle_dino_b39.py with three changes: the centre kick comes at epoch 2.4 (step 468 on
+CIFAR-10, 60 steps after the 2-epoch lr warm-up ends, so at the peak learning rate) with 60 pre-kick steps and 300 after; the kick step is
+rounded to an integer; runs stop after 4 epochs (stop_ep) while the lr schedule is that of a 20-epoch (ResNet) or 30-epoch (ViT-S) run, so the
+lr at the kick is ~99% of the peak. Runs (x = 2.5, tau_t .04): ResNet-18 CIFAR-10 AdamW at beta .99, .996 and .938 (= .996^16), LAMB at .996;
+ViT-S/12 ImageNet-100 AdamW at .996. Budget 1.3 h (4.2 GPU-hours of quota left this week).
+Analysis as B39 (first-order fit of du on r(v-c) - u over the first 50 and 100 post-kick steps; momentum-model fit with b1 = .9 and free,
+theory/kick_mom_fit.py adapted to pre = 60). Predictions, with direction and size scored separately (user, 2026-12-21):
+- G1 (direction): the first-order gain exceeds 1-beta in all four ResNet-18 runs.
+- G2 (size, fast-student regime): the first-order gain is at least 10 (1-beta) in the three slow-teacher runs (beta .99 and .996 with AdamW,
+  .996 with LAMB).
+- G3 (fast teacher): at beta .938 the gain is above 1-beta but below 10 (1-beta) = 0.62, i.e. the 16x teacher is NOT in the fast-student
+  regime, which is why the discrete, momentum-corrected ratio X matters there.
+- G4 (momentum model): the b1 = .9 gain of the AdamW ResNet-18 runs lies in [0.13, 0.55], a factor two around the 0.27 that reproduces the
+  fast-teacher crossings (B39 late-training value 0.039 scaled by 1/0.0955 = 0.41 is inside).
+- G5 (larger than late): each ResNet-18 gain (both fits) is larger than the B39 value of the same run type.
+ViT-S: reported, not predicted (its late-training kick was uninformative).
