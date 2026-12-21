@@ -2674,3 +2674,34 @@ Paper main_v85 and supplement_v33 now use the required ratio X of Lemma 1 (Appen
 - B39 S1 wording (user, 2026-12-20 ~19:00 UTC): the student is faster than the teacher in all three ResNet-18 runs (1.6 to 5.7 times), so S1 held in direction and failed only in size (pass mark ten times). The supplement now says so. Future pre-registrations state a direction test and a size test separately, each scored on its own.
 - Reviewer r15 (main paper only, 2026-12-20 ~19:10 UTC): 5 borderline, confidence 4, clarity 8. Fixes applied (user: "make all the fixes"): Lemma 1 stated in the main text; gains framed against the alternatives (abstract and Section 6.1); absolute cut-off scores added (Eq. 1 0.87, X 0.89); appendix pointer and numbers for the 24x run (standard rule diverged at epoch 5, 28.3%; ours 942 prototypes, 84.3%); "healthy" defined at first use. Paper main_v86 (7 pages, abstract 200 words), supplement_v35.
 - Reviewer r16 (main paper only, ~19:30 UTC): 6 weak accept, confidence 4, clarity 7. Wording fixes applied (user: "yes fix them"): abstract gives 96% for Eq. (1) and 2.1 points; Lemma 1 now states R in closed form; X values labelled exact and the broken approximate formula replaced by its orders (1-beta from discrete updates, (1-beta)^2/(1-b1)^2 from momentum); Table 1 bolds the 0-of-10 tie of fixed .5; partial collapse defined consistently; four short trims to keep 7 pages. Paper main_v87.
+
+## B38 RESULTS (dino-b38, Kaggle 2xT4, complete by 01:50 UTC Dec 21; 11/11 runs; log kaggle_b38_stdout.txt)
+ResNet-18 / CIFAR-10, DINO recipe, REAL batches 256 (1x), 4,096 (16x), 8,192 (32x), lr x sqrt(batch/256). kNN (linear), final prototypes:
+  1x reference: .814 (.852), 1,029 prototypes. Healthy cut-off 0.4 x 1,029 = 411.6.
+  16x standard: s0 collapsed from epoch 1 (1 prototype, top 1.0) and diverged at epoch 16, .313; s1 collapsed, never recovered (25, near uniform), .316.
+  16x ours: s0 .671 (.735), 273 prototypes; s1 .661 (.731), 137. Max top share in epochs 1-3: .41 and .48.
+  16x standard at base lr: collapsed at epoch 1 (top 1.0), recovered slowly to 155 prototypes, .544 (.653).
+  32x standard: both seeds collapsed from epoch 1 and diverged at epoch 13, .253 and .364 (measured at divergence).
+  32x ours: s0 .330, s1 .338. Both stay at the uniform state for the whole run (Hind 1.00 from epoch 5 to 100, 15 and 10 prototypes;
+       s0 touched top .90 at epoch 2). rho_end of the head .52 and .51, so tau_t = .07 after warm-up is above rho tau_s: Theorem 1 says
+       the run cannot leave the uniform state, and it does not.
+  32x standard at base lr: collapsed at epoch 1, ended near uniform (36 prototypes), .347 (.425), no divergence.
+Scores:
+- L1 (32x standard collapses at the start and does not end healthy, or diverges, both seeds): HOLDS (both diverged at epoch 13).
+- L2 (16x standard collapses at the start, both seeds): HOLDS (top 1.0 in epoch 1). Final states: one diverged, one stuck near uniform.
+- L3 (ours never reaches top >= .9 and ends healthy, all four runs): FAILS. Direction: ours avoids the standard rule's dominant collapse
+  at 16x (top <= .48) and in one 32x seed (top <= .81). Size: no run ends healthy against the 1x reference (273 and 137 at 16x, 15 and
+  10 at 32x, cut-off 412), and the 32x runs end in UNIFORM collapse.
+- L4 (ours >= standard kNN at each k and seed): 3 of 4. 16x: .671 vs .313 and .661 vs .316 (+36, +35). 32x: .330 vs .253 (+8) and
+  .338 vs .364 (-3; that standard run diverged at epoch 13 and was evaluated there).
+- L5 (standard at base lr still collapses at the start at both k): HOLDS (top 1.0 in epoch 1 at 16x and 32x). Consistent with the
+  derived margin, which predicts collapse at 16x for every student gain in [0.13, 18]; the base lr divides the gain by 4.
+Reading.
+- 16x with a real batch of 4,096 confirms the paper's main claim in direction and in size against the standard rule (+35 points kNN, two
+  seeds), and the standard rule fails at both learning rates. But ours does not reach the base-batch reference (.66-.67 vs .81).
+- 32x with a real batch of 8,192 on 50,000 images gives only 6 optimiser steps per epoch, 600 in total (19,500 at batch 256). Our rule
+  avoids dominant collapse but never leaves the uniform state; the measured rho says the warmed-up teacher temperature is then above
+  Theorem 1's threshold. No method trained well at 8,192 (we did not run SK or fixed centres there). So at this batch the binding
+  constraint is the temperature condition and the step count, not the centring loop, and the paper's emulated 32x rows (base batch 64,
+  2,400 steps) do not carry over to a real batch of 8,192 on CIFAR-10.
+- For the paper: Table 1's batch rows are emulated (stated in Setup). B38 should be reported, including the 32x failure.
