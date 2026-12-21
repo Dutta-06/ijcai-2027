@@ -2787,3 +2787,4 @@ Over all 24 checkpoints: R at most 0.18 (median 0.04); along the push |Rd| at mo
 Reading: in every backbone and data set tested, the neglected coupling is at most a fifth of the kept term in size and under a tenth
 along the pushed direction, in the first epochs where the analysis applies. This bounds the term reviewers asked about empirically
 (not analytically). The weaker kick fit with the 16x teacher has another cause, probably the student's low gain there (1.3x).
+- B42 ADDED to the paper (user: "Add B42 to paper", 2026-12-21 ~17:05 UTC): Section 3 now says the coupling, measured early in training on six backbones and datasets, stays below a fifth of the kept term and below a tenth along a push of the centre; Appendix A adds the measurement, Table (coupling ratios) and the failed direction predictions; record-table row B42 and the misses listed; run count 426. Paper main_v95, supplement_v41.
