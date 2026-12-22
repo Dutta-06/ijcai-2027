@@ -1,0 +1,135 @@
+[      0s] python 3.12.16 cpus 224 
+[      0s] $ free -g | head -2 
+               total        used        free      shared  buff/cache   available
+Mem:             377           5         367           0           6         372
+
+[      0s] $ df -h /kaggle/working /kaggle/tmp 2>/dev/null | tail -2 
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  328K   20G   1% /kaggle/working
+
+[      0s] $ ls /dev | grep -i -E 'accel|vfio' | head -12 
+vfio
+
+[      5s] $ /usr/local/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|torchvision|jax|jaxlib|libtpu|libtpu-nightly|torch.xla|torch.tpu|numpy|pandas|pyarrow|pillow) ' 
+jax                          0.11.0
+jaxlib                       0.11.0
+libtpu                       0.0.17
+numpy                        2.5.5
+pandas                       3.1.1
+pillow                       13.0.0
+pyarrow                      26.0.1
+torch                        2.8.0+cpu
+torch_xla                    2.8.0
+torchvision                  0.23.0+cpu
+
+[      5s] data dir candidate /kaggle/tmp/data free GB 2653.4
+[      5s] DATA /kaggle/tmp/data
+[      8s] pip uv rc 0 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[      8s] uv venv rc 0  Using CPython 3.12.16 interpreter at: /usr/local/bin/python
+Creating virtual environment with seed packages at: /kaggle/tmp/venv
+ + pip==26.3.1
+
+[     26s] install rc 0 
+
+Using Python 3.12.16 environment at: /kaggle/tmp/venv
+Resolved 27 packages in 531ms
+Downloading sympy (6.0MiB)
+Downloading torch (199.8MiB)
+Downloading grpcio (7.0MiB)
+Downloading pillow (6.8MiB)
+Downloading numpy (15.0MiB)
+Downloading networkx (2.0MiB)
+Downloading libtpu (134.3MiB)
+Downloading tensorboard-data-server (6.3MiB)
+Downloading torch-tpu (94.1MiB)
+Downloading tensorboard (5.3MiB)
+ Downloaded networkx
+ Downloaded tensorboard
+ Downloaded tensorboard-data-server
+ Downloaded grpcio
+ Downloaded pillow
+ Downloaded sympy
+ Downloaded numpy
+ Downloaded libtpu
+ Downloaded torch-tpu
+ Downloaded torch
+Prepared 27 packages in 12.35s
+Installed 27 packages in 4.70s
+ + absl-py==2.5.1
+ + filelock==4.7.0
+ + frozendict==2.5.1
+ + fsspec==2026.9.0
+ + grpcio==1.86.1
+ + immutabledict==4.3.1
+ + jinja2==3.1.6
+ + libtpu==0.0.54
+ + markdown==3.11.4
+ + markupsafe==3.0.4
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.5.5
+ + packaging==26.4
+ + pillow==13.0.0
+ + portpicker==1.6.0
+ + protobuf==7.37.1
+ + psutil==7.2.2
+ + pyzmq==27.3.0
+ + setuptools==84.2.1
+ + sympy==1.14.0
+ + tensorboard==2.22.0
+ + tensorboard-data-server==0.7.2
+ + torch==2.15.0+cpu
+ + torch-tpu==0.3.0
+ + typing-extensions==4.16.0
+ + werkzeug==3.1.9
+
+[     41s] check rc 0 {"torch": "2.15.0+cpu", "acc": "tpu", "n": 8}
+ /kaggle/tmp/venv/lib/python3.12/site-packages/libtpu/__init__.py:61: UserWarning: Tip: For better libtpu host performance, consider installing google-perftools and preloading libtcmalloc via LD_PRELOAD.
+  _suggest_tcmalloc_preload()
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+
+[     41s] venv packages:
+libtpu                  0.0.54
+numpy                   2.5.5
+torch                   2.15.0+cpu
+torch-tpu               0.3.0
+
+[     41s] BACKEND tpu PY /kaggle/tmp/venv/bin/python {'torch': '2.15.0+cpu', 'acc': 'tpu', 'n': 8}
+[     61s] PROBE {"torch": "2.15.0+cpu", "python": "3.12.16", "n": 8, "props": {"name": "TPU v5e", "version": "TpuVersion.V5E", "hbm_bytes_per_chip": "17179869184", "devices_per_chip": "1", "topology": "<bound method _TpuDeviceProperties.topology of _TpuDeviceProperties(name='TPU v5e', version=<TpuVersion.V5E: 'TPU v5e'>, devices_per_chip=1, hbm_bytes_per_chip=17179869184, hbm_bytes_per_device=17179869184, bf16_flops_per_chip=197000000000000, bf16_flops_per_device=197000000000000, sparse_cores_per_device=0, sparse_core_simd_width=None)>", "bf16_flops_per_chip": "197000000000000"}, "torch_tpu": "?", "tflops_medium": ["ok", 4.532, 68.95], "tflops_high": ["ok", 3.223, 48.42], "tflops_highest": ["ok", 3.378, 24.69], "relerr_medium": ["ok", 0.072, 0.0022536264072516334], "relerr_high": ["ok", 0.106, 1.5807500946175898e-05], "relerr_highest": ["ok", 0.185, 1.0006694416298113e-07], "relerr_ctx_highest_under_medium": ["ERR", 0.003, "ValueError(\"expected to be one of 'PrecisionConfig.DEFAULT', 'PrecisionConfig.HIGH', or 'PrecisionConfig.HIGHEST', got 'highest'\")"], "uint8_h2d_float": ["ok", 0.041, 381.38037109375], "rand_default_gen": ["ok", 0.039, 2.352620840072632], "rand_custom_gen": ["ok", 0.035, 2.9614524841308594], "grid_sample": ["ok", 0.148, 171.5647735595703], "foreach_mul_tensor": ["ok", 0.066, 6.0], "foreach_div_tensor": ["ok", 0.031, 1.5], "foreach_lerp": ["ok", 0.034, 1.5], "pow_scalar_tensor": ["ok", 0.029, 0.7290008664131165], "int32_onehot": ["ok", 0.065, 1.0], "mha_fwd_bwd": ["ok", 0.109, 330.0239562988281], "mha_eval_fastpath": ["ok", 0.057, 8.927209854125977], "float64": ["ok", 1.015, -2.015242313838577], "bincount": ["ok", 0.087, 2], "unique": ["ok", 0.081, 2], "logsumexp": ["ok", 0.067, 9.270721435546875], "clip_grad_norm": ["ok", 0.076, 18.364044189453125], "autocast_bf16_matmul_dtype": ["ok", 0.054, "torch.bfloat16"], "compile_fwd_bwd": ["ok", 0.915, 0.0]}
+[     66s] torch.tpu.distributed env rc 0 TORCH_TPU_TOPOLOGY="2,4,1"
+TORCH_TPU_SLICEBUILDER_ADDRESSES="localhost:36027,localhost:33213,localhost:33817,localhost:39983,localhost:39033,localhost:40749,localhost:39725,localhost:36593"
+TORCH_TPU_XPROF_SESSION_ID="1797867942212879799"
+WORLD_SIZE=8
+NODE_RANK="0"
+  subject to change without notice.
+  torch.tpu.get_device_properties().topology(nproc_per_node),
+[W1221 15:45:42.187467930 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_TOPOLOGY environment variable is an experimental feature and may change or be removed without notice. (function operator())
+[W1221 15:45:42.187485730 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_SLICEBUILDER_ADDRESSES environment variable is an experimental feature and may change or be removed without notice. (function operator())
+[W1221 15:45:42.187491410 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_XPROF_SESSION_ID environment variable is an experimental feature and may change or be removed without notice. (function operator())
+
+[     83s] PIN TEST {"recipe": "visible_devices", "dist_init": false, "n": 2, "rc": [0, 0], "ok": 2, "tflops": [70.49, 70.31], "single": 68.95, "distinct": true}
+[    105s] PIN TEST {"recipe": "visible_devices", "dist_init": false, "n": 8, "rc": [0, 0, 0, 0, 0, 0, 0, 0], "ok": 8, "tflops": [70.59, 70.57, 70.58, 70.73, 70.91, 70.78, 70.62, 70.7], "single": 68.95, "distinct": true}
+[    105s] PIN CHOSEN ('visible_devices', False)
+[    125s] prep progress: listed 1281167 train images in 72s
+[    425s] prep progress: listed 1281167 train images in 72s
+[    725s] prep progress: val: 48000/50000 in 465s (0 bad)
+[   1025s] prep progress: val: 48000/50000 in 465s (0 bad)
+[   1325s] prep progress: val: 48000/50000 in 465s (0 bad)
+[   1625s] prep progress: val: 48000/50000 in 465s (0 bad)
+[   1925s] prep progress: train: 64500/1281167 in 1275s (0 bad)
+[   2225s] prep progress: train: 64500/1281167 in 1275s (0 bad)
+[   2525s] prep progress: train: 64500/1281167 in 1275s (0 bad)
+[   2825s] prep progress: train: 64500/1281167 in 1275s (0 bad)
+[   3125s] prep progress: train: 192500/1281167 in 2495s (0 bad)
+[   3425s] prep progress: train: 192500/1281167 in 2495s (0 bad)
+[   3725s] prep progress: train: 192500/1281167 in 2495s (0 bad)
+[   4025s] prep progress: train: 320500/1281167 in 3478s (0 bad)
+[   4325s] prep progress: train: 320500/1281167 in 3478s (0 bad)
+[   4625s] prep progress: train: 384500/1281167 in 3920s (0 bad)
+[   4925s] prep progress: train: 641000/1281167 in 4328s (0 bad)
