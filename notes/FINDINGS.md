@@ -2796,3 +2796,17 @@ along the pushed direction, in the first epochs where the analysis applies. This
 - 2026-12-22 18:08 UTC: dino-in1k-b35c reports CANCEL_ACKNOWLEDGED. Its log (kaggle_b35c_stdout.txt): started about 15:49 UTC, TorchTPU check passed (8 devices), ImageNet-1k fully prepared in 5,355 s with 0 bad images, the eight pinned runs launched at 5,365 s, then the log ends. No error or traceback. Not cancelled from this session. Both b35b (log ends ~4,925 s, still preparing data) and b35c (ends ~5,365 s, runs just launched) were cancelled about 80-90 min after starting; cause not recorded.
 - B35 RELAUNCHED again (user: "relaunch the tpu job", 2026-12-22 ~18:15 UTC) as dino-in1k-b35d, identical script (md5 3972422c) and predictions.
 - 2026-12-23 18:14 UTC: dino-in1k-b35d is RUNNING on the TPU v5e-8 (left the queue between 16:22 and 18:14 UTC, about 22-24 h after the relaunch). Budget 8.5 h. b35b and b35c were both cancelled about 80-90 min after starting, so this run is checked every 45 min.
+- 2026-12-23 19:46 UTC: dino-in1k-b35d reports CANCEL_ACKNOWLEDGED (third in a row). Its log (kaggle_b35d_stdout.txt): started about
+  18:12:45 UTC, TorchTPU check passed at 44 s (8 devices), pin test done at 108 s, then ImageNet-1k preparation; last line at 4,928 s
+  (833,000 of 1,281,167 train images, 0 bad), about 19:35 UTC. No error or traceback. Not cancelled from this session.
+  PATTERN over every Kaggle TPU session of this project that ran past an hour (B18d, b35b, b35c, b35d): all four were cancelled
+  80-100 min after starting, with no error, while the TPUs sat unused during ImageNet-1k preparation on the CPUs. Last log line:
+  b35b 4,925 s, b35d 4,928 s, b35c 5,365 s. b35c started 545 s late (its check passed at 589 s instead of 41-44 s) and lived 440 s
+  longer, so the cut is NOT a fixed time from session start. Measured from the last TPU use (end of the pin test: 105 s, 108 s, 665 s)
+  the cut falls 4,820-5,120 s later in b35b and b35d and more than 4,700 s later in b35c (which died just after launching its workers,
+  before any of them reached a training step). INFERENCE, not confirmed by any Kaggle message: Kaggle cancels a TPU session whose
+  accelerator has been idle for about 80-85 min. No Kaggle TPU session here has ever reached a training step on ImageNet-1k.
+  Candidate fixes (not applied, need the user's go-ahead): (B) prepare ImageNet-1k once in a CPU-only Kaggle session (no queue, no
+  accelerator quota; arrays are 16.3 GB, under the 20 GB output limit) and attach its output to the TPU session, so training starts
+  within minutes; (A) a keep-alive that runs small matmuls on all 8 chips until the workers launch. B also returns ~90 min of the
+  8.5 h budget to training.
