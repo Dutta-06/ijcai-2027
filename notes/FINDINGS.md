@@ -2810,3 +2810,21 @@ along the pushed direction, in the first epochs where the analysis applies. This
   accelerator quota; arrays are 16.3 GB, under the 20 GB output limit) and attach its output to the TPU session, so training starts
   within minutes; (A) a keep-alive that runs small matmuls on all 8 chips until the workers launch. B also returns ~90 min of the
   8.5 h budget to training.
+- B35e REGISTERED 2026-12-23 ~19:55 UTC (user: "Relaunch with fix"). Same eight runs and the same predictions as B35; worker, pin
+  test, probe and configs byte-identical to kaggle_in1k_b35.py (checked). Launcher changes only, in kaggle_in1k_b35e.py:
+  (1) prep.py first looks under /kaggle/input for in1k_{train,test}_{x,y}.npy with the full shapes and copies them to the local data
+  directory (test_y last, as the completion marker); if none is attached or the copy fails it prepares the data itself as before;
+  (2) if the data is still not ready 10 min after the pin test, keep.py (pin.py's device code and matmul loop, 0.5 s on / 0.5 s off)
+  runs on every chip and is stopped through a stop file before the workers launch.
+  The arrays come from a new CPU-only kernel, dino-in1k-prep64 (kaggle_in1k_prep64.py): the very same PREP_SRC (64 px, short side
+  resized, centre crop, shuffled with seed 0), NPROC 32, output in /kaggle/working (16.4 GB) plus in1k_meta.json. No accelerator
+  quota, no TPU queue. Local CPU rehearsal with fake data: prep kernel passed; launcher rehearsal result below.
+  What this tests besides B35 itself: the inference that Kaggle cancels TPU sessions after ~80-85 min of idle accelerator. If B35e
+  is again cancelled 80-90 min in although its TPUs are training by then, the inference is wrong.
+  Local CPU rehearsals of kaggle_in1k_b35e.py (LOCAL_TEST, fake data, 2 workers): (a) attached arrays found, checked and copied, runs
+  launched; (b) with the copy delayed 170 s and KEEP_AFTER_S 5: keep-alive started on both workers 5 s after the pin test, stopped
+  with rc 0 through the stop file, then the workers launched and started. The TPU device path of keep.py is pin.py's and cannot be
+  rehearsed here.
+- 2026-12-23 19:57 UTC: dino-in1k-prep64 LAUNCHED (CPU-only kernel 154458053, kaggle_in1k_prep64.py as pushed), RUNNING by 20:00.
+  kaggle_in1k_b35e.py (final md5 below) is launched on the TPU only after this kernel completes and its output is verified.
+  md5: kaggle_in1k_b35e.py b286a836; kaggle_in1k_prep64.py fd0b4497 (the version pushed to Kaggle).
