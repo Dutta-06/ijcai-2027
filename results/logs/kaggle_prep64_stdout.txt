@@ -1,0 +1,54 @@
+cpus 4                total        used        free      shared  buff/cache   available
+Mem:              31           0          26           0           4          30
+/dev/loop2       20G  128K   20G   1% /kaggle/working
+competitions
+
+root /kaggle/input/competitions/imagenet-object-localization-challenge cpus 4
+listed 1281167 train images in 60s
+val: 2500/50000 in 22s (0 bad)
+val: 5000/50000 in 22s (0 bad)
+val: 8000/50000 in 22s (0 bad)
+val: 10000/50000 in 22s (0 bad)
+val: 12500/50000 in 22s (0 bad)
+val: 15000/50000 in 22s (0 bad)
+val: 17500/50000 in 42s (0 bad)
+val: 20000/50000 in 42s (0 bad)
+val: 22500/50000 in 42s (0 bad)
+val: 25000/50000 in 42s (0 bad)
+val: 27500/50000 in 42s (0 bad)
+val: 30000/50000 in 42s (0 bad)
+val: 32500/50000 in 62s (0 bad)
+val: 35500/50000 in 62s (0 bad)
+val: 38000/50000 in 62s (0 bad)
+val: 40500/50000 in 62s (0 bad)
+val: 43000/50000 in 62s (0 bad)
+val: 45500/50000 in 62s (0 bad)
+val: 48000/50000 in 62s (0 bad)
+train: 64500/1281167 in 91s (0 bad)
+train: 128500/1281167 in 163s (0 bad)
+train: 192500/1281167 in 235s (0 bad)
+train: 256500/1281167 in 311s (0 bad)
+train: 320500/1281167 in 388s (0 bad)
+train: 384500/1281167 in 461s (0 bad)
+train: 448500/1281167 in 535s (0 bad)
+train: 512500/1281167 in 609s (0 bad)
+train: 577000/1281167 in 686s (0 bad)
+train: 641000/1281167 in 757s (0 bad)
+train: 705000/1281167 in 829s (0 bad)
+train: 769000/1281167 in 901s (0 bad)
+train: 833000/1281167 in 985s (0 bad)
+train: 897000/1281167 in 1058s (0 bad)
+train: 961000/1281167 in 1132s (0 bad)
+train: 1025000/1281167 in 1207s (0 bad)
+train: 1089000/1281167 in 1280s (0 bad)
+train: 1153500/1281167 in 1353s (0 bad)
+train: 1217500/1281167 in 1426s (0 bad)
+ImageNet-1k prepared: train (1281167, 3, 64, 64), val (50000, 3, 64, 64); bad 0/0; 1622s
+prep rc 0 1623s
+META {"rc": 0, "seconds": 1624, "in1k_train_x.npy": {"shape": [1281167, 3, 64, 64], "dtype": "uint8", "bytes": 15742980224, "mean_first_2000": 114.0986300048828, "mean_last_2000": 113.78635831705729}, "in1k_test_x.npy": {"shape": [50000, 3, 64, 64], "dtype": "uint8", "bytes": 614400128, "mean_first_2000": 114.0011982014974, "mean_last_2000": 112.57465344238281}, "in1k_train_y.npy": {"shape": [1281167], "dtype": "int64", "bytes": 10249464, "bincount_min_max": [732, 1300]}, "in1k_test_y.npy": {"shape": [50000], "dtype": "int64", "bytes": 400128, "bincount_min_max": [50, 50]}}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 296173 bytes to __results__.html

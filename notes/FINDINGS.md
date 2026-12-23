@@ -2828,3 +2828,8 @@ along the pushed direction, in the first epochs where the analysis applies. This
 - 2026-12-23 19:57 UTC: dino-in1k-prep64 LAUNCHED (CPU-only kernel 154458053, kaggle_in1k_prep64.py as pushed), RUNNING by 20:00.
   kaggle_in1k_b35e.py (final md5 below) is launched on the TPU only after this kernel completes and its output is verified.
   md5: kaggle_in1k_b35e.py b286a836; kaggle_in1k_prep64.py fd0b4497 (the version pushed to Kaggle).
+- 2026-12-23 21:20 UTC: dino-in1k-prep64 COMPLETE (log kaggle_prep64_stdout.txt). 4 CPUs, 32 processes: train (1281167, 3, 64, 64),
+  val (50000, 3, 64, 64), bad 0/0, 1,622 s (the same code took 4,700-5,400 s on the 224-CPU TPU machine). Output: in1k_train_x.npy
+  15.74 GB, in1k_test_x.npy 0.61 GB, labels (train per-class counts 732-1300, val 50 each), in1k_meta.json with rc 0.
+- 2026-12-23 21:21 UTC: B35e LAUNCHED as dino-in1k-b35e (kernel 154471051, kaggle_in1k_b35e.py md5 b286a836, TPU v5e-8), with
+  dino-in1k-prep64 attached (kernel_data_sources confirmed from the notebook's metadata). Queued.
