@@ -2833,3 +2833,4 @@ along the pushed direction, in the first epochs where the analysis applies. This
   15.74 GB, in1k_test_x.npy 0.61 GB, labels (train per-class counts 732-1300, val 50 each), in1k_meta.json with rc 0.
 - 2026-12-23 21:21 UTC: B35e LAUNCHED as dino-in1k-b35e (kernel 154471051, kaggle_in1k_b35e.py md5 b286a836, TPU v5e-8), with
   dino-in1k-prep64 attached (kernel_data_sources confirmed from the notebook's metadata). Queued.
+- 2026-12-25 05:38 UTC: dino-in1k-b35e is RUNNING on the TPU v5e-8 (left the queue between 03:37 and 05:38 UTC, 30-32 h after launch). Budget 8.5 h, so it ends by about 14:10 UTC at the latest. Checked every 45 min; the test of the idle-TPU inference is whether it is still running 90 min after its start.
