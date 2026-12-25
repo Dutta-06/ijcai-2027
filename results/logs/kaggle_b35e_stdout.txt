@@ -1,0 +1,164 @@
+[      0s] python 3.12.16 cpus 224 
+[      0s] $ free -g | head -2 
+               total        used        free      shared  buff/cache   available
+Mem:             377           5         367           0           6         372
+
+[      0s] $ df -h /kaggle/working /kaggle/tmp 2>/dev/null | tail -2 
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  356K   20G   1% /kaggle/working
+
+[      0s] $ ls /dev | grep -i -E 'accel|vfio' | head -12 
+vfio
+
+[      6s] $ /usr/local/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|torchvision|jax|jaxlib|libtpu|libtpu-nightly|torch.xla|torch.tpu|numpy|pandas|pyarrow|pillow) ' 
+jax                          0.11.0
+jaxlib                       0.11.0
+libtpu                       0.0.17
+numpy                        2.5.5
+pandas                       3.1.1
+pillow                       13.0.0
+pyarrow                      26.0.1
+torch                        2.8.0+cpu
+torch_xla                    2.8.0
+torchvision                  0.23.0+cpu
+
+[      6s] data dir candidate /kaggle/tmp/data free GB 2653.4
+[      6s] DATA /kaggle/tmp/data
+[      8s] pip uv rc 0 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[      9s] uv venv rc 0  Using CPython 3.12.16 interpreter at: /usr/local/bin/python
+Creating virtual environment with seed packages at: /kaggle/tmp/venv
+ + pip==26.3.1
+
+[     28s] install rc 0 
+
+Using Python 3.12.16 environment at: /kaggle/tmp/venv
+Resolved 27 packages in 549ms
+Downloading torch (199.8MiB)
+Downloading networkx (2.0MiB)
+Downloading sympy (6.0MiB)
+Downloading numpy (15.0MiB)
+Downloading pillow (6.8MiB)
+Downloading grpcio (7.0MiB)
+Downloading torch-tpu (94.1MiB)
+Downloading libtpu (134.3MiB)
+Downloading tensorboard-data-server (6.3MiB)
+Downloading tensorboard (5.3MiB)
+ Downloaded networkx
+ Downloaded tensorboard-data-server
+ Downloaded tensorboard
+ Downloaded grpcio
+ Downloaded pillow
+ Downloaded sympy
+ Downloaded numpy
+ Downloaded torch
+ Downloaded torch-tpu
+ Downloaded libtpu
+Prepared 27 packages in 7.51s
+Installed 27 packages in 10.90s
+ + absl-py==2.5.1
+ + filelock==4.7.0
+ + frozendict==2.5.1
+ + fsspec==2026.9.0
+ + grpcio==1.86.1
+ + immutabledict==4.3.1
+ + jinja2==3.1.6
+ + libtpu==0.0.54
+ + markdown==3.11.5
+ + markupsafe==3.0.4
+ + mpmath==1.3.0
+ + networkx==3.7
+ + numpy==2.5.5
+ + packaging==26.4
+ + pillow==13.0.0
+ + portpicker==1.6.0
+ + protobuf==7.37.1
+ + psutil==7.2.2
+ + pyzmq==27.3.0
+ + setuptools==84.2.1
+ + sympy==1.14.0
+ + tensorboard==2.22.0
+ + tensorboard-data-server==0.7.2
+ + torch==2.15.0+cpu
+ + torch-tpu==0.3.0
+ + typing-extensions==4.16.0
+ + werkzeug==3.1.9
+
+[     43s] check rc 0 {"torch": "2.15.0+cpu", "acc": "tpu", "n": 8}
+ /kaggle/tmp/venv/lib/python3.12/site-packages/libtpu/__init__.py:61: UserWarning: Tip: For better libtpu host performance, consider installing google-perftools and preloading libtcmalloc via LD_PRELOAD.
+  _suggest_tcmalloc_preload()
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+/kaggle/tmp/venv/lib/python3.12/site-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+
+[     43s] venv packages:
+libtpu                  0.0.54
+numpy                   2.5.5
+torch                   2.15.0+cpu
+torch-tpu               0.3.0
+
+[     43s] BACKEND tpu PY /kaggle/tmp/venv/bin/python {'torch': '2.15.0+cpu', 'acc': 'tpu', 'n': 8}
+[     64s] PROBE {"torch": "2.15.0+cpu", "python": "3.12.16", "n": 8, "props": {"name": "TPU v5e", "version": "TpuVersion.V5E", "hbm_bytes_per_chip": "17179869184", "devices_per_chip": "1", "topology": "<bound method _TpuDeviceProperties.topology of _TpuDeviceProperties(name='TPU v5e', version=<TpuVersion.V5E: 'TPU v5e'>, devices_per_chip=1, hbm_bytes_per_chip=17179869184, hbm_bytes_per_device=17179869184, bf16_flops_per_chip=197000000000000, bf16_flops_per_device=197000000000000, sparse_cores_per_device=0, sparse_core_simd_width=None)>", "bf16_flops_per_chip": "197000000000000"}, "torch_tpu": "?", "tflops_medium": ["ok", 4.734, 68.48], "tflops_high": ["ok", 3.218, 48.49], "tflops_highest": ["ok", 3.386, 24.62], "relerr_medium": ["ok", 0.07, 0.0022536264072516334], "relerr_high": ["ok", 0.105, 1.5807500946175898e-05], "relerr_highest": ["ok", 0.179, 1.0006694416298113e-07], "relerr_ctx_highest_under_medium": ["ERR", 0.002, "ValueError(\"expected to be one of 'PrecisionConfig.DEFAULT', 'PrecisionConfig.HIGH', or 'PrecisionConfig.HIGHEST', got 'highest'\")"], "uint8_h2d_float": ["ok", 0.042, 383.3411560058594], "rand_default_gen": ["ok", 0.039, 1.597222924232483], "rand_custom_gen": ["ok", 0.033, 2.9614524841308594], "grid_sample": ["ok", 0.152, 184.8955078125], "foreach_mul_tensor": ["ok", 0.065, 6.0], "foreach_div_tensor": ["ok", 0.032, 1.5], "foreach_lerp": ["ok", 0.032, 1.5], "pow_scalar_tensor": ["ok", 0.028, 0.7290008664131165], "int32_onehot": ["ok", 0.063, 1.0], "mha_fwd_bwd": ["ok", 0.116, 460.5351867675781], "mha_eval_fastpath": ["ok", 0.057, 20.6968936920166], "float64": ["ok", 0.959, 1.2724543240837463], "bincount": ["ok", 0.092, 2], "unique": ["ok", 0.088, 2], "logsumexp": ["ok", 0.07, 7.713650703430176], "clip_grad_norm": ["ok", 0.081, 21.353273391723633], "autocast_bf16_matmul_dtype": ["ok", 0.054, "torch.bfloat16"], "compile_fwd_bwd": ["ok", 0.954, 0.0]}
+[     68s] torch.tpu.distributed env rc 0 TORCH_TPU_TOPOLOGY="2,4,1"
+TORCH_TPU_SLICEBUILDER_ADDRESSES="localhost:34469,localhost:38617,localhost:39583,localhost:38309,localhost:38493,localhost:34499,localhost:41887,localhost:42993"
+TORCH_TPU_XPROF_SESSION_ID="1798171139785421532"
+WORLD_SIZE=8
+NODE_RANK="0"
+  subject to change without notice.
+  torch.tpu.get_device_properties().topology(nproc_per_node),
+[W1225 03:58:59.545288327 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_TOPOLOGY environment variable is an experimental feature and may change or be removed without notice. (function operator())
+[W1225 03:58:59.545308387 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_SLICEBUILDER_ADDRESSES environment variable is an experimental feature and may change or be removed without notice. (function operator())
+[W1225 03:58:59.545313737 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_XPROF_SESSION_ID environment variable is an experimental feature and may change or be removed without notice. (function operator())
+
+[     85s] PIN TEST {"recipe": "visible_devices", "dist_init": false, "n": 2, "rc": [0, 0], "ok": 2, "tflops": [70.57, 70.59], "single": 68.48, "distinct": true}
+[    107s] PIN TEST {"recipe": "visible_devices", "dist_init": false, "n": 8, "rc": [0, 0, 0, 0, 0, 0, 0, 0], "ok": 8, "tflops": [69.57, 70.04, 70.13, 69.98, 70.07, 69.84, 69.93, 69.62], "single": 68.48, "distinct": true}
+[    107s] PIN CHOSEN ('visible_devices', False)
+[    127s] prep progress: -
+[    427s] prep progress: -
+[    707s] KEEPALIVE started on 8 process(es): data not ready 600 s after the pin test
+[    727s] prep progress: -
+[   1027s] prep progress: -
+[   1327s] prep progress: -
+[   1627s] prep progress: -
+[   1927s] prep progress: -
+[   2227s] prep progress: -
+[   2527s] prep progress: -
+[   2827s] prep progress: -
+[   3127s] prep progress: -
+[   3427s] prep progress: -
+[   3727s] prep progress: -
+[   4027s] prep progress: -
+[   4327s] prep progress: -
+[   4627s] prep progress: -
+[   4927s] prep progress: -
+[   5227s] prep progress: -
+[   5527s] prep progress: -
+[   5827s] prep progress: -
+[   6127s] prep progress: -
+[   6427s] prep progress: -
+[   6727s] prep progress: -
+[   7027s] prep progress: -
+[   7327s] prep progress: -
+[   7627s] prep progress: -
+[   7927s] prep progress: -
+[   8227s] prep progress: -
+[   8527s] prep progress: -
+[   8827s] prep progress: -
+[   9112s] KEEPALIVE stopped rc [0, 0, 0, 0, 0, 0, 0, 0] 
+keep_w0.log: KEEP alive 8111s it 2163470 | KEEP stop 2238230
+keep_w1.log: KEEP alive 8107s it 2163650 | KEEP stop 2239740
+keep_w2.log: KEEP alive 8106s it 2163380 | KEEP stop 2240290
+keep_w3.log: KEEP alive 8106s it 2163840 | KEEP stop 2240210
+keep_w4.log: KEEP alive 8106s it 2163750 | KEEP stop 2240650
+keep_w5.log: KEEP alive 8107s it 2163620 | KEEP stop 2239680
+keep_w6.log: KEEP alive 8106s it 2163610 | KEEP stop 2239660
+keep_w7.log: KEEP alive 8111s it 2163270 | KEEP stop 2238030
+[   9115s] prep TIMEOUT
+[   9115s] prep rc None 
+
+[   9115s] SESSION END ImageNet-1k preparation failed
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 478206 bytes to __results__.html

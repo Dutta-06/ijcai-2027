@@ -2834,3 +2834,24 @@ along the pushed direction, in the first epochs where the analysis applies. This
 - 2026-12-23 21:21 UTC: B35e LAUNCHED as dino-in1k-b35e (kernel 154471051, kaggle_in1k_b35e.py md5 b286a836, TPU v5e-8), with
   dino-in1k-prep64 attached (kernel_data_sources confirmed from the notebook's metadata). Queued.
 - 2026-12-25 05:38 UTC: dino-in1k-b35e is RUNNING on the TPU v5e-8 (left the queue between 03:37 and 05:38 UTC, 30-32 h after launch). Budget 8.5 h, so it ends by about 14:10 UTC at the latest. Checked every 45 min; the test of the idle-TPU inference is whether it is still running 90 min after its start.
+- 2026-12-25 06:33 UTC: dino-in1k-b35e COMPLETE with NO RESULTS (log kaggle_b35_stdout.txt, 9,115 s). Started about 03:58 UTC; TorchTPU
+  check passed (8 devices); pin chosen at 107 s. prep.log stayed EMPTY for the whole session ("prep progress: -" every 300 s), so
+  the attached arrays were never found or copied; the launcher's 2.5 h preparation limit fired ("prep TIMEOUT") and the session
+  ended itself with "ImageNet-1k preparation failed". No worker ran. B35's predictions are not scored.
+  CAUSE (mine): B35e's prep.py searched for the attached arrays with a RECURSIVE glob over /kaggle/input. That walks the whole
+  ImageNet competition tree (about 2 million entries; on the TPU machine even listing the train folders takes 298 s against 60 s on
+  the CPU kernel) and did not return in 2.5 h. Nothing is printed before the glob returns, which matches the empty prep.log. The
+  local rehearsal used a tiny directory and could not show this. Not verified by a stack trace.
+  WHAT THE RUN DID SHOW: the keep-alive started on all 8 chips 600 s after the pin test and ran 8,400 s (rc 0 on all 8, ~2.2M
+  matmuls each); the session lived 152 min and ended by itself. b35b, b35c and b35d, with idle TPUs, were each cancelled 80-90 min
+  in. This supports the idle-accelerator inference (one run, so not proof).
+- B35f REGISTERED 2026-12-25 ~06:50 UTC: kaggle_in1k_b35f.py = B35e with the search made shallow and non-recursive (the arrays'
+  file name at depths 0-4 under /kaggle/input), a printed search result, and a `find -maxdepth 4` of /kaggle/input in the launcher
+  log. Worker, configs, keep-alive and predictions unchanged. Before any TPU launch, the attached-data path is run on a CPU-only
+  kernel (dino-in1k-attachtest, kaggle_in1k_attachtest.py: same PREP_SRC, competition data and dino-in1k-prep64 attached).
+- 2026-12-25 06:40 UTC: dino-in1k-attachtest COMPLETE (CPU-only, log kaggle_attachtest_stdout.txt): the arrays are mounted at
+  /kaggle/input/notebooks/<user>/dino-in1k-prep64/; the shallow search found them in 0.0 s with the competition data attached;
+  16.4 GB copied to local disk in 94 s; shapes and the first-2,000-image means (114.0986 train, 114.0012 val) equal in1k_meta.json.
+- 2026-12-25 06:40 UTC: B35f LAUNCHED as dino-in1k-b35f (kernel 154837900, kaggle_in1k_b35f.py md5 b57fead7, TPU v5e-8) with
+  dino-in1k-prep64 attached (confirmed in the notebook's metadata). Queued. TPU quota: 8.5 of 20 h used this week (B35e took 2.5 h),
+  reset Dec 26 00:00 UTC. Relaunched under the user's "Relaunch with fix" of Dec 23, since B35e never exercised the fix.

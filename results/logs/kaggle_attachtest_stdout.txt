@@ -1,0 +1,54 @@
+4
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          26           0           4          30
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  140K   20G   1% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+/kaggle/input
+/kaggle/input/notebooks
+/kaggle/input/notebooks/<user>
+/kaggle/input/notebooks/<user>/dino-in1k-prep64
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/__output__.json
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/__results__.html
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/__script__.ipynb
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/__script__.py
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/custom.css
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/in1k_meta.json
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/in1k_test_x.npy
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/in1k_test_y.npy
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/in1k_train_x.npy
+/kaggle/input/notebooks/<user>/dino-in1k-prep64/in1k_train_y.npy
+/kaggle/input/competitions
+/kaggle/input/competitions/imagenet-object-localization-challenge
+/kaggle/input/competitions/imagenet-object-localization-challenge/LOC_synset_mapping.txt
+/kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC
+/kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Annotations
+/kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/ImageSets
+/kaggle/input/competitions/imagenet-object-localization-challenge/ILSVRC/Data
+/kaggle/input/competitions/imagenet-object-localization-challenge/LOC_train_solution.csv
+/kaggle/input/competitions/imagenet-object-localization-challenge/LOC_val_solution.csv
+/kaggle/input/competitions/imagenet-object-localization-challenge/LOC_sample_submission.csv
+
+copy dir /tmp/in1k_copy free GB 2683.8
+attached-data search under /kaggle/input -> ['/kaggle/input/notebooks/<user>/dino-in1k-prep64/in1k_test_y.npy'] in 0.0s
+attached data found /kaggle/input/notebooks/<user>/dino-in1k-prep64 ((1281167, 3, 64, 64), (50000, 3, 64, 64), (1281167,), (50000,))
+copy in1k_train_x.npy: 2.0/15.7 GB in 8s
+copy in1k_train_x.npy: 4.0/15.7 GB in 17s
+copy in1k_train_x.npy: 6.0/15.7 GB in 31s
+copy in1k_train_x.npy: 8.1/15.7 GB in 45s
+copy in1k_train_x.npy: 10.1/15.7 GB in 53s
+copy in1k_train_x.npy: 12.0/15.7 GB in 64s
+copy in1k_train_x.npy: 14.0/15.7 GB in 83s
+ImageNet-1k copied from attached data /kaggle/input/notebooks/<user>/dino-in1k-prep64: train (1281167, 3, 64, 64), val (50000, 3, 64, 64); 94s
+prep rc 0 97s
+COPIED in1k_train_x.npy (1281167, 3, 64, 64) uint8 15742980224 114.0986300048828
+COPIED in1k_test_x.npy (50000, 3, 64, 64) uint8 614400128 114.0011982014974
+COPIED in1k_train_y.npy (1281167,) int64 10249464 506.729
+COPIED in1k_test_y.npy (50000,) int64 400128 499.1215
+CHECK DONE 98s
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 294002 bytes to __results__.html
