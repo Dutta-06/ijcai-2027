@@ -2882,3 +2882,20 @@ Seed 1, kNN % (final prototypes, max top share in any epoch; label: top < .9, Hi
   two of the cells that beat ours by more than a point in seed 0 (+1.8, +2.5), so the two-seed verdict on T3 is not complete.
 - 2026-12-26 15:37 UTC: B40 LAUNCHED as a new version of the existing notebook dino-b40 (kernel 155118017, kaggle_dino_b40.py md5
   dd591aad; the first attempt at 07:29 had created the notebook without a run). Queued.
+## B37b RESULTS (dino-b37b, ~09:15 to ~16:45 UTC Dec 26; log kaggle_b37b_stdout.txt): 8 of 10 runs finished, 2 FAILED
+FAILED with the same CUDA out-of-memory error at the same two positions as in B37a (6th run on GPU 0: ConvNeXt fixed .8 s1; 2nd
+run on GPU 1: MaxViT no scaling s1), so the failure follows the position in the session, not the method. Rerun registered as B37r2
+(kaggle_dino_b37r2.py, md5 595ca610: these two configs, each alone and first on its GPU, budget 4 h), to launch when a slot is free.
+Seed 1, kNN % (final prototypes, max top share in any epoch, label; cut-offs 157, 130, 300, 378, 398):
+| family      | no scaling s1                 | fixed .8 s1              | ours s1 | no scaling 2-seed | fixed .8 2-seed | ours 2-seed |
+|-------------|-------------------------------|--------------------------|---------|-------------------|-----------------|-------------|
+| MobileNetV3 | 64.2 (34, .32, P: Hind .79)   | 76.6 (274, .58, H)       | 78.9    | 63.4              | 74.2            | 77.2        |
+| Mixer       | 76.4 (62, .42, U: Hind .85)   | 72.4 (140, .52, H)       | 84.6    | 75.8              | 78.8            | 83.1        |
+| ConvNeXt    | 39.7 (274, .15, U: Hind .85)  | FAILED (rerun B37r2)     | 50.3    | 39.5              | pending         | 50.2        |
+| Swin        | 4.1 (292, .17, U: Hind .83)   | 6.2 (937, .18, H)        | 6.2     | 4.1               | 6.2             | 6.3         |
+| MaxViT      | FAILED (rerun B37r2)          | 5.0 (479, .26, H)        | 7.3     | pending           | 4.85            | 6.1         |
+- T1 (fixed .8 never reaches top .9 and ends healthy): HELD for all 4 finished runs (largest top share .58).
+- T2 (reported, not predicted): no scaling is not healthy on all 4 finished families (3 near uniform, MobileNetV3 with 34 prototypes).
+- T3: HELD for all 8 finished runs against ours seed 1, and for all 8 finished cells on two-seed means. Mixer fixed .8, the best
+  cell of its row in seed 0 (85.2), scored 72.4 in seed 1: a 12.8-point spread between seeds, two-seed mean 78.8 against ours 83.1.
+- 2026-12-26 16:56 UTC: B37r LAUNCHED as dino-b37r (kernel 155238279, md5 3d983cbe). B40 still queued since 15:37.
