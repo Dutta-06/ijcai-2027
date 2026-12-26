@@ -2859,3 +2859,4 @@ along the pushed direction, in the first epochs where the analysis applies. This
   and B37b as dino-b37b (kernel 155117990, md5 475220a1), both as registered on Dec 20 (seed 1 of the B33 alternatives for the five
   further families; budget 9 h each; predictions T1-T3 of B33 unchanged). Kaggle refused B40 ("Maximum batch GPU session count of 2
   reached"); it is launched when one of the two finishes. GPU quota at launch: 0 of 45 h. The TPU job dino-in1k-b35f is still queued.
+- 2026-12-26 09:33 UTC: dino-b37a and dino-b37b are both RUNNING, side by side (each left the queue between 09:02 and 09:33 UTC, 1.5-2 h after submission; the queued TPU job did not hold a slot this time). Budget 9 h each, so both end by about 18:30 UTC.
