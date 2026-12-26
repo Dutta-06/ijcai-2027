@@ -2990,3 +2990,16 @@ x/x* 1.45. G1 and G2 did not both fail, so the registered fall-back (keep only t
   was evaluated then. Trims to hold 7 pages: first sentence of "Reading the results", "above it on some and below on others",
   "yet does best on the satellite images" (now known to rest on one seed: 85.2 then 72.4), and two shortened phrases in Prediction.
   7 pages, Conclusion ends on page 7, abstract 196 words, 0 errors, 0 overfull.
+## B37r RESULTS (dino-b37r, ~20:00 to ~22:20 UTC Dec 26; log kaggle_b37r_stdout.txt): both runs finished, no out-of-memory error
+Each run alone and first on its GPU, as planned.
+| run                          | kNN % | linear % | prototypes | max top | Hind | label (cut-off) |
+|------------------------------|-------|----------|------------|---------|------|-----------------|
+| ConvNeXt-T, fixed .5, seed 1 | 51.4  | 53.3     | 689        | .15     | .50  | H (300)         |
+| MaxViT-T, SK, seed 1         | 8.2   | 11.7     | 1541       | .03     | .55  | H (398)         |
+- T1 (ends healthy, never reaches top .9): HELD for both.
+- T3 (no alternative beats ours by more than 1 kNN point), seed 1 against ours seed 1: MISSED narrowly for ConvNeXt fixed .5
+  (51.4 against 50.3, +1.1); HELD for MaxViT SK (8.2 against 7.3, +0.9).
+- T3 on two-seed means against ours' two-seed means: MISSED for both. ConvNeXt fixed .5: 51.65 against 50.2 (+1.45).
+  MaxViT SK: 7.8 against 6.1 (+1.7). These are the two cells flagged as open in the B37a results.
+Two-seed picture so far (B37r2 pending for ConvNeXt fixed .8 and MaxViT no scaling): of the 18 finished alternative cells of the
+five families, 16 are within a point of ours or below it on two-seed means, and 2 beat ours by more than a point.
