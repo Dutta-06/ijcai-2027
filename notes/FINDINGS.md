@@ -2969,3 +2969,24 @@ x/x* 1.45. G1 and G2 did not both fail, so the registered fall-back (keep only t
   no-scaling run between GPU and TPU, seven predictions all held); Table of Table-1 runs extended; new paragraph and Table
   tab:gpumom for B40 with the G2 miss; record table rows for B35 and B40, the B40 item in the list of failed predictions; run count
   426 -> 444. B40's miss stays in the supplement only. The checkpoint zip of Dec 21 is unchanged (main_v96).
+- Reviewer r24 (fresh agent, main paper main_v97 only, 2026-12-26 ~22:05 UTC): 5 borderline, confidence 4 (r23: 6). Axes:
+  originality 6, soundness 6, significance 5, clarity 6, experiments 4, reproducibility 4. It re-derived the main-text mathematics
+  and found it correct. Weaknesses in its order: the failure regime is constructed (base batches 64-256, no real 1,024 -> 16k);
+  ImageNet accuracies of 2-7% and scaled runs far below their base-batch runs; no advantage shown over fixed m .5 or SK and the
+  "only method within 2.1 points" claim is post hoc and rests on one single-seed row; the label is tied to the predictor and Table 2
+  lacks baselines under the other labels; theory-method gap; appendix reliance; DINOv2/v3 use SK; no standard deviations;
+  "twenty-nine runs" unexplained; the abstract's 24x claim has no data in the main paper; the new ViT-B/8 row is mostly empty.
+  Asked for +1: mean and std over >= 3 seeds, the 2.1 claim qualified, fair evaluation of diverged runs, baselines under
+  label-independent criteria, one ImageNet-100 row trained to a meaningful accuracy. For +2: a real large-batch run and a case
+  where m^k beats fixed m .5.
+- PAPER main_v98 (2026-12-26 ~22:25 UTC; user: "yes make the fixes"; supplement unchanged at v43). (1) Abstract and 6.1 no longer
+  say "the only method": ours "stays within 2.1 points of the best method on every row", and 6.1 says every alternative but fixed
+  m .5 ends not healthy on some row and that one trails by up to 5.1 points on a row with one seed. (2) Prediction paragraph gives
+  the best no-training rule under the two other labels (0.69 and 0.85). The supplement's 0.92 for the best 5-to-10-epoch statistic
+  under the absolute cut-off stays in the supplement only (the user's rule on failures); flagged to the user. (3) The abstract
+  names 32 times only; "twenty-nine runs that start from DINO's defaults" became "all twenty-three runs of our rule in Table 1,
+  every seed of every row" (the 23 is the sum of the seeds column of the supplement's table; the composition of the earlier 27/29
+  could not be re-derived from the log). (4) The 55-point gain is said to compare against a run that diverged within ten epochs and
+  was evaluated then. Trims to hold 7 pages: first sentence of "Reading the results", "above it on some and below on others",
+  "yet does best on the satellite images" (now known to rest on one seed: 85.2 then 72.4), and two shortened phrases in Prediction.
+  7 pages, Conclusion ends on page 7, abstract 196 words, 0 errors, 0 overfull.
