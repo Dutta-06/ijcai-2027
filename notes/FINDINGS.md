@@ -2932,3 +2932,30 @@ CAUTION on comparing across machines: the row's existing cells come from GPUs (o
 no scaling 1.88 from B32 on an L4); these four ran on the TPU at its medium precision. The one cell run on both, no scaling, gives
 1.88 (L4) and 1.63 (TPU): a 0.25-point gap, same seed. Ours' margin over fixed .8 (0.5) is twice that gap but rests on one seed.
 All eight predictions held; nothing missed.
+## B40 RESULTS (dino-b40, Kaggle 2xT4, ~18:50 to ~20:20 UTC Dec 26; log kaggle_b40_stdout.txt): 10 of 10 runs finished
+ResNet-18, CIFAR-10, the B21 sweep recipe, AdamW with b1 = 0 or .95 (B21 used .9). Final prototypes (ratio to the x/x* = 3 run of
+the same beta and b1), kNN %, largest top share in any epoch:
+| beta | b1  | x/x* 3.0 (reference) | 1.15            | 1.45            | 1.6            | 2.0            |
+|------|-----|----------------------|-----------------|-----------------|----------------|----------------|
+| .88  | 0   | 131, 56.4, .19       | 93 (.71), 50.7  | 81 (.62), 52.5  |                |                |
+| .88  | .9  | 71 (B21)             | 26 (.37)        | 26 (.37)        | 38 (.54)       | 60 (.85)       |
+| .88  | .95 | 21, 50.2, .52        |                 |                 | 29 (1.38), 45.1|                |
+| .938 | 0   | 141, 55.5, .14       | 97 (.69), 50.6  |                 |                |                |
+| .938 | .9  | 108 (B21)            | 43 (.40)        | 84 (.78)        |                | 97 (.90)       |
+| .938 | .95 | 89, 54.3, .24        |                 | 47 (.53), 46.5  |                | 48 (.54), 51.6 |
+- G0 (each reference ends with at least 40 prototypes and top < .9): HELD for three of the four groups. FAILED for beta .88 with
+  b1 .95 (21 prototypes), so that group is uninformative as registered. (The worst-case theory has no stable x there at all.)
+- G1 (no momentum removes the margin): HELD in full. With b1 0, beta .88 is healthy at x/x* 1.45 (.62 of its reference) and at 1.15
+  (.71), where b1 .9 gave .37 and .37; beta .938 at 1.15 reaches .69 of its reference (>= .6 predicted; .40 with b1 .9).
+- G2 (more momentum widens it): MISSED on its main clause. With b1 .95, beta .938 at x/x* 1.45 ends at .53 of its reference, which
+  is healthy by the registered rule (predicted not healthy); at 2.0 it is healthy (.54) as predicted. Direction held (the ratio
+  fell from .78 with b1 .9 to .53), size did not: no crossing shows between 1.45 and 2.0. The beta .88 clause sits in the
+  uninformative group.
+- G3 (direction of the ratio relative to b1 .9): HELD in 5 of the 6 non-reference settings; the exception is beta .88 at 1.6 with
+  b1 .95, in the group whose reference failed G0.
+- Not predicted, reported: at x/x* = 3 the prototype count falls monotonically with b1 at both teacher rates (beta .88: 131, 71, 21;
+  beta .938: 141, 108, 89).
+Reading: on the paper's own sweep setting, removing the optimiser's momentum removes the extra margin (G1, three of three), as
+Lemma 1 says. Raising it lowers prototype counts everywhere but did not produce the predicted loss of health at beta .938,
+x/x* 1.45. G1 and G2 did not both fail, so the registered fall-back (keep only the measured margin) does not apply.
+- 2026-12-26 20:29 UTC: B37r2 LAUNCHED as dino-b37r2 (kernel 155278864, md5 595ca610). B37r RUNNING since ~20:00.
