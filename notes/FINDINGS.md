@@ -2959,3 +2959,13 @@ Reading: on the paper's own sweep setting, removing the optimiser's momentum rem
 Lemma 1 says. Raising it lowers prototype counts everywhere but did not produce the predicted loss of health at beta .938,
 x/x* 1.45. G1 and G2 did not both fail, so the registered fall-back (keep only the measured margin) does not apply.
 - 2026-12-26 20:29 UTC: B37r2 LAUNCHED as dino-b37r2 (kernel 155278864, md5 595ca610). B37r RUNNING since ~20:00.
+- PAPER main_v97 / supplement_v43 (2026-12-26 ~21:30 UTC; user: "Update paper", for the ImageNet-1k results and B40; the two-seed
+  means of the five further families wait for B37r and B37r2). Main paper: Table 1 gains the three ViT-S ImageNet-1k cells (fixed
+  .5 2.4, fixed .8 2.5, SK 1.7) and a ViT-B/8 ImageNet-1k row (standard 0.3 D, ours 2.0, gain +1.7); the summary rows now cover 11
+  rows (standard 9 of 11 not healthy; shortfalls unchanged); caption shortened, with the base-batch 4.7 for ViT-B/8 and a note that
+  the ImageNet-1k rows ran partly on other accelerators; 6.1 says the standard rule stays collapsed with ViT-B on ImageNet-1k and
+  counts twenty-nine runs of ours from DINO's defaults. Five small trims on pages 6-7 keep the Conclusion on page 7 (7 pages, 0
+  errors, 0 overfull). Supplement (15 pages): ImageNet-1k paragraph extended (ViT-S alternatives, ViT-B, the 0.25-point gap of the
+  no-scaling run between GPU and TPU, seven predictions all held); Table of Table-1 runs extended; new paragraph and Table
+  tab:gpumom for B40 with the G2 miss; record table rows for B35 and B40, the B40 item in the list of failed predictions; run count
+  426 -> 444. B40's miss stays in the supplement only. The checkpoint zip of Dec 21 is unchanged (main_v96).
