@@ -2901,3 +2901,34 @@ Seed 1, kNN % (final prototypes, max top share in any epoch, label; cut-offs 157
 - 2026-12-26 16:56 UTC: B37r LAUNCHED as dino-b37r (kernel 155238279, md5 3d983cbe). B40 still queued since 15:37.
 - 2026-12-26 17:00 UTC: dino-in1k-b35f is RUNNING on the TPU v5e-8 (left the queue between 14:59 and 17:00 UTC, 32-34 h after launch). Budget 8.5 h, so it ends by about 01:30 UTC Dec 27 at the latest. This is the first run with the attached data and the shallow search.
 - 2026-12-26 18:37 UTC: dino-in1k-b35f still RUNNING, at least 97 min after its start (it started before 17:00). b35b, b35c and b35d were cancelled 80-90 min in; this run, whose TPUs should be training since the first minutes, has passed that mark. What it is doing is not visible until it ends.
+## B35 RESULTS (as B35f, dino-in1k-b35f, TPU v5e-8, ~16:05 to ~19:33 UTC Dec 26; log kaggle_b35_stdout.txt, copy kaggle_b35f_stdout.txt)
+First Kaggle TPU session of this project to finish its runs. TorchTPU check passed (8 devices); the attached arrays were found in
+0.1 s and copied in 77 s; the eight pinned runs launched 264 s after the session start and all ended with rc 0 ("SESSION END ok",
+12,452 s = 3.46 h). No keep-alive was needed. Epoch time: ViT-B about 2,240 s, ViT-S about 1,000 s per chip.
+ImageNet-1k, 64 px, 5 epochs, batch 4,096 (16x) or 256 (1x), kNN % / linear % (final prototypes, max top share over epochs, Hind):
+| run                    | kNN  | linear | prototypes | max top | Hind | label |
+|------------------------|------|--------|------------|---------|------|-------|
+| ViT-B 1x reference     | 4.74 | 11.44  | 514        | .02     | .08  | H (cut-off for ViT-B: .4 x 514 = 206) |
+| ViT-B 16x ours s0      | 1.83 | 4.44   | 304        | .06     | .10  | H |
+| ViT-B 16x ours s1      | 2.18 | 5.26   | 294        | .04     | .09  | H |
+| ViT-B 16x standard s0  | 0.32 | 0.70   | 3          | 1.00    | .42  | D (dominant collapse; final top .57) |
+| ViT-S 16x no scaling   | 1.63 | 3.36   | 654        | .11     | .23  | H (cut-off 214) |
+| ViT-S 16x SK           | 1.65 | 3.88   | 1451       | .01     | .45  | H |
+| ViT-S 16x fixed .8     | 2.50 | 5.72   | 264        | .05     | .09  | H |
+| ViT-S 16x fixed .5     | 2.37 | 5.21   | 336        | .04     | .10  | H |
+Predictions, ViT-B (B18 N1-N4):
+- Ours ends H with top < .9 at every epoch, both seeds: HELD (304 and 294 prototypes against the cut-off 206; top <= .06).
+- The standard rule is not cleanly healthy: HELD, and strongly (top share 1.00, 3 prototypes at the end).
+- kNN ours > standard: HELD in direction (1.83 and 2.18 against 0.32). Size: +1.5 and +1.9 points, a factor of 6 to 7; no size was
+  predicted.
+- The 1x reference ends H: HELD.
+  Not predicted, reported: ours at 16x reaches 39% and 46% of the base-batch kNN (4.74) in the same 5 epochs (16 times fewer steps).
+Predictions, ViT-S alternatives (B32 H1-H3):
+- No run reaches a top share of .9: HELD (largest .11, no scaling).
+- SK and both fixed centres end H: HELD, 3 of 3.
+- None beats ours on that row (3.0) by more than 1 point: HELD; the best, fixed .8 at 2.50, is 0.5 below ours.
+  No scaling (reported): healthy, kNN 1.63.
+CAUTION on comparing across machines: the row's existing cells come from GPUs (ours 3.0 and standard 1.9 from B23 on an A100,
+no scaling 1.88 from B32 on an L4); these four ran on the TPU at its medium precision. The one cell run on both, no scaling, gives
+1.88 (L4) and 1.63 (TPU): a 0.25-point gap, same seed. Ours' margin over fixed .8 (0.5) is twice that gap but rests on one seed.
+All eight predictions held; nothing missed.
