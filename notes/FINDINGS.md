@@ -2855,3 +2855,7 @@ along the pushed direction, in the first epochs where the analysis applies. This
 - 2026-12-25 06:40 UTC: B35f LAUNCHED as dino-in1k-b35f (kernel 154837900, kaggle_in1k_b35f.py md5 b57fead7, TPU v5e-8) with
   dino-in1k-prep64 attached (confirmed in the notebook's metadata). Queued. TPU quota: 8.5 of 20 h used this week (B35e took 2.5 h),
   reset Dec 26 00:00 UTC. Relaunched under the user's "Relaunch with fix" of Dec 23, since B35e never exercised the fix.
+- 2026-12-26 07:29 UTC (user: "Launch seed batches"): B37a LAUNCHED as dino-b37a (kernel 155117959, kaggle_dino_b37a.py md5 dbbe9115)
+  and B37b as dino-b37b (kernel 155117990, md5 475220a1), both as registered on Dec 20 (seed 1 of the B33 alternatives for the five
+  further families; budget 9 h each; predictions T1-T3 of B33 unchanged). Kaggle refused B40 ("Maximum batch GPU session count of 2
+  reached"); it is launched when one of the two finishes. GPU quota at launch: 0 of 45 h. The TPU job dino-in1k-b35f is still queued.
