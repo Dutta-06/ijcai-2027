@@ -2860,3 +2860,25 @@ along the pushed direction, in the first epochs where the analysis applies. This
   further families; budget 9 h each; predictions T1-T3 of B33 unchanged). Kaggle refused B40 ("Maximum batch GPU session count of 2
   reached"); it is launched when one of the two finishes. GPU quota at launch: 0 of 45 h. The TPU job dino-in1k-b35f is still queued.
 - 2026-12-26 09:33 UTC: dino-b37a and dino-b37b are both RUNNING, side by side (each left the queue between 09:02 and 09:33 UTC, 1.5-2 h after submission; the queued TPU job did not hold a slot this time). Budget 9 h each, so both end by about 18:30 UTC.
+## B37a RESULTS (dino-b37a, ~09:15 to ~15:30 UTC Dec 26; log kaggle_b37a_stdout.txt): 8 of 10 runs finished, 2 FAILED
+FAILED, both with CUDA out of memory in the evaluation after epoch 2 (the 2,048-image teacher pass of head_stats; 6-7 GiB reserved
+but unallocated, i.e. fragmentation after earlier runs in the same process, as ConvNeXt fixed .8 in B33k): ConvNeXt fixed .5 s1
+(6th run on its GPU) and MaxViT SK s1 (2nd run on its GPU). Rerun registered as B37r (kaggle_dino_b37r.py, md5 3d983cbe: the same
+two configs, each alone and first on its GPU, budget 4 h; otherwise byte-identical to B37a), to launch when a session slot is free.
+Seed 1, kNN % (final prototypes, max top share in any epoch; label: top < .9, Hind <= .8, prototypes >= .4 x ours seed 1 of B34:
+157, 130, 300, 378, 398):
+| family      | SK s1                         | fixed .5 s1              | ours s1 | SK 2-seed mean | fixed .5 2-seed mean | ours 2-seed mean |
+|-------------|-------------------------------|--------------------------|---------|----------------|----------------------|------------------|
+| MobileNetV3 | 77.5 (794, .19, H)            | 78.5 (407, .42, H)       | 78.9    | 75.4           | 78.1                 | 77.2             |
+| Mixer       | 75.0 (334, .33, U: Hind .81)  | 83.4 (292, .43, H)       | 84.6    | 75.3           | 81.8                 | 83.1             |
+| ConvNeXt    | 49.5 (1334, .04, H)           | FAILED (rerun B37r)      | 50.3    | 48.8           | pending              | 50.2             |
+| Swin        | 6.6 (1491, .03, H)            | 6.4 (944, .11, H)        | 6.2     | 6.5            | 6.45                 | 6.3              |
+| MaxViT      | FAILED (rerun B37r)           | 5.9 (725, .35, H)        | 7.3     | pending        | 6.2                  | 6.1              |
+- T1 (never reach top .9 and end healthy): HELD for 7 of the 8 finished runs. MISSED for Mixer SK (Hind .81 > .8, near uniform),
+  the same miss as in seed 0 (Hind .815). No run exceeded a top share of .43.
+- T3 (no alternative beats ours by more than 1 kNN point), seed 1 against ours seed 1: HELD for all 8 finished runs (largest
+  margin +0.4, Swin SK). On two-seed means against ours' two-seed mean: HELD for all 8 finished cells (largest +0.9, MobileNetV3
+  fixed .5). In seed 0, T3 was missed on four of five families. CAUTION: the two pending cells (ConvNeXt fixed .5, MaxViT SK) are
+  two of the cells that beat ours by more than a point in seed 0 (+1.8, +2.5), so the two-seed verdict on T3 is not complete.
+- 2026-12-26 15:37 UTC: B40 LAUNCHED as a new version of the existing notebook dino-b40 (kernel 155118017, kaggle_dino_b40.py md5
+  dd591aad; the first attempt at 07:29 had created the notebook without a run). Queued.
