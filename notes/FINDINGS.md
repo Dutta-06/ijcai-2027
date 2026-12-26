@@ -2899,3 +2899,4 @@ Seed 1, kNN % (final prototypes, max top share in any epoch, label; cut-offs 157
 - T3: HELD for all 8 finished runs against ours seed 1, and for all 8 finished cells on two-seed means. Mixer fixed .8, the best
   cell of its row in seed 0 (85.2), scored 72.4 in seed 1: a 12.8-point spread between seeds, two-seed mean 78.8 against ours 83.1.
 - 2026-12-26 16:56 UTC: B37r LAUNCHED as dino-b37r (kernel 155238279, md5 3d983cbe). B40 still queued since 15:37.
+- 2026-12-26 17:00 UTC: dino-in1k-b35f is RUNNING on the TPU v5e-8 (left the queue between 14:59 and 17:00 UTC, 32-34 h after launch). Budget 8.5 h, so it ends by about 01:30 UTC Dec 27 at the latest. This is the first run with the attached data and the shallow search.
