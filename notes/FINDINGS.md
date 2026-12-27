@@ -3185,3 +3185,4 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
   3.1 points and level with the best on MobileNetV3 and Swin. No-scaling runs of these families are in B43b, still running.
 - 2026-12-27 18:47 UTC: B45 LAUNCHED as dino-b45 (kernel 155543977, md5 a3883be7) in the slot B43a freed. GPU quota 37.6 of 45 h used;
   worst case with B43b's remaining time and B45's 2.7 h budget is 42.3 h.
+- 2026-12-27 ~19:00 UTC (user: "too many words in italics"): main_v106. Italics kept only on six defined terms (dominant, uniform, centre momentum, excitation ratio, healthy, partial); removed from 14 others. Theorem and lemma statements are still italic (the default style, about 220 words); the user is asked whether to set them upright. Backup body_pre_italics.tex.
