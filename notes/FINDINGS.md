@@ -3252,3 +3252,24 @@ Only 6.8 of 45 GPU hours were free this week and 2.7 are held for B45, so B46a g
   Not prepared: the ViT-B/12 ImageNet-100 row (10 runs), which used the TPU worker.
 - 2026-12-27 20:50 UTC: B45 is RUNNING (started about 20:33 UTC; GPU quota 38.52 of 45 h). B46a and B44 still queued.
 - 2026-12-27 21:40 UTC: B46a is RUNNING (started about 21:19 UTC); B45 still running; GPU quota 39.70 of 45 h, projected at most 44.4 h when both end. B44 still queued.
+
+## B45 RESULTS (dino-b45, Kaggle 2xT4, about 20:33 to 23:10 UTC Dec 27; 18 of 18 runs finished). Log kaggle_b45_stdout.txt.
+Ours against a fixed centre momentum of .5, the standard rule and SK at the momenta of 48x to 128x scale-ups (ResNet-18, CIFAR-10,
+sweep recipe: batch 256, 20 epochs, constant beta .996^k, tau_t .04). kNN % (prototypes in use at the end):
+| scale | x/x* ours | x/x* fixed .5 | ours                     | fixed .5               | standard (diverges) | SK           |
+| 48x   | 3.79      | 1.90          | 57.1 (74)                | 40.4 (5)               | 28.8 (5)            |              |
+| 64x   | 2.94      | 1.47          | 49.3 (23)                | 44.9 (17)              | 32.9 (4)            | 63.2 (1530)  |
+| 96x   | 2.09      | 1.04          | 41.1 (10), 42.4 (22)     | 40.6 (8), 30.9 (5)     | 30.7 (4)            |              |
+| 128x  | 1.66      | 0.83          | 43.3 (24), 40.4 (4)      | 37.0 (3), 38.2 (3)     | 29.6 (4)            | 63.1 (1523)  |
+What it shows:
+- Ours is ahead of fixed .5 at every scale: +16.7 points at 48x, +4.4 at 64x, +6.0 at 96x and +4.2 at 128x (means over seeds).
+- At 48x ours is healthy (74 prototypes, final top share .03, never above .28) while fixed .5 ends with 5 prototypes and a top share
+  of .45. This is the separating case: a fixed value that was safe at 16x and 32x is no longer safe, and the scaled one is.
+- From 64x on both centring methods lose prototypes (ours 23, 10 to 22, 4 to 24; fixed .5 17, 5 to 8, 3), below the sweep's healthy
+  level (cut-off 28), with ours still ahead in accuracy. No centring run reaches a top share of .9; one fixed .5 seed at 96x ends
+  uniform and stops at epoch 7.
+- SK stays healthy at 64x and 128x (about 1,500 prototypes, 63%), well ahead of both centring methods there, which matches the
+  paper's advice that SK is the fallback beyond the range where Lemma 1 covers centring (about 40x).
+- The standard rule collapses in the first epochs and diverges within 3 to 5 epochs at every scale (29 to 33%).
+Caveats: momenta only (batch stays 256), one seed at 48x and 64x.
+- 2026-12-27 23:20 UTC: B46a still running; GPU quota 42.53 of 45 h, at most 44.0 h when it ends. B44 still queued.
