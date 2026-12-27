@@ -3069,3 +3069,4 @@ Predictions for seed 2 (direction and size are scored separately where both are 
 - U5: no scaling ends not healthy (near uniform, or below the cut-off) on at least four of the five families.
 - U6 (three-seed means, size): ours is within 2.0 kNN points of the best method on each of the five rows (two seeds: 0 to 1.7).
 - U7: the three-seed mean of fixed .8 on Mixer is below ours (seed 0 was 85.2, seed 1 72.4, ours 83.1 on two seeds).
+- 2026-12-27 07:15 UTC (user: "Launch third seeds"): B43a LAUNCHED as dino-b43a (kernel 155397245, md5 1f2d73e6) and B43b as dino-b43b (kernel 155397287, md5 67829c84). Both queued. GPU quota at launch: 17.9 of 45 h used.
