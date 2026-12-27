@@ -3175,3 +3175,13 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
   (5) "Application" is now its own section 5, so section 4 has no lone subsection; Experiments, Results, Discussion and Conclusion
   are sections 6 to 9 (all references are by label; the supplement cites only sections 3 and 4). (6) The unused placeholder macro is
   removed from both sources. 0 errors, 0 overfull, Conclusion ends on page 7. Backups body_pre_r26fix.tex, preamble_pre_r26fix.tex.
+- 2026-12-27 18:47 UTC: B43a COMPLETE (15 of 15 runs, every process rc 0, no out-of-memory; one fresh process per run worked). Log
+  dino/kaggle_b43a_stdout.txt. Seed 2, kNN % (final prototypes):
+  | family                | standard    | fixed .5    | fixed .8    | SK           | ours        |
+  | MobileNetV3, PathMNIST| 67.9 (88)   | 78.0 (352)  | 76.0 (314)  | 75.7 (638)   | 78.0 (367)  |
+  | ConvNeXt-T, STL-10    | 37.7 (86)   | 50.1 (683)  | 49.2 (567)  | 48.2 (480s)  | 48.6 (718)  |
+  | Swin-T, Tiny-ImageNet | 3.4 (324)   | 6.5 (967)   | 6.4 (953)   | 6.5 (1514)   | 6.5 (976)   |
+  (SK's ConvNeXt prototype count to be read from the log in the full analysis.) Ours is ahead of the standard rule by 10.1, 10.9 and
+  3.1 points and level with the best on MobileNetV3 and Swin. No-scaling runs of these families are in B43b, still running.
+- 2026-12-27 18:47 UTC: B45 LAUNCHED as dino-b45 (kernel 155543977, md5 a3883be7) in the slot B43a freed. GPU quota 37.6 of 45 h used;
+  worst case with B43b's remaining time and B45's 2.7 h budget is 42.3 h.
