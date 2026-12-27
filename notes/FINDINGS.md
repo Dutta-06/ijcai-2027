@@ -3167,3 +3167,5 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
   0 errors, 0 overfull, Conclusion ends on page 7. Backups body_pre_r25fix.tex, figs/fig_overview_pre_r25fix.tex.
 - 2026-12-27 ~11:45 UTC (user: "code we will release upon acceptance"): main_v103. The code-release placeholder in the Setup paragraph is now "We will release the code and the stability checker upon acceptance." Two red TODOs remain, both in the Use of AI section (the authors' own statement of their checks).
 - 2026-12-27 ~11:55 UTC (user: "remove the use of ai section, mark it as complete, I will add myself"): main_v104. The Use of AI section is removed from the paper and is no longer a pending item; the user writes it. The removed draft is kept in paper/use_of_ai_removed_draft.tex. No red TODO is left in the paper.
+- 2026-12-27 ~14:25 UTC: reviewer r26 on main_v104 (fresh agent, main text only): 6 weak accept, confidence 4; axes 6/7/6/7/5/5
+  (r25 on nearly the same text: 5, axes 7/6/6/6/5/4). Summary in paper/sim_paper/review_r26_summary.md. No change applied.
