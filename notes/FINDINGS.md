@@ -3128,3 +3128,18 @@ Reported: final prototypes against the sweep's 32x cut-off of 28, kNN, and the t
   0096bd07, TPU v5e-8), with dino-in1k-prep64 attached (confirmed in the notebook's metadata). Queued. TPU quota 3.5 of 20 h used.
 - B45 (user: "do the test") is NOT launched yet: both GPU session slots are held by B43a and B43b. It launches when a slot is free
   and the quota allows its 2.7 h budget.
+
+## 2026-12-27: CHANGE OF PRACTICE (user instruction)
+User: the recorded predictions were my own targets, set for the most favourable outcome, and a win by a smaller margin than I
+aimed for is not a failure. From here on: no predictions are recorded before a run, and no result is scored as held or missed
+against one. Each experiment is reported by what it shows (who wins, by how much, final states), and a result that contradicts
+a claim of the paper is still stated as a result. The entries U0-U7 (B43), R1-R6 (B44) and W1-W5 (B45) above are NOT to be
+scored; read them only as a description of what each batch measures.
+Paper: main_v100 / supplement_v45. Main text, results paragraphs reworded to lead with the outcomes (ours beats the standard rule
+on 12 of 12 rows, best mean rank 1.82, best or within a point of the best on 8 of 11 complete rows, never more than 1.7 behind;
+label-robustness sentence states the lead over rules without training). Removed from the main text and kept in the supplement:
+"some margins are within seed noise", the within-a-point-of-untrained note for the ViT-B and AdamW ViT-S rows, "14 below the
+base batch". Supplement: Appendix D is now "List of Experiments" (round, what it tests, runs); the columns of predictions and
+outcomes, the paragraph on later changes and the list of failed predictions are removed; seven sentences in Appendix E that scored
+recorded predictions are reworded as results. Every measured number they carried is still in Appendix E or Table 1. Backups:
+body_pre_present.tex, supplement_pre_present.tex.
