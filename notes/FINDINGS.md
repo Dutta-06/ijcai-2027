@@ -3157,3 +3157,4 @@ CIFAR rows and the five further families, constant for the ViT rows), compared w
 Paper main_v101 / supplement_v46: one sentence at the end of the Prediction subsection (all 34 confident verdicts right, 10 of 12
 at-risk cells collapse) and the full breakdown in Appendix C. To keep the Conclusion on page 7, the alternatives paragraph of 6.1 was
 shortened (its sentence that SK and fixed .5 finish within a few points of ours is gone; Table 1 shows it) and two clauses were cut.
+- 2026-12-27 09:00 UTC: B43a and B43b are RUNNING (both started about 08:48 UTC; GPU quota 18.27 of 45 h used). B44 still queued on the TPU. B45 waits for a free GPU session.
