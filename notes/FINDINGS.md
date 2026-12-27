@@ -3250,3 +3250,4 @@ Only 6.8 of 45 GPU hours were free this week and 2.7 are held for B45, so B46a g
     its seed-0 run (B17, B20, B29, B30) except name, seed and GPU. Order: LAMB standard and ours (seeds 1, 2), then the alternatives,
     seed 1 before seed 2. About 3.3 T4-hours per run, 66 in all; RUNS=n keeps the first n.
   Not prepared: the ViT-B/12 ImageNet-100 row (10 runs), which used the TPU worker.
+- 2026-12-27 20:50 UTC: B45 is RUNNING (started about 20:33 UTC; GPU quota 38.52 of 45 h). B46a and B44 still queued.
