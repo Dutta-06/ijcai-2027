@@ -3040,3 +3040,32 @@ SK); fixed .5 from 5.1 to 3.4 (CIFAR-100, one seed); SK from 9.7 to 7.9 (Mixer);
   table row B37 and its item in the list of failed predictions (T1 missed for Mixer SK again; T3 missed for ConvNeXt fixed .5 in
   seed 1 and, on two-seed means, for that cell and MaxViT SK); seed-spread paragraph extended; run count 444 -> 464.
   7 pages, Conclusion ends on page 7, abstract 196 words, supplement 15 pages, 0 errors, 0 overfull in both.
+## B43a / B43b: third seeds (seed 2) of all six methods at 16x for the five further families (Kaggle 2xT4)
+## REGISTERED 2026-12-27 ~02:10 UTC, before launch (user: "lets build third seed"; NOT launched yet, launch needs the user's go-ahead).
+Purpose: three seeds, so means with standard deviations, in the five rows of Table 1 marked with the section sign (reviewers' most
+frequent request). 30 runs: standard rule, ours, no scaling, fixed .5, fixed .8 and SK for MobileNetV3/PathMNIST, MLP-Mixer/EuroSAT,
+ConvNeXt-T/STL-10, Swin-T/Tiny-ImageNet and MaxViT/Food-101. Built by build_b43.py from kaggle_dino_b37a.py; every config equals its
+seed-1 twin of B34 or B37 except name, seed and GPU (checked by script, 30 of 30).
+Scripts: kaggle_dino_b43a.py (md5 1f2d73e6) and kaggle_dino_b43b.py (md5 67829c84), budget 11.3 h each.
+| session | GPU 0 (est. h)                                           | GPU 1 (est. h)                                                       |
+|---------|----------------------------------------------------------|----------------------------------------------------------------------|
+| B43a    | Swin: ours, standard, .5, SK, .8 (10.0)                  | MobileNetV3: the same five (1.25); ConvNeXt: the same five (8.75)     |
+| B43b    | MobileNetV3 no scaling, Mixer ours, MaxViT: five (10.2)  | Mixer: standard, .5, SK, .8, no scaling; no scaling of ConvNeXt, MaxViT, Swin (10.3) |
+Two launcher changes against B37 (training code untouched): the worker takes ONLY=<run name>, and the launcher runs each GPU's
+queue as one fresh process per run (B37a/b lost the 6th run on GPU 0 and the 2nd on GPU 1 to CUDA out-of-memory inside a
+long-lived process; the reruns alone in a fresh process passed). CPU smoke test of the new launcher with three tiny CIFAR-10 runs:
+each ran in its own process, in order, a run assigned to an absent GPU was left out, results and summary written.
+Quota: 27.1 of 45 GPU hours left this week; expected use about 20.5 h, at most 24 h if both sessions hit Kaggle's 12 h limit.
+Cut-offs as in Table 1 (.4 x the family's reference run): MobileNetV3 68, Mixer 97, ConvNeXt 170, Swin 208, MaxViT 128.
+Predictions for seed 2 (direction and size are scored separately where both are stated):
+- U0 (technical): no run ends with an out-of-memory error.
+- U1: ours ends healthy on all five families and never reaches a top share of .9. (10 of 10 in seeds 0 and 1.)
+- U2: the standard rule reaches a top share of at least .4 in some epoch 1 to 3 on at least four of the five families. Its final
+  state is reported, not predicted (it recovered on three families in seed 1).
+- U3: ours has a higher kNN than the standard rule on MobileNetV3, Mixer, ConvNeXt and MaxViT, and is within 0.3 points of it on
+  Swin (seed 1: 6.2 against 6.3).
+- U4: fixed .5, fixed .8 and SK end healthy and never reach top .9, with one stated exception: SK on Mixer ends near uniform again
+  (Hind > .8), as in both earlier seeds.
+- U5: no scaling ends not healthy (near uniform, or below the cut-off) on at least four of the five families.
+- U6 (three-seed means, size): ours is within 2.0 kNN points of the best method on each of the five rows (two seeds: 0 to 1.7).
+- U7: the three-seed mean of fixed .8 on Mixer is below ours (seed 0 was 85.2, seed 1 72.4, ours 83.1 on two seeds).
