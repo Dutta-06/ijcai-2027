@@ -3160,3 +3160,8 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
 - 2026-12-27 09:00 UTC: B43a and B43b are RUNNING (both started about 08:48 UTC; GPU quota 18.27 of 45 h used). B44 still queued on the TPU. B45 waits for a free GPU session.
 - 2026-12-27 ~09:25 UTC: reviewer r25 on main_v101 (fresh agent, main text only): 5 borderline, confidence 4; axes 7/6/6/6/5/4
   (r24 was 6/6/5/6/4/4). Summary in paper/sim_paper/review_r25_summary.md. No change applied.
+- 2026-12-27 ~09:50 UTC (user: "Make small fixes", from reviewer r25): main_v102 (supplement unchanged, v46). (1) Table 1's superscript
+  for a diverged run is now the infinity sign, no longer X, which is the required ratio. (2) The model paragraph of section 3 now states
+  the zero-mean assumption that section 4 refers to. (3) Fig. 1(a): the gradient arrow leaves the loss box from its side, clear of the
+  "prediction" label. (4) "Boundary" was checked: every use in the main text means x*, and X is always "the required ratio"; no change.
+  0 errors, 0 overfull, Conclusion ends on page 7. Backups body_pre_r25fix.tex, figs/fig_overview_pre_r25fix.tex.
