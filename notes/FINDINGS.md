@@ -3070,3 +3070,53 @@ Predictions for seed 2 (direction and size are scored separately where both are 
 - U6 (three-seed means, size): ours is within 2.0 kNN points of the best method on each of the five rows (two seeds: 0 to 1.7).
 - U7: the three-seed mean of fixed .8 on Mixer is below ours (seed 0 was 85.2, seed 1 72.4, ours 83.1 on two seeds).
 - 2026-12-27 07:15 UTC (user: "Launch third seeds"): B43a LAUNCHED as dino-b43a (kernel 155397245, md5 1f2d73e6) and B43b as dino-b43b (kernel 155397287, md5 67829c84). Both queued. GPU quota at launch: 17.9 of 45 h used.
+## B44: a real batch scale-up from DINO's tuned base, 1,024 -> 16,384, ImageNet-1k on the Kaggle TPU v5e-8
+## REGISTERED 2026-12-27 ~07:45 UTC, before launch (user: "launch the new tpu job").
+Purpose: every simulated reviewer asked for a real scale-up from DINO's base batch of 1,024, which the paper calls untested.
+Script kaggle_in1k_b44.py (md5 0096bd07), built from kaggle_in1k_b35f.py; worker, pin test, probe, data code and keep-alive are
+byte-identical; only the run list, the epoch count (20) and three per-epoch lists in the summary rows differ. ViT-S/8 at 64 px,
+constant schedule (tau_t .04, constant beta), lr 5e-4 x sqrt(batch / 256), one run per chip, prepared arrays attached:
+| chip | run                  | batch  | lr  | beta    | m       | x/x*  |
+|------|----------------------|--------|-----|---------|---------|-------|
+| 0    | reference, seed 0    | 1,024  | x2  | .996    | .9      | 16.7  |
+| 1, 3 | ours, seeds 0, 1     | 16,384 | x8  | .93788  | .185302 | 8.74  |
+| 2, 4 | standard, seeds 0, 1 | 16,384 | x8  | .93788  | .9      | 1.07  |
+| 5    | fixed .5             | 16,384 | x8  | .93788  | .5      | 5.37  |
+| 6    | SK                   | 16,384 | x8  | .93788  | (SK)    |       |
+| 7    | no scaling           | 16,384 | x8  | .996    | .9      | 16.7  |
+A 16k step is accumulated over 128 micro-batches of 128, so memory per chip is as in B35. 20 epochs at 16,384 are 1,560 steps, the
+number B35 had at 4,096 over 5 epochs; the reference has 25,020 steps. Expected about 1,000 s per epoch, 5.6 h of training.
+What the theory says: the standard rule sits at x = 1.07 x*, above the boundary of Eq. (1) and below the required ratio X = 1.26 x*,
+where the outcome depends on the student's gain. The same momenta collapsed in every earlier 16x run (B23 ViT-S partial, B35 ViT-B
+dominant), at batches of 4,096.
+Predictions (direction and size separately):
+- R1 (direction): in both seeds ours never reaches a top share of .9 and ends with more prototypes in use and a higher kNN than
+  the standard rule.
+- R2 (the standard rule): it is not cleanly healthy in both seeds: final prototypes below .4 x the reference, or a top share of at
+  least .4 in some epoch 1 to 5. If it is cleanly healthy in both seeds, the paper must say that at a real 16k batch the standard rule
+  survived, and the Setup sentence on 16k changes accordingly.
+- R3 (size, uncertain): ours ends with at least .4 x the reference's prototypes. The reference has 16 times more steps, so a miss
+  here with R1 held means slow training at few steps (as in B38), not collapse, and is reported as such.
+- R4: the reference ends healthy by construction of the cut-off and never reaches top .9 (validity; if it fails the batch is uninformative).
+- R5: fixed .5 and SK never reach a top share of .9.
+- R6 (reported, not predicted): no scaling at 16,384, and every 16k run's kNN as a fraction of the reference's.
+
+## B45: ours against a fixed centre momentum of .5 at very large scale-ups (Kaggle 2xT4)
+## REGISTERED 2026-12-27 ~07:45 UTC, before launch (user: "do the test"). Launch waits for a free GPU session and enough quota.
+Purpose: reviewer r24 asked for a case where the rule m^k beats fixed m .5. A fixed centre loses speed relative to the teacher as k
+grows: x/x* for m .5 is 1.90, 1.47, 1.04 and 0.83 at 48x, 64x, 96x and 128x, against 3.79, 2.94, 2.09 and 1.66 for ours.
+Script kaggle_dino_b45.py (md5 a3883be7), built from kaggle_dino_b40.py; only the configs and the budget (2.7 h) differ. ResNet-18,
+CIFAR-10, the sweep recipe of B21 (20 epochs, constant beta .996^k, tau_t .04, batch 256, AdamW lr 5e-4, b1 .9), 18 runs of about
+13 minutes: ours, fixed .5 and the standard rule (m .9) at 48x, 64x, 96x, 128x; second seeds of ours and fixed .5 at 96x and 128x;
+SK at 64x and 128x. Momenta only: the batch stays 256, as in the sweep, so the step count does not shrink with k.
+Limits known in advance: beyond about 40x the temperature ratio exceeds the instant-centre limit R of Lemma 1, so the lemma
+guarantees no centre momentum, ours included (ours is then within a hair of m = 0, the fastest centre there is). A teacher with
+beta .6 to .8 is far outside any published recipe.
+Predictions:
+- W1: the standard rule reaches a top share of .9 at all four scales (x/x* .17 to .38).
+- W2 (Eq. 1): fixed .5 at 128x (x/x* .83) reaches a top share of at least .9 in some epoch, in both seeds.
+- W3 (direction): at 96x and 128x ours ends with more prototypes in use and a higher kNN than fixed .5, in both seeds.
+- W4 (NOT predicted, both readings written down): whether ours stays free of dominant collapse at 64x to 128x. (a) It does where
+  fixed .5 does not: the separating case, for the paper. (b) It does not: the limit of the rule beyond R, for the supplement.
+- W5: SK never reaches a top share of .9 at 64x and 128x.
+Reported: final prototypes against the sweep's 32x cut-off of 28, kNN, and the top-share curve of every run.
