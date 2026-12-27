@@ -3158,3 +3158,5 @@ Paper main_v101 / supplement_v46: one sentence at the end of the Prediction subs
 at-risk cells collapse) and the full breakdown in Appendix C. To keep the Conclusion on page 7, the alternatives paragraph of 6.1 was
 shortened (its sentence that SK and fixed .5 finish within a few points of ours is gone; Table 1 shows it) and two clauses were cut.
 - 2026-12-27 09:00 UTC: B43a and B43b are RUNNING (both started about 08:48 UTC; GPU quota 18.27 of 45 h used). B44 still queued on the TPU. B45 waits for a free GPU session.
+- 2026-12-27 ~09:25 UTC: reviewer r25 on main_v101 (fresh agent, main text only): 5 borderline, confidence 4; axes 7/6/6/6/5/4
+  (r24 was 6/6/5/6/4/4). Summary in paper/sim_paper/review_r25_summary.md. No change applied.
