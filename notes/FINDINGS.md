@@ -3025,3 +3025,18 @@ ConvNeXt fixed .5 (+1.45) and MaxViT SK (+1.7). Per seed, T3 held on 1 of 5 fami
 What this does to Table 1's summary rows if applied (11 rows): ours' largest shortfall from the best falls from 2.1 to 1.7 (MaxViT
 SK); fixed .5 from 5.1 to 3.4 (CIFAR-100, one seed); SK from 9.7 to 7.9 (Mixer); rows not healthy unchanged (standard 9, no scaling
 7, fixed .5 0, fixed .8 2, SK 1, ours 0). GPU quota after B37 and B40: 17.9 of 45 h used.
+- PAPER main_v99 / supplement_v44 (2026-12-27 ~01:15 UTC; user: "Update to two-seed means"). Two-seed means computed from the raw
+  values (seed 0 from colab_b33_results.json and the B33k/B33r logs, seed 1 from the B37 logs), rounded half up; two cells differ
+  by 0.1 from the means of rounded seeds quoted earlier (MobileNetV3 no scaling 63.3, ConvNeXt no scaling 39.4).
+  Table 1, rows marked with the section sign (standard and ours unchanged):
+  MobileNetV3 63.3 U / 78.1 / 74.2 / 75.4; Mixer 75.8 U / 81.8 / 78.8 / 75.3 U; ConvNeXt 39.4 U / 51.7 / 49.2 / 48.8;
+  Swin 4.1 U / 6.5 / 6.2 / 6.5; MaxViT 5.1 U / 6.2 / 4.9 / 7.8 (no scaling, fixed .5, fixed .8, SK). Bold moved on the Mixer row from
+  fixed .8 to ours. Superscripts keep the worse state over seeds (MaxViT no scaling is healthy by Table 1's cut-off of 128 in seed 1
+  and uniform in seed 0; MobileNetV3 no scaling is uniform then partial). Summary rows recomputed from the displayed cells by
+  script: rows not healthy unchanged (9, 7, 0, 2, 1, 0 of 11); largest shortfall 54.7, 34.7, 3.4, 52.7, 7.8, 1.7.
+  Text: abstract and 6.1 say "within 1.7 points"; fixed .5 "trails by up to 3.4 points, on a row with one seed" (CIFAR-100);
+  the seed sentence adds "and one alternative by 12.8"; no scaling "ends uniform on seven rows".
+  Supplement: Table of Table-1 runs gives two-seed linear accuracies and prototype ranges for the 20 alternative cells; record
+  table row B37 and its item in the list of failed predictions (T1 missed for Mixer SK again; T3 missed for ConvNeXt fixed .5 in
+  seed 1 and, on two-seed means, for that cell and MaxViT SK); seed-spread paragraph extended; run count 444 -> 464.
+  7 pages, Conclusion ends on page 7, abstract 196 words, supplement 15 pages, 0 errors, 0 overfull in both.
