@@ -3186,3 +3186,8 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
 - 2026-12-27 18:47 UTC: B45 LAUNCHED as dino-b45 (kernel 155543977, md5 a3883be7) in the slot B43a freed. GPU quota 37.6 of 45 h used;
   worst case with B43b's remaining time and B45's 2.7 h budget is 42.3 h.
 - 2026-12-27 ~19:00 UTC (user: "too many words in italics"): main_v106. Italics kept only on six defined terms (dominant, uniform, centre momentum, excitation ratio, healthy, partial); removed from 14 others. Theorem and lemma statements are still italic (the default style, about 220 words); the user is asked whether to set them upright. Backup body_pre_italics.tex.
+- 2026-12-27 ~19:35 UTC (user: "fig 2 can be shifted to theory"): main_v107. Fig. 2 (prototypes in use under scale-ups) now sits in
+  section 4, at the top of page 4 beside Theorem 2, and is cited there ("one prototype takes over (Fig. 2)"); section 7.1 still cites
+  it. The move left a stretched column on page 7 and pushed the Conclusion two lines over, so three cuts were made: Fig. 2's caption
+  says "DINO's schedules" and no longer "where the curve ends" (the plot marks the divergence), and Table 2's caption lost "The row
+  with X uses its exact value for beta_1 = 0.9". 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_fig2move.tex.
