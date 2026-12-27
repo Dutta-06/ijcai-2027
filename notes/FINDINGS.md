@@ -3003,3 +3003,25 @@ Each run alone and first on its GPU, as planned.
   MaxViT SK: 7.8 against 6.1 (+1.7). These are the two cells flagged as open in the B37a results.
 Two-seed picture so far (B37r2 pending for ConvNeXt fixed .8 and MaxViT no scaling): of the 18 finished alternative cells of the
 five families, 16 are within a point of ours or below it on two-seed means, and 2 beat ours by more than a point.
+## B37r2 RESULTS (dino-b37r2, ~22:10 UTC Dec 26 to ~00:30 UTC Dec 27; log kaggle_b37r2_stdout.txt): both runs finished, no out-of-memory error
+| run                            | kNN % | linear % | prototypes | max top | Hind | label (cut-off)              |
+|--------------------------------|-------|----------|------------|---------|------|------------------------------|
+| ConvNeXt-T, fixed .8, seed 1   | 48.2  | 49.7     | 514        | .30     | .52  | H (300)                      |
+| MaxViT-T, no scaling, seed 1   | 6.7   | 11.1     | 254        | .12     | .76  | P (398; seed 0 was U at 112) |
+- T1: HELD for ConvNeXt fixed .8. T2 (reported): no scaling on MaxViT is again not healthy, with more prototypes and 3.2 points
+  more kNN than in seed 0. T3: HELD for both against ours seed 1 (-2.1 and -0.6) and on two-seed means.
+## B37 COMPLETE: two-seed means for the five further families (seed 0 from B33/B33r, seed 1 from B37a/b/r/r2), kNN %
+| family      | standard | no scaling | fixed .5 | fixed .8 | SK    | ours | best          | ours behind best |
+|-------------|----------|------------|----------|----------|-------|------|---------------|------------------|
+| MobileNetV3 | 53.2     | 63.35      | 78.1     | 74.15    | 75.4  | 77.2 | fixed .5      | 0.9              |
+| Mixer       | 71.5     | 75.75      | 81.75    | 78.8     | 75.25 | 83.1 | ours          | 0                |
+| ConvNeXt    | 44.4     | 39.45      | 51.65    | 49.15    | 48.8  | 50.2 | fixed .5      | 1.45             |
+| Swin        | 4.3      | 4.1        | 6.45     | 6.2      | 6.5   | 6.3  | SK            | 0.2              |
+| MaxViT      | 4.6      | 5.1        | 6.2      | 4.85     | 7.8   | 6.1  | SK            | 1.7              |
+T1 over both seeds: 27 of 30 SK and fixed-centre runs end healthy and none reaches a top share of .9 (misses: Mixer SK in both seeds,
+near uniform; MaxViT fixed .8 seed 0, 280 against 283). T3 on two-seed means: held for 18 of 20 alternative cells; missed for
+ConvNeXt fixed .5 (+1.45) and MaxViT SK (+1.7). Per seed, T3 held on 1 of 5 families in seed 0 and on 4 of 5 in seed 1
+(ConvNeXt fixed .5 +1.1).
+What this does to Table 1's summary rows if applied (11 rows): ours' largest shortfall from the best falls from 2.1 to 1.7 (MaxViT
+SK); fixed .5 from 5.1 to 3.4 (CIFAR-100, one seed); SK from 9.7 to 7.9 (Mixer); rows not healthy unchanged (standard 9, no scaling
+7, fixed .5 0, fixed .8 2, SK 1, ours 0). GPU quota after B37 and B40: 17.9 of 45 h used.
