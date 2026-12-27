@@ -3229,3 +3229,15 @@ so 11 of the 12 at-risk cells collapse (was 10). Paper not changed yet.
   (standard rule below it on five rows). 0 errors, 0 overfull in both, abstract 196 words, Conclusion ends on page 7.
   Backups body_pre_b43.tex, supplement_pre_b43.tex.
 - 2026-12-27 ~20:35 UTC (user: "have the standard deviations go to the supplement and only mention them in main"): main_v109 (supplement unchanged, v48). Table 1 shows the three-seed means without +- values; its caption says "three seeds, with standard deviations in Appendix E"; section 7.1 keeps the sentence on standard deviations (1.8 for ours, 7.2 for fixed .8, 8.5 for the standard rule). 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_nosd.tex.
+
+## B46: third seeds for the two CIFAR rows of Table 1 (ResNet-18, 32x, DINO's recipe). User, 2026-12-27: "send the cifar seeds job to kaggle".
+Purpose: bring every cell of the CIFAR-10 and CIFAR-100 rows to three seeds. Built by build_b46.py from kaggle_dino_b43a.py (one fresh
+process per run). All 18 configs equal the earlier runs of the same cell (B19, B20, B28) except name, seed and GPU (checked by script).
+- B46a, CIFAR-10, 6 runs (kaggle_dino_b46a.py md5 940e8dc3, budget 3.5 h): fixed .5 seeds 1 and 2, fixed .8 seeds 1 and 2, no scaling
+  seed 2, SK seed 2. (Standard and ours already have three seeds.) About 3.3 h.
+- B46b, CIFAR-100, 12 runs (kaggle_dino_b46b.py md5 874b71e4, budget 7.5 h): seeds 1 and 2 of standard, ours, no scaling, fixed .5,
+  fixed .8 and SK. About 6.5 h.
+Only 6.8 of 45 GPU hours were free this week and 2.7 are held for B45, so B46a goes now and B46b after the quota reset of
+2027-01-02 00:00 UTC (pay_to_scale is on).
+- 2026-12-27 20:03 UTC: B46a LAUNCHED as dino-b46a (kernel 155557802). GPU quota 38.23 of 45 h used; worst case with B45 (2.7 h)
+  and B46a (3.5 h) is 44.4 h.
