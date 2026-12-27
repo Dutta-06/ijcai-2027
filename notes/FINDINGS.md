@@ -3228,3 +3228,4 @@ so 11 of the 12 at-risk cells collapse (was 10). Paper not changed yet.
   paragraph rewritten, B43 in the list of experiments, 494 runs, Appendix C checker sentence. Untrained-network counts unchanged
   (standard rule below it on five rows). 0 errors, 0 overfull in both, abstract 196 words, Conclusion ends on page 7.
   Backups body_pre_b43.tex, supplement_pre_b43.tex.
+- 2026-12-27 ~20:35 UTC (user: "have the standard deviations go to the supplement and only mention them in main"): main_v109 (supplement unchanged, v48). Table 1 shows the three-seed means without +- values; its caption says "three seeds, with standard deviations in Appendix E"; section 7.1 keeps the sentence on standard deviations (1.8 for ours, 7.2 for fixed .8, 8.5 for the standard rule). 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_nosd.tex.
