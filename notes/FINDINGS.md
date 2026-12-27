@@ -3165,4 +3165,4 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
   the zero-mean assumption that section 4 refers to. (3) Fig. 1(a): the gradient arrow leaves the loss box from its side, clear of the
   "prediction" label. (4) "Boundary" was checked: every use in the main text means x*, and X is always "the required ratio"; no change.
   0 errors, 0 overfull, Conclusion ends on page 7. Backups body_pre_r25fix.tex, figs/fig_overview_pre_r25fix.tex.
-- 2026-12-27 ~11:45 UTC (user: "code we will release upon acceptance"): main_v103. The code-release placeholder in the Setup paragraph is now "We will release the code and the stability checker upon acceptance." One red TODO remains, in the Use of AI section (the authors' own statement of their checks).
+- 2026-12-27 ~11:45 UTC (user: "code we will release upon acceptance"): main_v103. The code-release placeholder in the Setup paragraph is now "We will release the code and the stability checker upon acceptance." Two red TODOs remain, both in the Use of AI section (the authors' own statement of their checks).
