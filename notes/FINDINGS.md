@@ -3120,3 +3120,11 @@ Predictions:
   fixed .5 does not: the separating case, for the paper. (b) It does not: the limit of the rule beyond R, for the supplement.
 - W5: SK never reaches a top share of .9 at 64x and 128x.
 Reported: final prototypes against the sweep's 32x cut-off of 28, kNN, and the top-share curve of every run.
+- B44 local CPU rehearsal (LOCAL_TEST, fake data, 2 workers, 1 epoch at batch 256): pin, data, launch, one full run with evaluation
+  and the summary row with the three new per-epoch lists all passed ("SESSION END ok"). The second worker was killed by this
+  container's 15 GB memory limit while both trained at once (rc -9), which is a limit of the rehearsal machine, not of the script;
+  the TPU machine has 377 GB. A batch of 16,384 itself cannot be rehearsed here; it changes only the number of micro-batches per step.
+- 2026-12-27 07:32 UTC (user: "launch the new tpu job"): B44 LAUNCHED as dino-in1k-b44 (kernel 155400644, kaggle_in1k_b44.py md5
+  0096bd07, TPU v5e-8), with dino-in1k-prep64 attached (confirmed in the notebook's metadata). Queued. TPU quota 3.5 of 20 h used.
+- B45 (user: "do the test") is NOT launched yet: both GPU session slots are held by B43a and B43b. It launches when a slot is free
+  and the quota allows its 2.7 h budget.
