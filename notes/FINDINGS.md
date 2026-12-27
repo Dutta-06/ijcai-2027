@@ -3241,3 +3241,12 @@ Only 6.8 of 45 GPU hours were free this week and 2.7 are held for B45, so B46a g
 2027-01-02 00:00 UTC (pay_to_scale is on).
 - 2026-12-27 20:03 UTC: B46a LAUNCHED as dino-b46a (kernel 155557802). GPU quota 38.23 of 45 h used; worst case with B45 (2.7 h)
   and B46a (3.5 h) is 44.4 h.
+- 2026-12-27 ~20:25 UTC (user: "cifar 100 and imagenet 100 I'll handle on Colab"): the Jan 2 Kaggle launch of B46b is CANCELLED (scheduled
+  task deleted). Two Colab scripts built by build_colab_seeds.py, for one GPU, one fresh process per run, resuming from results.jsonl,
+  with a copy to Google Drive after every run when Drive is mounted (CPU smoke test of launcher and resume passed for both):
+  - training/colab/colab_b46b_cifar100.py (md5 9cde0467): the 12 CIFAR-100 runs of B46b, standard and ours first. About 14 T4-hours.
+  - training/colab/colab_b47_in100_vits.py (md5 e44ca708): B47, seeds 1 and 2 for the two ViT-S ImageNet-100 rows, 20 runs named
+    B47_vits16x_<kind>_<adamw|lamb>_s<seed>, built from kaggle_dino_b30.py (the worker that produced those rows); every config equals
+    its seed-0 run (B17, B20, B29, B30) except name, seed and GPU. Order: LAMB standard and ours (seeds 1, 2), then the alternatives,
+    seed 1 before seed 2. About 3.3 T4-hours per run, 66 in all; RUNS=n keeps the first n.
+  Not prepared: the ViT-B/12 ImageNet-100 row (10 runs), which used the TPU worker.
