@@ -3191,3 +3191,30 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
   it. The move left a stretched column on page 7 and pushed the Conclusion two lines over, so three cuts were made: Fig. 2's caption
   says "DINO's schedules" and no longer "where the curve ends" (the plot marks the divergence), and Table 2's caption lost "The row
   with X uses its exact value for beta_1 = 0.9". 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_fig2move.tex.
+
+## B43 RESULTS (third seeds; dino-b43a and dino-b43b, Kaggle 2xT4, 08:48 to ~19:45 UTC Dec 27; 30 of 30 runs finished, every process rc 0,
+## no out-of-memory, nothing skipped). Logs kaggle_b43a_stdout.txt, kaggle_b43b_stdout.txt; script b43_three_seed.py, data b43_three_seed.json.
+Three-seed mean +- sample standard deviation of kNN %, with the final state of each seed (H healthy, P partial, U uniform; Table 1
+cut-offs 68, 97, 170, 208, 128; every seed relabelled from the raw logs):
+| row                    | standard        | no scaling      | fixed .5        | fixed .8        | SK              | ours            |
+| MobileNetV3, PathMNIST | 58.1+-8.5 HUH   | 61.6+-3.1 UPU   | 78.1+-0.4 HHH   | 74.8+-2.7 HHH   | 75.5+-2.1 HHH   | 77.4+-1.8 HHH   |
+| MLP-Mixer, EuroSAT     | 71.0+-5.6 PHP   | 71.7+-7.1 UUU   | 81.7+-1.7 HHH   | 80.7+-7.2 HHH   | 76.7+-2.5 UUH   | 82.5+-1.8 HHH   |
+| ConvNeXt-T, STL-10     | 42.1+-4.0 HHP   | 39.5+-0.3 UUU   | 51.1+-0.9 HHH   | 49.2+-1.0 HHH   | 48.6+-0.8 HHH   | 49.7+-0.9 HHH   |
+| Swin-T, Tiny-ImageNet  | 4.0+-2.1 PHH    | 4.1+-0.1 UUU    | 6.5+-0.1 HHH    | 6.3+-0.1 HHH    | 6.5+-0.1 HHH    | 6.4+-0.2 HHH    |
+| MaxViT-T, Food-101     | 4.5+-0.2 HHH    | 5.3+-1.7 UHH    | 6.5+-0.6 HHH    | 5.0+-0.3 HHH    | 7.9+-0.4 HHH    | 6.6+-1.5 HHH    |
+What it shows:
+- Ours is healthy in all 15 runs and ahead of the standard rule on all five rows, by 19.3, 11.5, 7.5, 2.4 and 2.1 points.
+- Ours is best on MLP-Mixer and within 0.1 (Swin), 0.6 (MobileNetV3), 1.3 (MaxViT, behind SK) and 1.5 (ConvNeXt, behind fixed .5).
+- Largest standard deviation over the five rows: ours 1.8, fixed .5 1.7, SK 2.5, no scaling 7.1, fixed .8 7.2, standard 8.5.
+- The standard rule is now not healthy in at least one seed on four of the five rows (ConvNeXt seed 2 ends with 86 prototypes
+  against a cut-off of 170); only MaxViT stays healthy in all three. SK on MLP-Mixer is healthy in seed 2 (438 prototypes, 79.6).
+Table 1 as a whole with these means (11 complete rows; the other seven rows unchanged):
+| method     | mean kNN | mean rank | best | within 1 pt | largest shortfall | rows not healthy |
+| standard   | 20.6     | 5.64      | 0    | 0           | 54.7              | 10 |
+| no scaling | 23.6     | 4.64      | 0    | 1           | 34.7              | 7  |
+| fixed .5   | 33.1     | 2.09      | 4    | 9           | 3.4               | 0  |
+| fixed .8   | 24.6     | 4.09      | 0    | 3           | 52.7              | 2  |
+| SK         | 32.7     | 2.36      | 6    | 7           | 5.8               | 1  |
+| ours       | 33.3     | 1.73      | 5    | 8           | 1.4               | 0  |
+Ours beats the standard rule on 12 of 12 rows. The checker's tally changes in one cell: the standard rule on ConvNeXt is now partial,
+so 11 of the 12 at-risk cells collapse (was 10). Paper not changed yet.
