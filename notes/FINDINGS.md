@@ -3143,3 +3143,17 @@ base batch". Supplement: Appendix D is now "List of Experiments" (round, what it
 outcomes, the paragraph on later changes and the list of failed predictions are removed; seven sentences in Appendix E that scored
 recorded predictions are reworded as results. Every measured number they carried is still in Appendix E or Table 1. Backups:
 body_pre_present.tex, supplement_pre_present.tex.
+
+## 2026-12-27: the released checker on every cell of Table 1 (script table1_checker.py; user: "Run checker on Table 1")
+Each cell checked from its configuration alone (beta .996^k, tau_t .04 at the start, optimiser momentum .9, DINO's schedules for the
+CIFAR rows and the five further families, constant for the ViT rows), compared with the cell's final state in Table 1.
+- STABLE, centring with a scaled teacher (ours 12, fixed .5 11, fixed .8 at 16x 9): 32 cells, 32 healthy.
+- UNSTABLE (standard rule at 32x, CIFAR-10 and CIFAR-100): 2 cells, both diverge.
+- AT RISK (standard rule at 16x, 10 cells; fixed .8 at 32x, 2 cells): 10 of 12 collapse. The two that end healthy are the standard
+  rule on ConvNeXt-T and MaxViT-T, where the schedules lift x above X by epoch 3.6.
+- No cell is in the NEAR band, so the fitted factor 1.2 plays no part in any of these verdicts.
+- No scaling (11 cells, STABLE): no dominant or partial collapse; 4 healthy and 7 uniform, which the centring verdict does not address.
+- Sinkhorn-Knopp (11 cells, no centring loop): 10 healthy, 1 uniform (MLP-Mixer).
+Paper main_v101 / supplement_v46: one sentence at the end of the Prediction subsection (all 34 confident verdicts right, 10 of 12
+at-risk cells collapse) and the full breakdown in Appendix C. To keep the Conclusion on page 7, the alternatives paragraph of 6.1 was
+shortened (its sentence that SK and fixed .5 finish within a few points of ours is gone; Table 1 shows it) and two clauses were cut.
