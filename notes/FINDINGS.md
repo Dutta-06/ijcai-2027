@@ -3169,3 +3169,9 @@ shortened (its sentence that SK and fixed .5 finish within a few points of ours 
 - 2026-12-27 ~11:55 UTC (user: "remove the use of ai section, mark it as complete, I will add myself"): main_v104. The Use of AI section is removed from the paper and is no longer a pending item; the user writes it. The removed draft is kept in paper/use_of_ai_removed_draft.tex. No red TODO is left in the paper.
 - 2026-12-27 ~14:25 UTC: reviewer r26 on main_v104 (fresh agent, main text only): 6 weak accept, confidence 4; axes 6/7/6/7/5/5
   (r25 on nearly the same text: 5, axes 7/6/6/6/5/4). Summary in paper/sim_paper/review_r26_summary.md. No change applied.
+- 2026-12-27 ~14:40 UTC (user: "Fix wording slips", from reviewer r26): main_v105 / supplement_v47. (1) 6.3 no longer says "(one seed
+  each" for the five further rows. (2) "exactly" dropped before the searched values of X. (3) The 8,192 sentence again names rho near
+  0.5, which is what ties the uniform run to Theorem 1. (4) "8 of the 11 rows with every method" explains the 11 against the twelve.
+  (5) "Application" is now its own section 5, so section 4 has no lone subsection; Experiments, Results, Discussion and Conclusion
+  are sections 6 to 9 (all references are by label; the supplement cites only sections 3 and 4). (6) The unused placeholder macro is
+  removed from both sources. 0 errors, 0 overfull, Conclusion ends on page 7. Backups body_pre_r26fix.tex, preamble_pre_r26fix.tex.
