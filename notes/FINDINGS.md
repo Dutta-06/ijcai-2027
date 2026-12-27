@@ -3218,3 +3218,13 @@ Table 1 as a whole with these means (11 complete rows; the other seven rows unch
 | ours       | 33.3     | 1.73      | 5    | 8           | 1.4               | 0  |
 Ours beats the standard rule on 12 of 12 rows. The checker's tally changes in one cell: the standard rule on ConvNeXt is now partial,
 so 11 of the 12 at-risk cells collapse (was 10). Paper not changed yet.
+- 2026-12-27 ~20:20 UTC (user: "Update Table 1"): main_v108 / supplement_v48 (script apply_b43.py). Table 1: the five further rows show
+  three-seed means with the standard deviation after a small +-, worst state as superscript, best per row in bold, gains +19.3,
+  +11.5, +7.6, +2.4, +2.1; summary rows 10, 7, 0, 2, 1, 0 of 11 not healthy and largest shortfall 54.7, 34.7, 3.4, 52.7, 5.8, 1.4.
+  Text: abstract and 7.1 say within 1.4 points of the best; 28 runs of ours healthy; standard deviation at most 1.8 against up to
+  7.2 (fixed .8) and 8.5 (standard rule); SK uniform on EuroSAT in two of three seeds, almost six points below ours; checker 11 of
+  12 at-risk cells collapse (table1_checker.py rerun on the new table: 32 stable healthy, 2 unstable diverged, 11 of 12 at risk).
+  Supplement: full Table 1 rows updated (linear, prototype ranges, 3 seeds), new three-seed table (tab:threeseed), seed-spread
+  paragraph rewritten, B43 in the list of experiments, 494 runs, Appendix C checker sentence. Untrained-network counts unchanged
+  (standard rule below it on five rows). 0 errors, 0 overfull in both, abstract 196 words, Conclusion ends on page 7.
+  Backups body_pre_b43.tex, supplement_pre_b43.tex.

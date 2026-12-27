@@ -27,16 +27,16 @@ two = json.load(open("b37_two_seed.json"))
 cells = {}
 for f in FAM:
     for m in METH:
-        ks, labs, nps = [], [], []
+        ks, labs, nps, lins = [], [], [], []
         if m in ("ema", "ours"):
             for nm in (f"B2{5 if f in ('mbv3_path','mixer_eurosat') else 6 if f in ('convnext_stl','swin_tin') else 7}_{f}_16x_{m}", f"B34_{f}_16x_{m}_s1"):
-                r = R[nm]; ks.append(r["knn"]); labs.append(label(f, r)); nps.append(r["np"])
+                r = R[nm]; ks.append(r["knn"]); lins.append(100 * r["lin"]); labs.append(label(f, r)); nps.append(r["np"])
         else:
             for nm in (f"B33_{f}_16x_{m}", f"B37_{f}_16x_{m}_s1"):
-                r = R[nm]; ks.append(r["knn"]); labs.append(label(f, r)); nps.append(r["np"])
+                r = R[nm]; ks.append(r["knn"]); lins.append(100 * r["lin"]); labs.append(label(f, r)); nps.append(r["np"])
             t = two[f"{f}|{m}"]; assert max(abs(a_ - b_) for a_, b_ in zip(t["raw"], ks)) < 6e-4 and t["np"] == nps, (f, m, t, ks, nps)
-        r = R[f"B43_{f}_16x_{m}_s2"]; ks.append(r["knn"]); labs.append(label(f, r)); nps.append(r["np"])
-        cells[(f, m)] = dict(k=[100 * x for x in ks], lab=labs, np=nps, mt2=MT.get(f"B43_{f}_16x_{m}_s2"))
+        r = R[f"B43_{f}_16x_{m}_s2"]; ks.append(r["knn"]); lins.append(100 * r["lin"]); labs.append(label(f, r)); nps.append(r["np"])
+        cells[(f, m)] = dict(k=[100 * x for x in ks], lab=labs, np=nps, lin=lins, mt2=MT.get(f"B43_{f}_16x_{m}_s2"))
 ORDER = "DUPH"
 print(f"{'row':24s} " + " ".join(f"{m:>16s}" for m in METH))
 for f in FAM:
