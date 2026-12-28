@@ -3291,3 +3291,14 @@ level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Tabl
 (no scaling 48.8 -> 49.3, fixed .5 82.8 -> 83.0, fixed .8 30.8 -> 30.7) and in the summary row (largest shortfall of no scaling
 34.7 -> 34.2, of fixed .8 52.7 -> 52.8). Paper not changed yet.
   colab_b46b_cifar100.py md5 cbae97e9 (13 runs).
+- 2026-12-28 ~03:50 UTC (user: "Update paper with both"): main_v110 / supplement_v49 (script apply_b45_b46.py).
+  B46a: Table 1's CIFAR-10 row now has three-seed means for no scaling (49.3), fixed .5 (83.0) and fixed .8 (30.7); the summary row's
+  largest shortfall is 34.2 for no scaling and 52.8 for fixed .8. Supplement: full Table 1 rows (linear, prototype ranges, 3 seeds)
+  and the seed-spread paragraph give the CIFAR-10 seeds and standard deviations.
+  B45: Discussion, "Choosing among the alternatives" now says that a fixed .5 holds at 32 times but collapses at 48, where our rule
+  stays healthy and 17 points ahead. Supplement: new paragraph "Beyond the scales of Table 1" with Table tab:beyond (48x to 128x,
+  including SK and the loss of prototypes of both centring methods from 64x on, and the one-seed caveat).
+  List of experiments has B45 (18 runs) and B46 (5 runs); 517 runs. To keep the Conclusion on page 7, the sentence on the 8,192
+  batch left the main text (it is in the supplement's "Real large batches" paragraph). Mean rank, rows within a point and the
+  checker tally were recomputed and the text's counts still hold. 0 errors, 0 overfull in both.
+  Backups body_pre_b45b46.tex, supplement_pre_b45b46.tex.
