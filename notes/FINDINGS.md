@@ -3302,3 +3302,5 @@ level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Tabl
   batch left the main text (it is in the supplement's "Real large batches" paragraph). Mean rank, rows within a point and the
   checker tally were recomputed and the text's counts still hold. 0 errors, 0 overfull in both.
   Backups body_pre_b45b46.tex, supplement_pre_b45b46.tex.
+- 2026-12-28 ~04:05 UTC: reviewer r27 on main_v110 (fresh agent, main text only): 5 borderline, confidence 4; axes 5/6/5/6/4/5
+  (r26: 6; r25: 5). Summary in paper/sim_paper/review_r27_summary.md. No change applied.
