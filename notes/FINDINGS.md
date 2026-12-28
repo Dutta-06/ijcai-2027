@@ -3328,3 +3328,23 @@ level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Tabl
 - 2026-12-28 19:59 UTC: Colab: B46_C100_KB32_ema_s1 done (standard rule, CIFAR-100 seed 1): one prototype takes every image at the start, loss diverges at epoch 10, kNN 4.9, 4 prototypes (seed 0: 9.8). B46_C100_KB32_ours_s1 at epoch 62 with 770 prototypes.
 - 2026-12-28 20:40 UTC: Colab: B46_C100_KB32_ours_s1 done: kNN 40.3, linear 51.3, 872 prototypes, healthy (seed 0: 41.1). B46_C100_KB32_ema_s2 done: diverged at epoch 10, kNN 8.3, 1 prototype. B46_C100_KB32_ours_s2 at epoch 42 with 797 prototypes. 4 of 13 runs done.
 - 2026-12-28 ~20:55 UTC: colab_b47_in100_vits.py now takes START=k to skip the first k runs (md5 8e1dd92b; run order and configs unchanged, checked), so its remaining 16 runs can be split over further runtimes. The copy already running on the first runtime is the earlier build (e44ca708) with RUNS=4 and is unaffected.
+
+## Colab seed runs, state when the user closed the runtime (2026-12-28 22:15 UTC; user: "save results, I'm closing Colab for now")
+8 of the 13 CIFAR runs finished and are saved (dino/colab_b46b_results.jsonl, also in the repository): final kNN, linear accuracy,
+prototypes, top share, Hind, epochs and the largest top share of each run. The per-epoch curves were not saved: the runtime's file
+download host is not allowed from this session and Drive was not mounted.
+| run (CIFAR-100, 32x unless noted) | kNN % | linear % | prototypes | state |
+| CIFAR-10 SK seed 2                | 83.6  | 86.1     | 1432       | healthy |
+| standard seed 1                   | 4.9   | 6.3      | 4          | diverged at epoch 10 |
+| standard seed 2                   | 8.3   | 7.4      | 1          | diverged at epoch 10 |
+| ours seed 1                       | 40.3  | 51.3     | 872        | healthy |
+| ours seed 2                       | 43.9  | 56.0     | 987        | healthy |
+| fixed .8 seed 1                   | 5.9   | 3.6      | 7          | diverged at epoch 7 |
+| fixed .8 seed 2                   | 5.7   | 4.3      | 8          | diverged at epoch 5 |
+| SK seed 1                         | 44.2  | 55.0     | 1457       | healthy |
+With seed 0 (standard 9.8, ours 41.1, fixed .8 7.7, SK 42.3): standard 7.7 +- 2.5 (diverges in all three seeds), ours 41.8 +- 1.9
+(healthy in all three), fixed .8 6.4 +- 1.1 (diverges in all three), SK 43.3 on two seeds. Ours is 34.1 points above the standard rule.
+NOT run: fixed .5 seed 1 (was at epoch 34 when the runtime closed, lost), no scaling seed 1, and seed 2 of SK, fixed .5 and no
+scaling (5 CIFAR-100 runs); none of the ImageNet-100 runs (B47) started. To resume on a new runtime without repeating the 8
+finished runs, write their names into /content/out_b46b/results.jsonl before launching (the launcher skips names found there).
+Table 1's CIFAR-100 row is not updated yet: three of its six cells have three seeds.
