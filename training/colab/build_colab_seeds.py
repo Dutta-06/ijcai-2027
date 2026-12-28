@@ -51,10 +51,10 @@ def rep(s, a, c, n=1):
 s = open("kaggle_dino_b46b.py").read()
 i = s.index("configs = []\nconfigs += [K32("); j = s.index("def cost(c):")
 order = [("ema", 1), ("ours", 1), ("ema", 2), ("ours", 2), ("fixedm0.8", 1), ("fixedm0.8", 2), ("SK", 1), ("fixedm0.5", 1), ("noscale", 1), ("SK", 2), ("fixedm0.5", 2), ("noscale", 2)]
-s = s[:i] + "configs = [" + ",\n           ".join(f"K32('c100', '{k}', {sd}, 0)" for k, sd in order) + "]\n" + s[j:]
+s = s[:i] + "configs = [K32('c10', 'SK', 2, 0),   # the one CIFAR-10 run that B46a's time limit left out\n           " + ",\n           ".join(f"K32('c100', '{k}', {sd}, 0)" for k, sd in order) + "]\n" + s[j:]
 s = rep(s, B43_LAUNCH, colab_launch("b46b_cifar100"))
 s = rep(s, "SESSION_BUDGET = 7.5 * 3600", 'SESSION_BUDGET = float(os.environ.get("BUDGET_H", "23")) * 3600')
-s = "# COLAB (one GPU): third seeds for the CIFAR-100 row of Table 1. Run:  !python -u colab_b46b_cifar100.py 2>&1 | tee /content/b46b.log\n#  Optional: mount Google Drive first for a backup after every run; BUDGET_H (default 23) caps the session. Resumes from results.jsonl.\n" + s
+s = "# COLAB (one GPU): third seeds for the CIFAR-100 row of Table 1, and the last CIFAR-10 run (SK, seed 2). Run:  !python -u colab_b46b_cifar100.py 2>&1 | tee /content/b46b.log\n#  Optional: mount Google Drive first for a backup after every run; BUDGET_H (default 23) caps the session. Resumes from results.jsonl.\n" + s
 open("colab_b46b_cifar100.py", "w").write(s)
 # ---------------------------------------------------------------- ImageNet-100 ViT-S (AdamW and LAMB rows)
 s = open("kaggle_dino_b30.py").read()

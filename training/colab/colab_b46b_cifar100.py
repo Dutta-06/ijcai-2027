@@ -1,4 +1,4 @@
-# COLAB (one GPU): third seeds for the CIFAR-100 row of Table 1. Run:  !python -u colab_b46b_cifar100.py 2>&1 | tee /content/b46b.log
+# COLAB (one GPU): third seeds for the CIFAR-100 row of Table 1, and the last CIFAR-10 run (SK, seed 2). Run:  !python -u colab_b46b_cifar100.py 2>&1 | tee /content/b46b.log
 #  Optional: mount Google Drive first for a backup after every run; BUDGET_H (default 23) caps the session. Resumes from results.jsonl.
 # BATCH 46b (Kaggle 2xT4): third seeds for the CIFAR-100 row of Table 1 (ResNet-18, 32x, DINO's recipe),
 #  built by build_b46.py from kaggle_dino_b43a.py. One fresh process per run. The original header follows.
@@ -527,7 +527,8 @@ def K32(data, kind, seed, gpu):
     tag = 'C10' if data == 'c10' else 'C100'
     return G(f'B46_{tag}_KB32_{kind}_s{seed}', 0.07, m, beta, 100, seed=seed, data=data, norm=norm, bs=bs, micro=512,
              lr_mult=(bs / 256) ** 0.5, gpu=gpu, **REC)
-configs = [K32('c100', 'ema', 1, 0),
+configs = [K32('c10', 'SK', 2, 0),   # the one CIFAR-10 run that B46a's time limit left out
+           K32('c100', 'ema', 1, 0),
            K32('c100', 'ours', 1, 0),
            K32('c100', 'ema', 2, 0),
            K32('c100', 'ours', 2, 0),

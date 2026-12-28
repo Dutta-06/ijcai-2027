@@ -3273,3 +3273,21 @@ What it shows:
 - The standard rule collapses in the first epochs and diverges within 3 to 5 epochs at every scale (29 to 33%).
 Caveats: momenta only (batch stays 256), one seed at 48x and 64x.
 - 2026-12-27 23:20 UTC: B46a still running; GPU quota 42.53 of 45 h, at most 44.0 h when it ends. B44 still queued.
+
+## B46a RESULTS (dino-b46a, Kaggle 2xT4, about 21:19 to 00:45 UTC; 5 of 6 runs finished). Log kaggle_b46a_stdout.txt.
+The sixth run, SK seed 2, was left out by the session's time guard by 0.01 h (elapsed 1.92 h + estimate 1.59 h against a budget of
+3.5 h). It cannot run on Kaggle this week (GPU quota 43.68 of 45 h used), so it is now the first run of the Colab script
+colab_b46b_cifar100.py (13 runs, md5 below), which the user runs.
+CIFAR-10 at 32x, kNN % per seed (prototypes):
+| method     | seeds                  | mean +- sd   | prototypes     | final state |
+| standard   | 30.1, 30.1, 26.1       | 28.8 +- 2.3  | 2, 3, 1        | diverged    |
+| no scaling | 49.3, 48.2, 50.4       | 49.3 +- 1.1  | 39, 39, 69     | uniform     |
+| fixed .5   | 82.8, 82.9, 83.4       | 83.0 +- 0.3  | 778, 781, 904  | healthy     |
+| fixed .8   | 30.8, 30.0, 31.3       | 30.7 +- 0.7  | 5, 5, 8        | diverged    |
+| SK         | 83.2, 83.7 (two seeds) | 83.5         |                | healthy     |
+| ours       | 83.4, 83.6, 83.5       | 83.5 +- 0.1  | 906, 855, 900  | healthy     |
+What it shows: every state repeats across seeds. Ours is 54.7 points above the standard rule with a standard deviation of 0.1,
+level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Table 1 would change in three cells of this row
+(no scaling 48.8 -> 49.3, fixed .5 82.8 -> 83.0, fixed .8 30.8 -> 30.7) and in the summary row (largest shortfall of no scaling
+34.7 -> 34.2, of fixed .8 52.7 -> 52.8). Paper not changed yet.
+  colab_b46b_cifar100.py md5 cbae97e9 (13 runs).
