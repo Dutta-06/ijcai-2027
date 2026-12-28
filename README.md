@@ -21,9 +21,10 @@ sharpening and the EMA teacher), treated as one feedback loop. The paper itself 
   `X(beta, beta1)` derived from the momentum of the student's optimiser (Lemma 1 of the supplement; `--beta1`, default 0.9),
   which replaces an earlier margin of 1.35 x* that had been calibrated on the runs.
 
-About 290 real-scale runs test these predictions: six backbones (ResNet-18 to ViT-B), four datasets (CIFAR-10/100,
-Tiny-ImageNet, ImageNet-100), AdamW and LAMB, batch scale-ups of 1× to 32×. **Every batch was pre-registered**:
-predictions and pass rules were written into `notes/FINDINGS.md` before launch, and misses are recorded as misses.
+About 520 real-scale runs test these predictions: ten backbones (ResNet-18, MobileNetV3, ConvNeXt-T, Swin-T, MaxViT-T,
+an MLP-Mixer and ViT-Tiny to ViT-B), nine datasets (CIFAR-10/100, STL-10, Tiny-ImageNet, ImageNet-100, ImageNet-1k,
+PathMNIST, EuroSAT, Food-101), AdamW and LAMB, and scale-ups of 1× to 32× (momenta up to 128×). The lab log
+`notes/FINDINGS.md` records every batch with its settings and results, in the order they were run.
 
 | Claim | Outcome |
 |---|---|
@@ -33,8 +34,13 @@ predictions and pass rules were written into `notes/FINDINGS.md` before launch, 
 | Batch scaling, CIFAR-10 32× | teacher-only rule kNN .301 / .301; coupled rule .834 / .836 |
 | Batch scaling, ViT-B ImageNet-100 16× | teacher-only rule collapses to 1 prototype (2/2 seeds); coupled rule healthy (2/2) |
 | Sinkhorn–Knopp temperature threshold | in (.07, .085] on two seeds; predicted ≈ .0775 |
+| Scale-up comparison of six methods, 12 settings | coupled rule healthy in all 28 runs, ahead of the teacher-only rule on 12 of 12 settings, never more than 1.4 points behind the best method |
+| Three seeds (six settings) | standard deviation of the coupled rule at most 1.8 points; up to 8.5 for the teacher-only rule |
+| Checker on those 12 settings, from the configuration alone | 34 of 34 confident verdicts right; 11 of the 12 settings it flags as at risk collapse |
+| Beyond 32× (momenta of a 48× scale-up, CIFAR-10) | coupled rule healthy at 57.1%; a fixed centre momentum of 0.5 collapses to 5 prototypes at 40.4% |
 
-`notes/MASTER_TABLE.md` has every claim, batch, headline number and miss in one place.
+`notes/MASTER_TABLE.md` has every claim, batch and headline number up to batch B17 in one place; later batches are in
+`notes/FINDINGS.md`.
 
 ## Try the checker
 
@@ -60,15 +66,17 @@ suggests `m -> m^kappa`.
 ```
 checker/            stability_checker.py: the pre-training checker
 theory/             numerical checks of the theorems and the toy model (JAX/NumPy)
+  lemma_check/      step-by-step numerical and symbolic checks of the fast-teacher lemma
   results/          toy-experiment outputs (E2–E9)
 training/gpu/       one self-contained script per batch, as run on Kaggle / Colab GPUs
 training/tpu/       TorchTPU worker, launcher and builders (Colab / Kaggle TPU v5e), CPU equivalence tests
+training/colab/     single-GPU seed scripts with resume, as run on Colab
 training/tests/     LAMB implementation check against timm
 analysis/           scripts that turn the logs into every reported number and figure
 results/logs/       per-epoch training logs (stdout of every session)
 results/records/    per-run result records (JSONL) and the TPU parity summary
 results/analysis/   saved outputs of the analysis scripts
-notes/              FINDINGS (pre-registrations and results, chronological), THEORY, MASTER_TABLE
+notes/              FINDINGS (lab log, chronological), THEORY, MASTER_TABLE
   literature/       literature review and novelty check behind the positioning
 ```
 
@@ -119,17 +127,30 @@ Training scripts were run as Kaggle or Colab sessions; each one downloads its ow
 | B15 | coupled rule seed 1; Sinkhorn at τ .085 | `kaggle_dino_b15.py` | `kaggle_b15_stdout.txt` |
 | B16 | 30-epoch ImageNet-100 | `training/tpu/tpu_worker.py` | `b16_*` |
 | B17 | AdamW vs LAMB, ViT-S 16× | `kaggle_dino_b17.py` | `kaggle_b17_stdout.txt` |
-| B18 | ImageNet-1k, early training (pre-registered, not yet run) | `training/tpu/kaggle_in1k_b18.py` | — |
-| B19 | more batch-scaling comparisons (pre-registered, running) | `kaggle_dino_b19.py` | — |
-| B20 | no-scaling and ViT-S Sinkhorn–Knopp baselines (pre-registered, queued) | `kaggle_dino_b20.py` | — |
+| B18 | ImageNet-1k, early training (superseded by B23, B32 and B35) | `training/tpu/kaggle_in1k_b18.py` | `kaggle_b18d_stdout.txt` |
+| B19 | seeds, 8× and 24×, fixed centre momenta, CIFAR-100 | `kaggle_dino_b19.py` | `kaggle_b19_stdout.txt` |
+| B20 | no scaling; Sinkhorn–Knopp on ViT-S | `kaggle_dino_b20.py` | `kaggle_b20_stdout.txt` |
+| B21, B22 | sweep at fast teachers; third seeds; Sinkhorn–Knopp at τ .085 for 30 epochs | `kaggle_dino_b21.py`, `b22.py` | `kaggle_b21/b22_stdout.txt` |
+| B23, B24 | ImageNet-1k pair; 100-epoch ImageNet-100; ViT-S under DINO's schedules | `training/tpu/tpu_worker_in1k.py` | `colab_b23_*`, `colab_b24_*` |
+| B25–B27 | MobileNetV3, MLP-Mixer, ConvNeXt-T, Swin-T, MaxViT-T on five further datasets | `kaggle_dino_b25.py` – `b27.py` | `kaggle_b25/b26/b27_stdout.txt` |
+| B28–B31 | the alternatives (no scaling, fixed centre momenta, Sinkhorn–Knopp) on CIFAR-100, ViT-S and ViT-B | `kaggle_dino_b28.py` – `b30.py`, `training/tpu/b31_queue_cell.py` | `kaggle_b28 … b30_stdout.txt`, `colab_b31_*` |
+| B32, B35 | ImageNet-1k alternatives and the ViT-B pair | `training/a100/b32*_launch_cell.py`, `training/tpu/kaggle_in1k_b35f.py` | `colab_b32_results.json`, `kaggle_b35f_stdout.txt` |
+| B33, B34, B37, B43 | alternatives and seeds 1 and 2 for the five further families | `kaggle_dino_b33*.py`, `b34.py`, `b37*.py`, `b43a/b.py` | `colab_b33_results.json`, `kaggle_b33k … b43b_stdout.txt` |
+| B36 | untrained networks under the same evaluation | `kaggle_dino_b36.py` | `kaggle_b36_stdout.txt` |
+| B38 | real batches of 4,096 and 8,192 from a base of 256 | `kaggle_dino_b38.py` | `kaggle_b38_stdout.txt` |
+| B39–B42 | student's gain late and early in training; optimiser momentum; size of the neglected coupling | `kaggle_dino_b39.py` – `b42.py` | `kaggle_b39 … b42_stdout.txt`, `b40m*` |
+| B44 | real batch 1,024 → 16,384 on ImageNet-1k (queued on a Kaggle TPU) | `training/tpu/kaggle_in1k_b44.py` | — |
+| B45 | coupled rule against a fixed centre momentum of 0.5 at the momenta of 48× to 128× | `kaggle_dino_b45.py` | `kaggle_b45_stdout.txt` |
+| B46 | further seeds for the CIFAR-10 and CIFAR-100 rows (CIFAR-100 running on Colab) | `kaggle_dino_b46a.py`, `training/colab/colab_b46b_cifar100.py` | `kaggle_b46a_stdout.txt`, `colab_b46b_results.jsonl` |
+| B47 | seeds 1 and 2 for the ViT-S ImageNet-100 rows (running on Colab) | `training/colab/colab_b47_in100_vits.py` | — |
 
 ## Scope and known limits
 
 The analysis concerns full collapse (uniform or dominant) and the partial collapse in prototype usage just past the
 boundary; it does not explain prototype redundancy at stable settings. The linear results are local; the global
 Lyapunov certificate covers the reduced (slow-teacher) centring loop only. Fast teachers (`1 - beta > 0.03`) need a
-stricter `x` than the formula. The largest completed setting is ViT-B on ImageNet-100 at 96 px. See
-`notes/MASTER_TABLE.md`, section 5, for every miss.
+stricter `x` than the formula. The largest completed settings are ViT-B/8 on ImageNet-1k at 64 px for 5 epochs and ViT-B/12 on ImageNet-100 at 96 px; the
+scale-ups start from base batches of 64 to 256, and a run from DINO's own base of 1,024 to 16,384 (B44) is queued. Results that go against a claim are reported with the others in `notes/FINDINGS.md`.
 
 ## Licence
 

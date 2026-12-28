@@ -3316,3 +3316,12 @@ level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Tabl
   the two keep separate result files. Creating /content/STOP stops the chain after the CIFAR part. Drive is not mounted (it cannot
   be mounted through the connector), so results.jsonl is copied to the scratchpad at each check. First run B46_C10_KB32_SK_s2 at
   about 27 s per epoch on the L4 (about 45 minutes per 100-epoch run, half the T4 time): CIFAR part about 7 h, ImageNet-100 part about 7 h.
+- 2026-12-28 19:25 UTC: Colab, first run done: B46_C10_KB32_SK_s2 kNN 83.6, linear 86.1, 1,432 prototypes, healthy (2,722 s on the L4).
+  CIFAR-10 SK now has three seeds, 83.2, 83.7 and 83.6 (mean 83.5, sd 0.3); the Table 1 cell is unchanged. Saved as
+  results/logs/colab_b46b_results.jsonl. The CIFAR-100 runs follow.
+- 2026-12-28 ~19:40 UTC (user: "make sure ijcai-2027 up to date"): repository synced. Logs, training scripts and this log already
+  matched the scratchpad. Added: theory/lemma_check/ (26 scripts), theory/closed_forms.py and prof.py, results/logs/margin_pilot.jsonl,
+  analysis/b37_two_seed.json and table1_three_seed_rows.json, the first Colab result. README rewritten where stale: run, backbone and
+  dataset counts, four new result rows, the layout, the batch table through B47, and the scope paragraph; MASTER_TABLE.md marked as
+  covering R to B17. Left out on purpose: the paper and supplement (kept separately), the Kaggle launch helpers (they hold the account
+  name), and scratch work from unrelated earlier topics.

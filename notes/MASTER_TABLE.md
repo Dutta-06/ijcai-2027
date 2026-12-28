@@ -1,5 +1,7 @@
 # Master table: DINO centring / sharpening as a feedback loop (status 2026-12-14)
 
+> This table covers batches R to B17. Later batches (B18 onwards) are recorded in `FINDINGS.md`.
+
 Source of truth: `FINDINGS_v0.md` (every batch pre-registered before launch unless marked post hoc).
 Health labels at the final epoch: **D** dominant (top share >= .9), **U** uniform (Hind > .8), **H** healthy
 (prototypes in use >= 0.4 x a same-setting reference), **P** partial (otherwise).
