@@ -3309,3 +3309,10 @@ level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Tabl
   three places: the abstract ("puts 16 times at risk"), the introduction ("shows that 16 times is at risk") and section 5 ("The first
   is at risk and the second collapses."). (3) Table 1's caption says the base-batch runs "take k times more steps". Abstract 198
   words, 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_r27fix.tex.
+- 2026-12-28 18:39 UTC (user: "L4 runtime active, proceed"): Colab seed runs STARTED on the user's L4 runtime through the Colab
+  connector. /content/run_all.sh runs colab_b46b_cifar100.py (md5 cbae97e9, 13 runs, OUT=/content/out_b46b, log /content/b46b.log)
+  and then the first four runs of colab_b47_in100_vits.py (md5 e44ca708, RUNS=4: LAMB standard and ours, seeds 1 and 2;
+  OUT=/content/out_b47, log /content/b47.log). The only change on the runtime is that each script reads OUT from the environment, so
+  the two keep separate result files. Creating /content/STOP stops the chain after the CIFAR part. Drive is not mounted (it cannot
+  be mounted through the connector), so results.jsonl is copied to the scratchpad at each check. First run B46_C10_KB32_SK_s2 at
+  about 27 s per epoch on the L4 (about 45 minutes per 100-epoch run, half the T4 time): CIFAR part about 7 h, ImageNet-100 part about 7 h.
