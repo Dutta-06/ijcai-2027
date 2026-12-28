@@ -36,7 +36,7 @@ PathMNIST, EuroSAT, Food-101), AdamW and LAMB, and scale-ups of 1× to 32× (mom
 | Sinkhorn–Knopp temperature threshold | in (.07, .085] on two seeds; predicted ≈ .0775 |
 | Scale-up comparison of six methods, 12 settings | coupled rule healthy in all 28 runs, ahead of the teacher-only rule on 12 of 12 settings, never more than 1.4 points behind the best method |
 | Three seeds (six settings) | standard deviation of the coupled rule at most 1.8 points; up to 8.5 for the teacher-only rule |
-| Checker on those 12 settings, from the configuration alone | 34 of 34 confident verdicts right; 11 of the 12 settings it flags as at risk collapse |
+| Checker on the cells of that comparison, from the configuration alone | 34 of 34 confident verdicts right; 11 of the 12 cells it flags as at risk collapse |
 | Beyond 32× (momenta of a 48× scale-up, CIFAR-10) | coupled rule healthy at 57.1%; a fixed centre momentum of 0.5 collapses to 5 prototypes at 40.4% |
 
 `notes/MASTER_TABLE.md` has every claim, batch and headline number up to batch B17 in one place; later batches are in
