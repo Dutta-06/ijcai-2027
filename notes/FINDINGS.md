@@ -3326,3 +3326,4 @@ level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Tabl
   covering R to B17. Left out on purpose: the paper and supplement (kept separately), the Kaggle launch helpers (they hold the account
   name), and scratch work from unrelated earlier topics.
 - 2026-12-28 19:59 UTC: Colab: B46_C100_KB32_ema_s1 done (standard rule, CIFAR-100 seed 1): one prototype takes every image at the start, loss diverges at epoch 10, kNN 4.9, 4 prototypes (seed 0: 9.8). B46_C100_KB32_ours_s1 at epoch 62 with 770 prototypes.
+- 2026-12-28 20:40 UTC: Colab: B46_C100_KB32_ours_s1 done: kNN 40.3, linear 51.3, 872 prototypes, healthy (seed 0: 41.1). B46_C100_KB32_ema_s2 done: diverged at epoch 10, kNN 8.3, 1 prototype. B46_C100_KB32_ours_s2 at epoch 42 with 797 prototypes. 4 of 13 runs done.
