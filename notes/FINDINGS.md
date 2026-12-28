@@ -3304,3 +3304,8 @@ level with SK and 0.5 above fixed .5; fixed .8 diverges in all three seeds. Tabl
   Backups body_pre_b45b46.tex, supplement_pre_b45b46.tex.
 - 2026-12-28 ~04:05 UTC: reviewer r27 on main_v110 (fresh agent, main text only): 5 borderline, confidence 4; axes 5/6/5/6/4/5
   (r26: 6; r25: 5). Summary in paper/sim_paper/review_r27_summary.md. No change applied.
+- 2026-12-28 ~04:25 UTC (user: "Make wording fixes", from reviewer r27): main_v111 (supplement unchanged, v49). (1) The introduction
+  now says "diverges at 32 times" and "explains the failures at 32 times", as the abstract does. (2) The 16x claim is softened in
+  three places: the abstract ("puts 16 times at risk"), the introduction ("shows that 16 times is at risk") and section 5 ("The first
+  is at risk and the second collapses."). (3) Table 1's caption says the base-batch runs "take k times more steps". Abstract 198
+  words, 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_r27fix.tex.
