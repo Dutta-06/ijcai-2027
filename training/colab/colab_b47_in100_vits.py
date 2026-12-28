@@ -1,5 +1,5 @@
 # COLAB (one GPU): seeds 1 and 2 for the two ViT-S ImageNet-100 rows of Table 1 (20 runs in order of priority). Run:
-#  !python -u colab_b47_in100_vits.py 2>&1 | tee /content/b47.log     (RUNS=n keeps the first n; BUDGET_H caps the session; resumes)
+#  !python -u colab_b47_in100_vits.py 2>&1 | tee /content/b47.log     (START=k skips the first k, RUNS=n keeps the next n; BUDGET_H caps the session; resumes)
 # Kaggle 2xT4 batch 17 (ViT-S 16x DINO-default: AdamW vs LAMB), from the batch-15 worker. Batch 9 of the DINO feedback-loop experiments: a DINOv2-style recipe (Sinkhorn-Knopp teacher, iBOT masked-patch loss
 # with an untied patch head, KoLeo) on a modern ViT-S/12 (4 registers, 2D RoPE, SwiGLU), ImageNet-100 at 96 px; plus a
 # centring control on the same architecture. One Kaggle session, with a session time guard.
@@ -502,7 +502,8 @@ ALTS = ('SK', 'fixedm0.5', 'fixedm0.8', 'noscale')
 configs = [VS('ema', 'lamb', 1), VS('ours', 'lamb', 1), VS('ema', 'lamb', 2), VS('ours', 'lamb', 2)]
 configs += [VS(k, 'lamb', 1) for k in ALTS] + [VS(k, 'adamw', 1) for k in ALTS]
 configs += [VS(k, 'lamb', 2) for k in ALTS] + [VS(k, 'adamw', 2) for k in ALTS]
-if os.environ.get("RUNS"): configs = configs[:int(os.environ["RUNS"])]   # RUNS=n keeps the first n
+if os.environ.get("START"): configs = configs[int(os.environ["START"]):]   # START=k skips the first k (to split the list over runtimes)
+if os.environ.get("RUNS"): configs = configs[:int(os.environ["RUNS"])]   # RUNS=n then keeps the next n
 def cost(c): return c["epochs"] * (1.4 if c.get("recipe") else 1.0) * (1.05 if c.get("micro") else 1.0)
 print("configs:", [(c["name"], c["gpu"]) for c in configs], flush=True)
 if SMOKE: configs = [dict(c, epochs=1) for c in configs[:2]]

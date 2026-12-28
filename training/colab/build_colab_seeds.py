@@ -74,10 +74,11 @@ ALTS = ('SK', 'fixedm0.5', 'fixedm0.8', 'noscale')
 configs = [VS('ema', 'lamb', 1), VS('ours', 'lamb', 1), VS('ema', 'lamb', 2), VS('ours', 'lamb', 2)]
 configs += [VS(k, 'lamb', 1) for k in ALTS] + [VS(k, 'adamw', 1) for k in ALTS]
 configs += [VS(k, 'lamb', 2) for k in ALTS] + [VS(k, 'adamw', 2) for k in ALTS]
-if os.environ.get("RUNS"): configs = configs[:int(os.environ["RUNS"])]   # RUNS=n keeps the first n
+if os.environ.get("START"): configs = configs[int(os.environ["START"]):]   # START=k skips the first k (to split the list over runtimes)
+if os.environ.get("RUNS"): configs = configs[:int(os.environ["RUNS"])]   # RUNS=n then keeps the next n
 '''
 s = s[:i] + cfg + s[j:]
 m = re.search(r"SESSION_BUDGET = [\d.]+ \* 3600", s); s = s.replace(m.group(0), 'SESSION_BUDGET = float(os.environ.get("BUDGET_H", "23")) * 3600')
-s = "# COLAB (one GPU): seeds 1 and 2 for the two ViT-S ImageNet-100 rows of Table 1 (20 runs in order of priority). Run:\n#  !python -u colab_b47_in100_vits.py 2>&1 | tee /content/b47.log     (RUNS=n keeps the first n; BUDGET_H caps the session; resumes)\n" + s
+s = "# COLAB (one GPU): seeds 1 and 2 for the two ViT-S ImageNet-100 rows of Table 1 (20 runs in order of priority). Run:\n#  !python -u colab_b47_in100_vits.py 2>&1 | tee /content/b47.log     (START=k skips the first k, RUNS=n keeps the next n; BUDGET_H caps the session; resumes)\n" + s
 open("colab_b47_in100_vits.py", "w").write(s)
 print("built")
