@@ -1,6 +1,6 @@
 # Task 1: seeds 1 and 2 for the two ViT-S ImageNet-100 rows
 
-**Batch B47. 20 runs on a Colab GPU. First four in progress.**
+**Batch B47. 20 runs on a Colab GPU. 1 done, 19 to go. Nothing is running.**
 
 ## Goal
 
@@ -17,18 +17,18 @@ cheapest of the remaining six.
 | Row | Standard | Ours | No scaling | Fixed .5 | Fixed .8 | SK |
 |---|---|---|---|---|---|---|
 | AdamW, seeds so far | 3 | 3 | 1 | 1 | 1 | 1 |
-| LAMB, seeds so far | 1 | 1 | 1 | 1 | 1 | 1 |
+| LAMB, seeds so far | 2 | 1 | 1 | 1 | 1 | 1 |
 
 Seed 0, nearest-neighbour accuracy in percent (prototypes in use):
 
 | Row | Standard | Ours | No scaling | Fixed .5 | Fixed .8 | SK |
 |---|---|---|---|---|---|---|
 | AdamW | 2.2 (partial, mean of 3) | 5.2 (mean of 3) | 3.8 (290) | 5.2 (325) | 4.6 (296) | 4.7 (1431) |
-| LAMB | 2.5 (19, partial) | 6.4 (255) | 5.4 (575) | 6.6 (241) | 6.2 (209) | 7.4 (1533) |
+| LAMB | 2.5 (19, partial); seed 1: 2.7 (25, partial) | 6.4 (255) | 5.4 (575) | 6.6 (241) | 6.2 (209) | 7.4 (1533) |
 
-The first four runs of the list were started on a Colab T4 at 14:52 UTC on 29 December 2026. Look in
-`results/logs/colab_b47_results.jsonl` on `main` for the runs that have been saved since; a run that is in that file
-does not need to be repeated.
+Run 0 of the list (standard rule, LAMB, seed 1) finished on 29 December 2026 and is saved in
+`results/logs/colab_b47_results.jsonl`. The runtime was then disconnected, so run 1 onwards have not been done.
+**Start from run 1: use `START=1`.**
 
 ## The runs
 
@@ -60,10 +60,11 @@ Names are `B47_vits16x_<method>_<optimiser>_s<seed>`, with `ema` for the standar
    ```
 
 2. Upload `training/colab/colab_b47_in100_vits.py` to `/content`.
-3. Run it in a cell. `START=k` skips the first `k` runs of the list and `RUNS=n` keeps the next `n`:
+3. Run it in a cell. `START=k` skips the first `k` runs of the list and `RUNS=n` keeps the next `n`. This command runs
+   the three that complete the LAMB row's standard rule and ours; leave out `RUNS=3` to continue through all 19:
 
    ```
-   !START=4 RUNS=4 python -u /content/colab_b47_in100_vits.py 2>&1 | tee /content/b47.log
+   !START=1 RUNS=3 python -u /content/colab_b47_in100_vits.py 2>&1 | tee /content/b47.log
    ```
 
 4. If the runtime disconnects, repeat steps 1 to 3 with the same command. With Drive mounted the script restores
@@ -104,7 +105,7 @@ The cut-off for both rows is **92 prototypes**.
 ## Done when
 
 Every method on both rows has three seeds, the result file is in `results/logs/colab_b47_results.jsonl`, and the two
-rows of Table 1 show means. Runs 0 to 3 alone already give the LAMB row three seeds of the two methods that matter
+rows of Table 1 show means. Runs 1 to 3 alone already give the LAMB row three seeds of the two methods that matter
 most, the standard rule and ours.
 
 ## Putting the result into the paper
