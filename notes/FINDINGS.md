@@ -3409,3 +3409,18 @@ What it shows:
   "such as medical or satellite images", and the Conclusion's list of backbone and image types (now "ten backbones and nine datasets").
   Supplement: the no-scaling paragraph no longer says "We had predicted" or "found after the fact".
   0 errors, 0 overfull, abstract 199 words. Backups body_pre_scope.tex, supplement_pre_scope.tex.
+
+## B46b RESULTS: CIFAR-100 at 32x, seeds 1 and 2 of all six methods (Colab, L4 on Dec 28 and T4 on Dec 29; 13 of 13 runs done 13:38 UTC Dec 29)
+Results in dino/colab_b46b_results.jsonl (final numbers; per-epoch curves not saved). Three-seed kNN %, with seed 0 from B19 and B28:
+| method     | seeds            | mean +- sd   | final state |
+| standard   | 9.8, 4.9, 8.3    | 7.7 +- 2.5   | diverged in all three |
+| no scaling | 14.0, 14.1, 17.2 | 15.1 +- 1.8  | uniform in all three |
+| fixed .5   | 38.9, 39.5, 40.7 | 39.7 +- 0.9  | healthy |
+| fixed .8   | 7.7, 5.9, 5.7    | 6.4 +- 1.1   | diverged in all three |
+| SK         | 42.3, 44.2, 43.2 | 43.2 +- 1.0  | healthy |
+| ours       | 41.1, 40.3, 43.9 | 41.8 +- 1.9  | healthy |
+What it shows: every final state repeats across seeds. Ours is 34.1 points above the standard rule, 2.1 above fixed .5 and 1.4 below SK.
+Table 1 would change to 7.7, 15.1, 39.7, 6.4, 43.2, 41.8 with a gain of +34.1; fixed .5's largest shortfall becomes 3.5 (was 3.4) and
+the text's "1.1 to 31 points on the other rows" becomes 1.1 to 34. Paper not changed yet.
+- 2026-12-29 13:53 UTC: Colab chain moved on to B47 at 13:38. ImageNet-100 prepared in 413 s on the 12 GB runtime with no memory
+  failure. First run B47_vits16x_ema_lamb_s1 at 357 s per epoch on the T4 (about 3 h per 30-epoch run; four runs done about 02:00 UTC Dec 30).
