@@ -1,6 +1,7 @@
 # Handover: what was done, what was found, what is left
 
-Status on 29 December 2026. This file is the short version; `notes/FINDINGS.md` is the full lab log, in the order
+Status on 29 December 2026, 18:40 UTC. Nothing is running: the last Colab runtime was disconnected after the first run of
+batch B47 was saved. This file is the short version; `notes/FINDINGS.md` is the full lab log, in the order
 things happened. The paper and its supplement are kept outside this repository.
 
 ## 1. The project in one paragraph
@@ -23,13 +24,13 @@ a checker that reads a configuration and says before training whether it will co
    times (`beta -> beta^k`). That lowers `x`. Scaling the centre the same way (`m -> m^k`) keeps `x` high.
 3. **The checker.** `checker/stability_checker.py` gives a verdict (stable, near, at risk, unstable) from the
    configuration alone.
-4. **Experiments.** 538 training runs in about fifty batches (R, R2, B1 to B47) on Kaggle GPUs (T4 x2), Kaggle and Colab TPUs
+4. **Experiments.** 539 training runs in about fifty batches (R, R2, B1 to B47) on Kaggle GPUs (T4 x2), Kaggle and Colab TPUs
    (v5e) and Colab GPUs (T4, L4, A100): ten backbones, nine datasets, AdamW and LAMB, scale-ups from 1x to 32x,
    momenta up to 128x, and one real batch of 16,384 on ImageNet-1k. Every script is in `training/`, every log in
    `results/logs/`.
 5. **The paper.** An IJCAI-27 main-track submission, "Stability and Centre-Momentum Scaling in DINO
    Self-Distillation": 7 pages of content plus references, with a 14-page supplement. Current versions are
-   `main_v116` and `supplement_v52`.
+   `main_v117` and `supplement_v53`.
 6. **Simulated reviews.** 28 rounds with a fresh reviewer each time, used to find wording problems and unanswered
    objections. The overall score stayed at 5 or 6 out of 10 in every round, whatever changed, so the number is treated
    as noise and only the objections are used (section 5).
@@ -56,7 +57,7 @@ no mark means healthy. Rows marked 3 have three seeds for every method and show 
 | ResNet-18, CIFAR-100 | 32x | 7.7 inf | 15.1 U | 39.7 | 6.4 inf | 43.2 | 41.8 | 3 |
 | ViT-B/12, ImageNet-100 | 16x | 1.7 D | 3.8 | 4.1 | 3.2 | 4.5 | 4.5 | 1 to 2 |
 | ViT-S/12, ImageNet-100, AdamW | 16x | 2.2 P | 3.8 | 5.2 | 4.6 | 4.7 | 5.2 | 1 to 3 |
-| ViT-S/12, ImageNet-100, LAMB | 16x | 2.5 P | 5.4 | 6.6 | 6.2 | 7.4 | 6.4 | 1 |
+| ViT-S/12, ImageNet-100, LAMB | 16x | 2.6 P | 5.4 | 6.6 | 6.2 | 7.4 | 6.4 | 1 to 2 |
 | ViT-S/8, ImageNet-1k (5 epochs, 64 px) | 16x | 1.9 P | 1.9 | 2.4 | 2.5 | 1.7 | 3.0 | 1 |
 | ViT-B/8, ImageNet-1k (5 epochs, 64 px) | 16x | 0.3 D | - | - | - | - | 2.0 | 1 to 2 |
 | ViT-S/8, ImageNet-1k, real batch 16,384 | 16x | 0.5 D | 1.0 | 1.4 | - | 1.6 | 1.9 | 1 to 2 |
@@ -100,9 +101,9 @@ What the table shows:
 
 ## 4. State of the paper
 
-- `main_v116`: 9 pages, the Conclusion ends on page 7, abstract 199 words, builds with no errors. Page 7 has no spare
+- `main_v117`: 9 pages, the Conclusion ends on page 7, abstract 199 words, builds with no errors. Page 7 has no spare
   lines, so any added words need an equal cut and a rebuild.
-- `supplement_v52`: 14 pages. Appendix C has the checker on Table 1, Appendix D the list of experiments, Appendix E
+- `supplement_v53`: 14 pages. Appendix C has the checker on Table 1, Appendix D the list of experiments, Appendix E
   all results, per-seed numbers and standard deviations.
 - Not yet in the paper: a Use of AI statement (the author adds it), a final anonymity pass, and a check of four
   references written from memory. See the branch `todo/paper-polish`.
