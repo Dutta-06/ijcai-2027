@@ -449,7 +449,7 @@ for cfg in configs:
     durs.append(time.time() - t1)
 '''
 
-OUT = "/kaggle/working"
+OUT = os.environ.get("OUT", "/kaggle/working")
 SMOKE = False  # set True for a 1-epoch smoke test
 EPOCHS = 1 if SMOKE else 20
 
