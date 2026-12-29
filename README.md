@@ -34,9 +34,10 @@ PathMNIST, EuroSAT, Food-101), AdamW and LAMB, and scale-ups of 1× to 32× (mom
 | Batch scaling, CIFAR-10 32× | teacher-only rule kNN .301 / .301; coupled rule .834 / .836 |
 | Batch scaling, ViT-B ImageNet-100 16× | teacher-only rule collapses to 1 prototype (2/2 seeds); coupled rule healthy (2/2) |
 | Sinkhorn–Knopp temperature threshold | in (.07, .085] on two seeds; predicted ≈ .0775 |
-| Scale-up comparison of six methods, 12 settings | coupled rule healthy in all 28 runs, ahead of the teacher-only rule on 12 of 12 settings, never more than 1.4 points behind the best method |
+| Scale-up comparison of six methods, 13 settings | coupled rule healthy in all 30 runs, ahead of the teacher-only rule on 13 of 13 settings, never more than 1.4 points behind the best method |
 | Three seeds (six settings) | standard deviation of the coupled rule at most 1.8 points; up to 8.5 for the teacher-only rule |
-| Checker on the cells of that comparison, from the configuration alone | 34 of 34 confident verdicts right; 11 of the 12 cells it flags as at risk collapse |
+| Checker on the cells of that comparison, from the configuration alone | 36 of 36 confident verdicts right; 12 of the 13 cells it flags as at risk collapse |
+| Real batch of 16,384 from DINO's base of 1,024, ImageNet-1k (ViT-S/8, 64 px, 20 epochs) | teacher-only rule collapses in both seeds (once onto one prototype for the whole run); coupled rule healthy in both and the most accurate of five methods (kNN 1.9% against 0.5%) |
 | Beyond 32× (momenta of a 48× scale-up, CIFAR-10) | coupled rule healthy at 57.1%; a fixed centre momentum of 0.5 collapses to 5 prototypes at 40.4% |
 
 `notes/MASTER_TABLE.md` has every claim, batch and headline number up to batch B17 in one place; later batches are in
@@ -139,7 +140,7 @@ Training scripts were run as Kaggle or Colab sessions; each one downloads its ow
 | B36 | untrained networks under the same evaluation | `kaggle_dino_b36.py` | `kaggle_b36_stdout.txt` |
 | B38 | real batches of 4,096 and 8,192 from a base of 256 | `kaggle_dino_b38.py` | `kaggle_b38_stdout.txt` |
 | B39–B42 | student's gain late and early in training; optimiser momentum; size of the neglected coupling | `kaggle_dino_b39.py` – `b42.py` | `kaggle_b39 … b42_stdout.txt`, `b40m*` |
-| B44 | real batch 1,024 → 16,384 on ImageNet-1k (queued on a Kaggle TPU) | `training/tpu/kaggle_in1k_b44.py` | — |
+| B44 | real batch 1,024 → 16,384 on ImageNet-1k | `training/tpu/kaggle_in1k_b44.py` | `kaggle_b44_stdout.txt` |
 | B45 | coupled rule against a fixed centre momentum of 0.5 at the momenta of 48× to 128× | `kaggle_dino_b45.py` | `kaggle_b45_stdout.txt` |
 | B46 | further seeds for the CIFAR-10 and CIFAR-100 rows (CIFAR-100 running on Colab) | `kaggle_dino_b46a.py`, `training/colab/colab_b46b_cifar100.py` | `kaggle_b46a_stdout.txt`, `colab_b46b_results.jsonl` |
 | B47 | seeds 1 and 2 for the ViT-S ImageNet-100 rows (running on Colab) | `training/colab/colab_b47_in100_vits.py` | — |
@@ -150,7 +151,7 @@ The analysis concerns full collapse (uniform or dominant) and the partial collap
 boundary; it does not explain prototype redundancy at stable settings. The linear results are local; the global
 Lyapunov certificate covers the reduced (slow-teacher) centring loop only. Fast teachers (`1 - beta > 0.03`) need a
 stricter `x` than the formula. The largest completed settings are ViT-B/8 on ImageNet-1k at 64 px for 5 epochs and ViT-B/12 on ImageNet-100 at 96 px; the
-scale-ups start from base batches of 64 to 256, and a run from DINO's own base of 1,024 to 16,384 (B44) is queued. Results that go against a claim are reported with the others in `notes/FINDINGS.md`.
+scale-ups start from base batches of 64 to 256, except one short run from DINO's own base of 1,024 to 16,384 (B44). Results that go against a claim are reported with the others in `notes/FINDINGS.md`.
 
 ## Licence
 
