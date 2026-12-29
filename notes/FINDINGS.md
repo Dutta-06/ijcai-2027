@@ -3388,3 +3388,6 @@ What it shows:
   Supplement: new paragraph "A real batch of 16,384 from DINO's base" with Table tab:real16k (all eight runs), the row in the full
   Table 1, B44 in the list of experiments, 525 runs, Appendix C checker counts (34 stable, 12 of 13 at risk, 12 unscaled cells).
   0 errors, 0 overfull in both, Conclusion ends on page 7. Backups body_pre_b44.tex, supplement_pre_b44.tex.
+- 2026-12-29 ~13:30 UTC: reviewer r28 on main_v112 (fresh agent, main text only): 5 borderline leaning weak reject, confidence 4; axes
+  5/6/4/6/4/5. The "no real large-batch run" objection is replaced by "one configuration, two seeds, 20 epochs, 64 px, near chance".
+  Summary in paper/sim_paper/review_r28_summary.md. No change applied.
