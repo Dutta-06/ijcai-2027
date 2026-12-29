@@ -3350,3 +3350,28 @@ finished runs, write their names into /content/out_b46b/results.jsonl before lau
 Table 1's CIFAR-100 row is not updated yet: three of its six cells have three seeds.
 - 2026-12-29 00:05 UTC: B44 (dino-in1k-b44) still queued on the Kaggle TPU, 40.5 h after submission; no error, no TPU quota used (3.46 of 20 h). Longer than any earlier TPU wait (20 to 34 h). The user is told to look at the notebook on the Kaggle site.
 - 2026-12-29 06:06 UTC (user: "colab runtime active, proceed"): Colab chain RESUMED on a new runtime, a T4 with 12 GB RAM and 2 CPUs (session seeds2). The 8 finished runs were written into /content/out_b46b/results.jsonl so the launcher skips them; the 5 remaining CIFAR-100 runs (fixed .5 s1, no scaling s1, SK s2, fixed .5 s2, no scaling s2; about 1.5 h each on a T4) run first, then RUNS=4 of colab_b47_in100_vits.py (md5 8e1dd92b). Drive is not mounted. Open risk: the ImageNet-100 preparation was only ever run with 30 GB of RAM.
+
+## B44 RESULTS: a real batch of 16,384 from DINO's base of 1,024, ImageNet-1k (dino-in1k-b44, Kaggle TPU v5e-8)
+Queued 07:32 UTC Dec 27, started about 06:30 UTC Dec 29 (47 h in the queue), ran 5.95 h; 8 of 8 runs finished, "SESSION END ok".
+Log kaggle_b44_stdout.txt. ViT-S/8, 64 px, 20 epochs, constant schedule, lr x sqrt(batch / 256); prepared data attached (found in 0.2 s).
+Healthy cut-off: .4 x the reference's 671 prototypes = 268.
+| run                     | batch  | kNN % | linear % | prototypes | largest top share | final state |
+| reference               | 1,024  | 7.75  | 15.64    | 671        | .02               | healthy |
+| ours, seed 0            | 16,384 | 1.76  | 3.85     | 425        | .07               | healthy |
+| ours, seed 1            | 16,384 | 2.13  | 4.72     | 436        | .11               | healthy |
+| standard rule, seed 0   | 16,384 | 0.74  | 1.52     | 22         | .42               | partial (8 to 31 prototypes throughout) |
+| standard rule, seed 1   | 16,384 | 0.20  | 0.42     | 1          | 1.00              | dominant from epoch 2 to the end |
+| fixed .5                | 16,384 | 1.39  | 3.15     | 360        | .12               | healthy |
+| Sinkhorn-Knopp          | 16,384 | 1.57  | 3.80     | 1499       | .04               | healthy |
+| no scaling              | 16,384 | 1.01  | 2.44     | 451        | .17               | healthy (prototypes still rising at the end) |
+What it shows:
+- At a real 16k batch scaled from DINO's own base, the standard rule collapses in both seeds, once partially and once onto a single
+  prototype for the whole run. Our rule is healthy in both seeds with 425 and 436 prototypes.
+- Ours is the most accurate method at 16k: mean 1.95 kNN against 0.47 for the standard rule (4.1 times), 1.57 for SK, 1.39 for
+  fixed .5 and 1.01 for no scaling.
+- Every 16k run is far below the 1,024 reference (ours reaches a quarter of its kNN): at 20 epochs a 16k batch takes 1,560 steps
+  against 25,020. This is the cost of the short schedule, shared by all methods.
+- This removes the paper's statement that a real 16k run remains untested. Paper not changed yet.
+- 2026-12-29 12:59 UTC: Colab (T4): four more CIFAR-100 runs done: fixed .5 seed 1 39.5 (847 prototypes, healthy), no scaling seed 1
+  14.1 (60, uniform), SK seed 2 43.2 (1454, healthy), fixed .5 seed 2 40.7 (867, healthy). The last CIFAR run (no scaling seed 2) is
+  at epoch 56. The 06:39 check did not run (its tool call went unanswered), so nothing was reported between 06:08 and 12:59.
