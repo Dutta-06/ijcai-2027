@@ -3375,3 +3375,16 @@ What it shows:
 - 2026-12-29 12:59 UTC: Colab (T4): four more CIFAR-100 runs done: fixed .5 seed 1 39.5 (847 prototypes, healthy), no scaling seed 1
   14.1 (60, uniform), SK seed 2 43.2 (1454, healthy), fixed .5 seed 2 40.7 (867, healthy). The last CIFAR run (no scaling seed 2) is
   at epoch 56. The 06:39 check did not run (its tool call went unanswered), so nothing was reported between 06:08 and 12:59.
+- 2026-12-29 ~13:35 UTC (user: "Add 16k result"): main_v112 / supplement_v50 (script apply_b44.py plus fitting edits).
+  Main text: Table 1 has a thirteenth row (ViT-S/8, ImageNet-1k, real batch of 16,384 from DINO's base of 1,024: standard 0.5 dominant,
+  no scaling 1.0, fixed .5 1.4, SK 1.6, ours 1.9, gain +1.4; no fixed .8 run, so the two summary rows still cover 11 rows). Setup no
+  longer says a real 16k run is untested. Section 7.1 reports the run (standard rule collapses in both seeds, once on one prototype for
+  the whole run; ours healthy in both and the most accurate method) and now counts thirty runs of ours and thirteen rows. Section 7.2:
+  all 36 confident checker verdicts right, twelve of the 13 at-risk cells collapse (table1_checker.py rerun). Abstract mentions the real
+  16k batch (199 words). Scope says all but one base batch lie below 1,024 and that run is short.
+  Removed from the main text to fit page 7: the CIFAR-10 4,096-batch sentence (in the supplement), three caption sentences of Table 1
+  ("partly on other accelerators", which methods start from m = .9, the pointer to seeds and linear probes), "does not depend on the
+  labelling" shortened.
+  Supplement: new paragraph "A real batch of 16,384 from DINO's base" with Table tab:real16k (all eight runs), the row in the full
+  Table 1, B44 in the list of experiments, 525 runs, Appendix C checker counts (34 stable, 12 of 13 at risk, 12 unscaled cells).
+  0 errors, 0 overfull in both, Conclusion ends on page 7. Backups body_pre_b44.tex, supplement_pre_b44.tex.
