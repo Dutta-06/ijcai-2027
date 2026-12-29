@@ -3431,3 +3431,8 @@ the text's "1.1 to 31 points on the other rows" becomes 1.1 to 34. Paper not cha
   83.2, 83.7, 83.6), B46 as 18 runs, 538 runs in all. Summary statistics and the checker tally recomputed: unchanged (ours best mean
   rank 1.73, within a point on 8 of 11, at most 1.4 behind; 36 confident verdicts right, 12 of 13 at risk collapse). Seven of the 13
   rows now have three seeds for every method. 0 errors, 0 overfull, Conclusion ends on page 7.
+- 2026-12-29 14:52 UTC (user: "colab got disconnected reconnect"): the Colab runtime came back as a fresh T4 (up 7 minutes, /content
+  empty). Lost: B47_vits16x_ema_lamb_s1, about an hour in (at epoch 3 it had 7 prototypes and a top share of .54); nothing from B47
+  had been saved. All 13 CIFAR runs were saved earlier. Relaunched on the fresh T4: /content/run_all.sh with RUNS=4 of
+  colab_b47_in100_vits.py (md5 8e1dd92b, OUT=/content/out_b47, log /content/b47.log), session .../sessions/seeds3. The user would
+  prefer an A100 or L4 and can switch at any time.
