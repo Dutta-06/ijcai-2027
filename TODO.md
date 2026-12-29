@@ -13,7 +13,7 @@ git checkout todo/in100-vits-seeds
 
 | # | Branch | What | Runs | Where | Time |
 |---|---|---|---|---|---|
-| 1 | `todo/in100-vits-seeds` | Seeds 1 and 2 for the two ViT-S ImageNet-100 rows of Table 1 | 20 (first 4 in progress) | Colab GPU | about 3.3 h per run on a T4, 1.6 h on an L4 |
+| 1 | `todo/in100-vits-seeds` | Seeds 1 and 2 for the two ViT-S ImageNet-100 rows of Table 1 | 19 (1 of 20 done) | Colab GPU | about 3.3 h per run on a T4, 1.6 h on an L4 |
 | 2 | `todo/real16k-seeds` | More seeds for the real batch of 16,384 on ImageNet-1k | 8 | Kaggle TPU v5e-8 | one session, about 6 h |
 | 3 | `todo/in1k-seeds` | Seeds 1 and 2 for the two short ImageNet-1k rows of Table 1 | 15 | Kaggle TPU v5e-8 | two sessions, about 1.6 h and 3.5 h |
 | 4 | `todo/in100-vitb-seeds` | Seeds for the ViT-B ImageNet-100 row of Table 1 | 10 | Colab TPU v5e-1 | about 1.9 h per run |
@@ -21,7 +21,7 @@ git checkout todo/in100-vits-seeds
 
 ## Order
 
-1 is already running and costs the least. 2 answers the objection reviewers raise most often (only two seeds of the
+1 is under way (one run done) and costs the least. 2 answers the objection reviewers raise most often (only two seeds of the
 real large-batch run). 3 and 4 complete the standard deviations for every row of Table 1. 5 does not depend on any
 run and can be done at any time before submission.
 
