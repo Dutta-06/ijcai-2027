@@ -3448,3 +3448,6 @@ the text's "1.1 to 31 points on the other rows" becomes 1.1 to 34. Paper not cha
   The three ImageNet-1k scripts were built by build_b48_b50.py from the scripts that ran as B35 and B44; they compile and differ
   from their sources only in the run list and the one-chip fallback order (checked by diff). The ViT-B cell's settings match
   b31_queue_cell.py key by key. None of the four new scripts has been run.
+- 2026-12-29 18:28 UTC: Colab (T4), first ImageNet-100 run done and saved (dino/colab_b47_results.jsonl): B47_vits16x_ema_lamb_s1
+  (standard rule, ViT-S/12, LAMB, seed 1) kNN 2.7, linear 6.3, 25 prototypes (cut-off 92: partial), largest top share .61, 11,979 s.
+  Seed 0 of the same cell: kNN 2.5, 19 prototypes, partial. B47_vits16x_ours_lamb_s1 started 18:13 (epoch 1: 91 prototypes).
