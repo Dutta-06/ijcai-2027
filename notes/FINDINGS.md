@@ -3391,3 +3391,4 @@ What it shows:
 - 2026-12-29 ~13:30 UTC: reviewer r28 on main_v112 (fresh agent, main text only): 5 borderline leaning weak reject, confidence 4; axes
   5/6/4/6/4/5. The "no real large-batch run" objection is replaced by "one configuration, two seeds, 20 epochs, 64 px, near chance".
   Summary in paper/sim_paper/review_r28_summary.md. No change applied.
+- 2026-12-29 ~13:40 UTC (user: "Restore both details", from reviewer r28): main_v113 (supplement unchanged, v50). Section 7.2 again says the second alternative label "ignores x", and the Measuring paragraph points to Appendix E for the linear probe. 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_r28fix.tex.
