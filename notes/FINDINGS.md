@@ -3348,3 +3348,4 @@ NOT run: fixed .5 seed 1 (was at epoch 34 when the runtime closed, lost), no sca
 scaling (5 CIFAR-100 runs); none of the ImageNet-100 runs (B47) started. To resume on a new runtime without repeating the 8
 finished runs, write their names into /content/out_b46b/results.jsonl before launching (the launcher skips names found there).
 Table 1's CIFAR-100 row is not updated yet: three of its six cells have three seeds.
+- 2026-12-29 00:05 UTC: B44 (dino-in1k-b44) still queued on the Kaggle TPU, 40.5 h after submission; no error, no TPU quota used (3.46 of 20 h). Longer than any earlier TPU wait (20 to 34 h). The user is told to look at the notebook on the Kaggle site.
