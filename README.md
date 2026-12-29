@@ -3,6 +3,9 @@
 Code, run records and research notes for a stability analysis of DINO's anti-collapse mechanisms (centring,
 sharpening and the EMA teacher), treated as one feedback loop. The paper itself is kept separately.
 
+**Start here:** `HANDOVER.md` says what was done, what was found and where the paper stands. `TODO.md` lists what is
+left; each remaining task has its own `todo/...` branch with instructions (`TASK.md`) and scripts.
+
 ## The result in brief
 
 - **The m–β condition.** The centring loop is stable only if the centre is faster than the teacher:
@@ -21,7 +24,7 @@ sharpening and the EMA teacher), treated as one feedback loop. The paper itself 
   `X(beta, beta1)` derived from the momentum of the student's optimiser (Lemma 1 of the supplement; `--beta1`, default 0.9),
   which replaces an earlier margin of 1.35 x* that had been calibrated on the runs.
 
-About 520 real-scale runs test these predictions: ten backbones (ResNet-18, MobileNetV3, ConvNeXt-T, Swin-T, MaxViT-T,
+About 540 real-scale runs test these predictions: ten backbones (ResNet-18, MobileNetV3, ConvNeXt-T, Swin-T, MaxViT-T,
 an MLP-Mixer and ViT-Tiny to ViT-B), nine datasets (CIFAR-10/100, STL-10, Tiny-ImageNet, ImageNet-100, ImageNet-1k,
 PathMNIST, EuroSAT, Food-101), AdamW and LAMB, and scale-ups of 1× to 32× (momenta up to 128×). The lab log
 `notes/FINDINGS.md` records every batch with its settings and results, in the order they were run.
@@ -35,7 +38,8 @@ PathMNIST, EuroSAT, Food-101), AdamW and LAMB, and scale-ups of 1× to 32× (mom
 | Batch scaling, ViT-B ImageNet-100 16× | teacher-only rule collapses to 1 prototype (2/2 seeds); coupled rule healthy (2/2) |
 | Sinkhorn–Knopp temperature threshold | in (.07, .085] on two seeds; predicted ≈ .0775 |
 | Scale-up comparison of six methods, 13 settings | coupled rule healthy in all 30 runs, ahead of the teacher-only rule on 13 of 13 settings, never more than 1.4 points behind the best method |
-| Three seeds (six settings) | standard deviation of the coupled rule at most 1.8 points; up to 8.5 for the teacher-only rule |
+| Three seeds (seven settings) | standard deviation of the coupled rule at most 1.9 points; up to 8.5 for the teacher-only rule |
+| Batch scaling, CIFAR-100 32×, three seeds | teacher-only rule diverges in all three (kNN 7.7%); coupled rule healthy in all three (41.8%) |
 | Checker on the cells of that comparison, from the configuration alone | 36 of 36 confident verdicts right; 12 of the 13 cells it flags as at risk collapse |
 | Real batch of 16,384 from DINO's base of 1,024, ImageNet-1k (ViT-S/8, 64 px, 20 epochs) | teacher-only rule collapses in both seeds (once onto one prototype for the whole run); coupled rule healthy in both and the most accurate of five methods (kNN 1.9% against 0.5%) |
 | Beyond 32× (momenta of a 48× scale-up, CIFAR-10) | coupled rule healthy at 57.1%; a fixed centre momentum of 0.5 collapses to 5 prototypes at 40.4% |
@@ -142,8 +146,9 @@ Training scripts were run as Kaggle or Colab sessions; each one downloads its ow
 | B39–B42 | student's gain late and early in training; optimiser momentum; size of the neglected coupling | `kaggle_dino_b39.py` – `b42.py` | `kaggle_b39 … b42_stdout.txt`, `b40m*` |
 | B44 | real batch 1,024 → 16,384 on ImageNet-1k | `training/tpu/kaggle_in1k_b44.py` | `kaggle_b44_stdout.txt` |
 | B45 | coupled rule against a fixed centre momentum of 0.5 at the momenta of 48× to 128× | `kaggle_dino_b45.py` | `kaggle_b45_stdout.txt` |
-| B46 | further seeds for the CIFAR-10 and CIFAR-100 rows (CIFAR-100 running on Colab) | `kaggle_dino_b46a.py`, `training/colab/colab_b46b_cifar100.py` | `kaggle_b46a_stdout.txt`, `colab_b46b_results.jsonl` |
-| B47 | seeds 1 and 2 for the ViT-S ImageNet-100 rows (running on Colab) | `training/colab/colab_b47_in100_vits.py` | — |
+| B46 | further seeds for the CIFAR-10 and CIFAR-100 rows | `kaggle_dino_b46a.py`, `training/colab/colab_b46b_cifar100.py` | `kaggle_b46a_stdout.txt`, `colab_b46b_results.jsonl` |
+| B47 | seeds 1 and 2 for the ViT-S ImageNet-100 rows (in progress; branch `todo/in100-vits-seeds`) | `training/colab/colab_b47_in100_vits.py` | — |
+| B48–B50 | remaining seeds on ImageNet-1k and ViT-B ImageNet-100 (not yet run; branches `todo/in1k-seeds`, `todo/in100-vitb-seeds`, `todo/real16k-seeds`) | on those branches | — |
 
 ## Scope and known limits
 
