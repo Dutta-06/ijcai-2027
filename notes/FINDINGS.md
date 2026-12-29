@@ -3451,3 +3451,8 @@ the text's "1.1 to 31 points on the other rows" becomes 1.1 to 34. Paper not cha
 - 2026-12-29 18:28 UTC: Colab (T4), first ImageNet-100 run done and saved (dino/colab_b47_results.jsonl): B47_vits16x_ema_lamb_s1
   (standard rule, ViT-S/12, LAMB, seed 1) kNN 2.7, linear 6.3, 25 prototypes (cut-off 92: partial), largest top share .61, 11,979 s.
   Seed 0 of the same cell: kNN 2.5, 19 prototypes, partial. B47_vits16x_ours_lamb_s1 started 18:13 (epoch 1: 91 prototypes).
+- 2026-12-29 18:40 UTC (user: "i'll disconnect now, and we'll do the rest later"): Colab stopped by the user. B47 stands at 1 of 20
+  runs: B47_vits16x_ema_lamb_s1 saved; B47_vits16x_ours_lamb_s1 was about 25 minutes in and is lost. The Colab check is switched
+  off. Nothing is running on Colab or Kaggle. main_v117 / supplement_v53: the LAMB row's standard rule is now the mean of two seeds
+  (2.6, partial; gain +3.8, was 2.5 and +3.9), the supplement's full table shows both seeds (linear 5.5, 19 and 25 prototypes) and
+  lists B47 with 1 run; 539 runs. Checker tally and summary rows unchanged. 0 errors, 0 overfull, Conclusion ends on page 7.
