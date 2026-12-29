@@ -147,7 +147,7 @@ Training scripts were run as Kaggle or Colab sessions; each one downloads its ow
 | B44 | real batch 1,024 → 16,384 on ImageNet-1k | `training/tpu/kaggle_in1k_b44.py` | `kaggle_b44_stdout.txt` |
 | B45 | coupled rule against a fixed centre momentum of 0.5 at the momenta of 48× to 128× | `kaggle_dino_b45.py` | `kaggle_b45_stdout.txt` |
 | B46 | further seeds for the CIFAR-10 and CIFAR-100 rows | `kaggle_dino_b46a.py`, `training/colab/colab_b46b_cifar100.py` | `kaggle_b46a_stdout.txt`, `colab_b46b_results.jsonl` |
-| B47 | seeds 1 and 2 for the ViT-S ImageNet-100 rows (in progress; branch `todo/in100-vits-seeds`) | `training/colab/colab_b47_in100_vits.py` | — |
+| B47 | seeds 1 and 2 for the ViT-S ImageNet-100 rows (1 of 20 runs done; branch `todo/in100-vits-seeds`) | `training/colab/colab_b47_in100_vits.py` | `colab_b47_results.jsonl` |
 | B48–B50 | remaining seeds on ImageNet-1k and ViT-B ImageNet-100 (not yet run; branches `todo/in1k-seeds`, `todo/in100-vitb-seeds`, `todo/real16k-seeds`) | on those branches | — |
 
 ## Scope and known limits
