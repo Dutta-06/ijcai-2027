@@ -3436,3 +3436,23 @@ the text's "1.1 to 31 points on the other rows" becomes 1.1 to 34. Paper not cha
   had been saved. All 13 CIFAR runs were saved earlier. Relaunched on the fresh T4: /content/run_all.sh with RUNS=4 of
   colab_b47_in100_vits.py (md5 8e1dd92b, OUT=/content/out_b47, log /content/b47.log), session .../sessions/seeds3. The user would
   prefer an A100 or L4 and can switch at any time.
+- 2026-12-29 ~17:00 UTC (user: remaining work as branches with instructions, a readme of what was done and found, and the tex and
+  pdf): main_v116 (one figure corrected: "Over three seeds its standard deviation is at most 1.9 points", since ours' standard
+  deviation on CIFAR-100 is 1.9; supplement unchanged, v52). On main: HANDOVER.md (what was done, findings, state of the paper,
+  recurring objections, practical notes), TODO.md (the list of remaining tasks) and a refreshed README. Five branches, each with a
+  TASK.md and its scripts:
+  todo/in100-vits-seeds (B47, 20 runs, Colab GPU; the script's launcher now reads OUT from the environment, as on the runtime),
+  todo/real16k-seeds (B50, kaggle_in1k_b50.py md5 82e9f4d9, 8 runs, one TPU session of about 6 h),
+  todo/in1k-seeds (B48, kaggle_in1k_b48a.py md5 1120367e and b48b.py md5 e4a583b9, 15 runs, two TPU sessions),
+  todo/in100-vitb-seeds (B49, b49_queue_cell.py, 10 runs, Colab TPU v5e-1), todo/paper-polish (checklist, no runs).
+  The three ImageNet-1k scripts were built by build_b48_b50.py from the scripts that ran as B35 and B44; they compile and differ
+  from their sources only in the run list and the one-chip fallback order (checked by diff). The ViT-B cell's settings match
+  b31_queue_cell.py key by key. None of the four new scripts has been run.
+- 2026-12-29 18:28 UTC: Colab (T4), first ImageNet-100 run done and saved (dino/colab_b47_results.jsonl): B47_vits16x_ema_lamb_s1
+  (standard rule, ViT-S/12, LAMB, seed 1) kNN 2.7, linear 6.3, 25 prototypes (cut-off 92: partial), largest top share .61, 11,979 s.
+  Seed 0 of the same cell: kNN 2.5, 19 prototypes, partial. B47_vits16x_ours_lamb_s1 started 18:13 (epoch 1: 91 prototypes).
+- 2026-12-29 18:40 UTC (user: "i'll disconnect now, and we'll do the rest later"): Colab stopped by the user. B47 stands at 1 of 20
+  runs: B47_vits16x_ema_lamb_s1 saved; B47_vits16x_ours_lamb_s1 was about 25 minutes in and is lost. The Colab check is switched
+  off. Nothing is running on Colab or Kaggle. main_v117 / supplement_v53: the LAMB row's standard rule is now the mean of two seeds
+  (2.6, partial; gain +3.8, was 2.5 and +3.9), the supplement's full table shows both seeds (linear 5.5, 19 and 25 prototypes) and
+  lists B47 with 1 run; 539 runs. Checker tally and summary rows unchanged. 0 errors, 0 overfull, Conclusion ends on page 7.
