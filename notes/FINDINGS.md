@@ -3392,3 +3392,20 @@ What it shows:
   5/6/4/6/4/5. The "no real large-batch run" objection is replaced by "one configuration, two seeds, 20 epochs, 64 px, near chance".
   Summary in paper/sim_paper/review_r28_summary.md. No change applied.
 - 2026-12-29 ~13:40 UTC (user: "Restore both details", from reviewer r28): main_v113 (supplement unchanged, v50). Section 7.2 again says the second alternative label "ignores x", and the Measuring paragraph points to Appendix E for the linear probe. 0 errors, 0 overfull, Conclusion ends on page 7. Backup body_pre_r28fix.tex.
+- 2026-12-29 ~14:10 UTC (user: make the wording fixes, look up Busbridge, and present partial collapse as future scope): main_v114 /
+  supplement_v51.
+  What Busbridge et al. ran for DINO (their Appendix H.11, read from the PDF): ViT-B/16 on CIFAR-10, base batch 1,024, centre momentum
+  0.9 with "Center Momentum Scaling Rule: None", scaled only to 2, 3 and 4 times (2,048 to 4,096), and only with a gradual batch
+  increase between epochs 100-120 and 180; a sharp batch transition collapsed with and without the EMA rule; they call preventing
+  collapse in DINO above batch 1,024 "an open research problem". At 4x the standard rule has x = 4.2 x*, far above our required
+  ratio, so their surviving runs agree with our condition. Their sharp-transition collapse at 2 to 4 times is NOT explained by our
+  condition (they attribute it to the sudden change); the paper does not claim to explain it.
+  Main text: Related Work now says they scale DINO to 4 times its base batch and call collapse above a batch of 1,024 an open problem.
+  Conclusion ends with partial collapse as future work ("Most failures end in partial collapse, which starts as our analysis predicts
+  and settles outside its linear range. Predicting that final state and restoring full use of the prototypes is future work.").
+  Wording: no scaling ends uniform "where its slow teacher has too few steps to leave the uniform state"; the rule clears X, "a worst
+  case", up to about 40 times; "For training with centring, as in DINO"; "best mean per row in bold".
+  Removed to keep the Conclusion on page 7: the sentence on why the standard rule recovers on CIFAR-10 at 16 times (Discussion),
+  "such as medical or satellite images", and the Conclusion's list of backbone and image types (now "ten backbones and nine datasets").
+  Supplement: the no-scaling paragraph no longer says "We had predicted" or "found after the fact".
+  0 errors, 0 overfull, abstract 199 words. Backups body_pre_scope.tex, supplement_pre_scope.tex.
