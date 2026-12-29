@@ -1,7 +1,7 @@
 # Task 5: finish the paper for submission
 
-**No runs. The paper and supplement are kept outside this repository; the current versions are `main_v116` and
-`supplement_v52`.**
+**No runs. The paper and supplement are kept outside this repository; the current versions are `main_v117` and
+`supplement_v53`.**
 
 Page 7 of the paper has no spare lines. After any change, rebuild and check that the Conclusion still ends on page 7,
 that there are no overfull boxes, and that the abstract is at most 200 words (it is 199).
