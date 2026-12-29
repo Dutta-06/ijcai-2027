@@ -3424,3 +3424,10 @@ Table 1 would change to 7.7, 15.1, 39.7, 6.4, 43.2, 41.8 with a gain of +34.1; f
 the text's "1.1 to 31 points on the other rows" becomes 1.1 to 34. Paper not changed yet.
 - 2026-12-29 13:53 UTC: Colab chain moved on to B47 at 13:38. ImageNet-100 prepared in 413 s on the 12 GB runtime with no memory
   failure. First run B47_vits16x_ema_lamb_s1 at 357 s per epoch on the T4 (about 3 h per 30-epoch run; four runs done about 02:00 UTC Dec 30).
+- 2026-12-29 ~14:15 UTC (user: "Update CIFAR-100 row"): main_v115 / supplement_v52 (script apply_c100.py). Table 1's CIFAR-100 row is
+  now 7.7 (diverged), 15.1 (uniform), 39.7, 6.4 (diverged), 43.2 (bold), 41.8, gain +34.1; fixed .5's largest shortfall 3.5; the text
+  says gains of 1.1 to 34 points on the other rows and that fixed .5 trails by up to 3.5. Supplement: the full Table 1 rows (linear,
+  prototype ranges, 3 seeds, CIFAR-10 SK now 3 seeds), the seed-spread paragraph (CIFAR-100 seeds and standard deviations; CIFAR-10 SK
+  83.2, 83.7, 83.6), B46 as 18 runs, 538 runs in all. Summary statistics and the checker tally recomputed: unchanged (ours best mean
+  rank 1.73, within a point on 8 of 11, at most 1.4 behind; 36 confident verdicts right, 12 of 13 at risk collapse). Seven of the 13
+  rows now have three seeds for every method. 0 errors, 0 overfull, Conclusion ends on page 7.
