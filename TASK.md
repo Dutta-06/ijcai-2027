@@ -1,15 +1,17 @@
-# Task 4: seeds for the ViT-B ImageNet-100 row
+# Task 4: a third seed for the ViT-B ImageNet-100 row
 
-**Batch B49. 10 runs on a Colab TPU v5e-1, about 1.9 hours each. Not yet run.**
+**Batch B49. 2 runs on the local RTX 4060 (more optional). Run after Tasks 0 and 1 have finished on the 4060.**
 
 ## Goal
 
-Give the row "ViT-B/12, ImageNet-100" of Table 1 three seeds for every method.
+Give the standard rule and our rule on the row "ViT-B/12, ImageNet-100" of Table 1 their third seed. Optionally, give
+the four alternatives their second and third seeds.
 
 ## Why
 
-Reviewers ask for standard deviations on every row. This is the largest backbone on ImageNet-100 and the row where
-the standard rule collapses onto a single prototype.
+Reviewers ask for standard deviations on every row. This is the largest backbone on ImageNet-100 and the row where the
+standard rule collapses onto a single prototype. The standard rule and ours already have two seeds each, so this is the
+lowest-priority seed task.
 
 ## Where it stands
 
@@ -19,45 +21,38 @@ Nearest-neighbour accuracy in percent (prototypes in use), 96 px, 30 epochs, bat
 |---|---|---|---|---|---|
 | 1.7 (1, dominant), 2 seeds | 4.5 (336), 2 seeds | 3.8 (226) | 4.1 (282) | 3.2 (135) | 4.5 (1,392) |
 
-The standard rule and ours came from batches B14c and B14d, the alternatives from B31. All ran on a Colab TPU v5e-1
-with `training/tpu/tpu_worker.py`, set up by `training/tpu/colab_tpu_setup.py`.
+These runs came from batches B14c, B14d and B31 on a Colab TPU v5e-1, with `training/tpu/tpu_worker.py`.
 
 ## The runs
 
-`training/tpu/b49_queue_cell.py`, in this order: the standard rule and ours with seed 2, then SK, fixed 0.5,
-fixed 0.8 and no scaling with seed 1, then the same four with seed 2. Names are `B49_vitb16x_<method>_s<seed>`.
+`training/local/local_b49_vitb.py` runs the same worker in its CUDA mode, with the settings of `b31_queue_cell.py`:
+standard rule and ours with seed 2. `ALTS=1` adds fixed 0.5, fixed 0.8, no scaling and SK with seeds 1 and 2.
 
-The cell was built from `b31_queue_cell.py`, which produced the alternatives of this row. Its settings were compared
-with that cell key by key and match. It has not been run. The one difference in how it starts: B31 received the setup
-file in pieces, this cell expects the file itself at `/content/colab_tpu_setup.py` and checks its checksum.
+Two differences from the TPU runs, both recorded in the script:
+- Matrix products in float32 use TF32. The TPU runs used one-pass bf16, which is less precise.
+- Each batch of 4,096 is split into micro-batches of 32 (`MICRO`) to fit in 8 GB. The centre and the teacher update once
+  per batch, so this does not change the method. SK would need micro-batches of 128, which may not fit.
 
-## What you need
-
-A Colab runtime with a **TPU v5e-1**. In B31 four runs took 7.75 hours, so all ten need about 19 hours of runtime.
-Check the unit rate Colab shows for the TPU before starting.
+The wrapper was run end to end on a CPU with a tiny made-up dataset: it converted the data, ran both runs through the
+worker, wrote the result file, and skipped finished runs on a restart. It has not run on a GPU, so its speed and memory
+on the 4060 are not known. A rough estimate from the model's size is 5 to 10 hours per run.
 
 ## Steps
 
-1. Start a TPU v5e-1 runtime in Colab.
-2. Upload `training/tpu/colab_tpu_setup.py` to `/content`.
-3. Paste the whole of `training/tpu/b49_queue_cell.py` into a cell and run it. It starts the setup (TorchTPU in its
-   own environment, ImageNet-100 download and preparation) and a queue that begins training when the setup is done.
-   The cell returns at once and prints the run list.
-4. Watch the setup with `!tail -5 /content/setup.log` until it says `SETUP DONE`, then the training with
-   `!grep -a "DONE\|ep[0-9]* " /content/b49/b49.log | tail -5`.
-5. Each finished run adds a line to `/content/b49/results_w0.jsonl`. **Copy that file out after every run** (download
-   it, or copy it to a mounted Drive): the runtime can disconnect, and nothing else keeps the results.
-6. The queue does not resume. After a disconnect, set `START` to the number of runs that are already saved before
-   running the cell again:
+Use the work folder of Task 1: the wrapper needs the ImageNet-100 files that `local_b47_in100_vits.py` prepared in
+`./kaggle/tmp/data`, and converts them once to the format the worker reads.
 
-   ```python
-   import os; os.environ["START"] = "3"
-   ```
+```bash
+python -u PATH_TO_REPO/training/local/local_b49_vitb.py > b49.log 2>&1
+```
 
-   `RUNS` limits the number of runs in the same way.
+- The worker prints a line per epoch with its time; check the first one to know how long a run takes.
+- If it runs out of GPU memory, start it again with the environment variable `MICRO=16`.
+- Results go to `./b49/results_w0.jsonl`, one line per run; a restart skips finished runs. Copy the file to
+  `results/logs/local_b49_results.jsonl`.
 
-Each line of the result file holds `cfg.name`, `knn`, `lin`, `final.nproto`, `final.top`, `final.Hind` and `hist`.
-Save the collected file as `results/logs/colab_b49_results.jsonl`.
+If a Colab TPU v5e-1 becomes available again, `training/tpu/b49_queue_cell.py` runs the same ten runs there, as the
+original runs were made; its instructions are in the file's header.
 
 ## How to label a run
 
@@ -74,8 +69,8 @@ The cut-off for this row is **92 prototypes**.
 
 ## Done when
 
-The result file is in `results/logs/` and the row of Table 1 shows three-seed means. The first two runs alone give
-the standard rule and ours their third seed.
+The standard rule and ours have three seeds on this row, the result file is in `results/logs/`, and the row of Table 1
+shows their means. Note the TF32 difference in the supplement's list of experiments.
 
 ## Putting the result into the paper
 
