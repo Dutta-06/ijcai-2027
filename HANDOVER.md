@@ -123,8 +123,9 @@ In order of how often it came up, with what answers it:
 
 ## 6. What is left
 
-Each task has its own branch with a `TASK.md` (what, why, how, how long) and its scripts. `TODO.md` on `main` lists
-them in order of priority.
+Seed runs on six rows of Table 1 and two scales of the beyond-32x test, and a checklist for the paper. `TODO.md` lists
+them with where each runs (the local RTX 4060 now, Kaggle GPU and TPU from 2 January 2027) and a schedule. Each task
+has its own `todo/...` branch with a `TASK.md` and its scripts.
 
 ## 7. Where things are
 
@@ -148,6 +149,8 @@ hold an account name).
   At most two GPU sessions run at once. A session lasts at most 9 hours.
 - **Kaggle TPU sessions can wait a long time in the queue.** B44 waited 47 hours. Launch and check back.
 - **A Kaggle log is readable only after the session ends.** Download it and put it in `results/logs/`.
+- **Colab is no longer available** for this project. The Colab scripts remain in `training/colab/` because the
+  local and Kaggle scripts were built from them.
 - **Colab runtimes disconnect.** The Colab scripts skip runs already in `results.jsonl`, and copy it to Google Drive
   after each run if Drive is mounted. Mount Drive, or copy the file out after every run.
 - **Labels.** A run is healthy if its largest prototype share is below 0.9, its mean normalised entropy is at most
