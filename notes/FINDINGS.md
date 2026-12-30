@@ -3456,3 +3456,12 @@ the text's "1.1 to 31 points on the other rows" becomes 1.1 to 34. Paper not cha
   off. Nothing is running on Colab or Kaggle. main_v117 / supplement_v53: the LAMB row's standard rule is now the mean of two seeds
   (2.6, partial; gain +3.8, was 2.5 and +3.9), the supplement's full table shows both seeds (linear 5.5, 19 and 25 prototypes) and
   lists B47 with 1 run; 539 runs. Checker tally and summary rows unchanged. 0 errors, 0 overfull, Conclusion ends on page 7.
+- 2026-12-30 (user: "all of these, with where they should run, have as branches in the repo, ill run from there"): Colab is gone;
+  the remaining runs are planned for the local RTX 4060 (8 GB) now and Kaggle GPU and TPU from 2 January 2027. New scripts, none
+  run on their target machine yet: training/local/local_b51_cifar_k48_k64.py (B51: seeds 1 and 2 at the momenta of 48x and 64x,
+  ours and fixed .5, B45's recipe; one full run on CPU with truncated data passed), training/local/local_b47_in100_vits.py (the nine
+  LAMB runs of B47 left after the Colab run, centring at micro-batch 64), training/local/local_b49_vitb.py (B49 on the 4060 through
+  tpu_worker.py in CUDA mode, TF32, micro-batch 32; two runs and a restart on CPU with made-up data passed),
+  training/gpu/kaggle_dino_b47k{a,b,c}.py (B47's four SK runs and six AdamW alternatives on Kaggle 2xT4). Branches: todo/k48-seeds
+  (new), todo/in100-vits-seeds and todo/in100-vitb-seeds (rewritten for the new machines), todo/real16k-seeds, todo/in1k-seeds,
+  todo/paper-polish. TODO.md has the schedule.
